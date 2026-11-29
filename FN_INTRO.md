@@ -3,7 +3,7 @@
 > **Document de référence pour la refonte intégrale de la cinématique d'introduction (fn_intro_A à fn_intro_H).**  
 > *Objectif : Transformer l'introduction en une séquence cinématographique immersive de calibre professionnel (standard cinéma militaire type Sicario / Black Hawk Down / Act of Valor), éliminer les transitions nauséeuses, épurer les textes et fluidifier la séquence d'atterrissage.*
 
-> **Implémentation actuelle :** le premier plan reste inchangé. Les plans B à H utilisent des positions de caméra en altitude ASL, avec interpolation sans vibration artificielle ; les plans au sol choisissent leur point de départ une fois. L'approche E à G est pilotée uniquement par le serveur en altitude ASL par rapport à la LZ. Les transitions entre plans utilisent un fondu noir puis une réouverture ; les coupes franches proposées dans le storyboard ci-dessous ne décrivent donc plus le montage actuel.
+> **Implémentation actuelle :** le premier plan reste inchangé. Les plans B et C sont des caméras rigides liées à l'hélicoptère (`modelToWorldVisual`, aucun lissage retardé : le sujet reste parfaitement cadré), le plan D est un fly-by depuis un point fixe du monde, les plans E à G sont des caméras au sol placées par rapport à l'axe d'approche (côté droit, puis face au nez) et le plan H cadre l'escouade avec le décollage en arrière-plan. L'approche E à G suit une seule trajectoire continue calculée par le serveur (`LL_fnc_introHeliPath` / `LL_fnc_introHeliStep` : décélération sans arrêt entre les plans, descente progressive, cabré de flare). Les raccords entre plans sont des coupes franches synchronisées sur la musique ; seuls l'ouverture et la fermeture de la cinématique utilisent un fondu.
 
 ---
 

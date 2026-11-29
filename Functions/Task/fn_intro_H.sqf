@@ -62,45 +62,50 @@ if (isServer) then {
 };
 
 if (hasInterface) then {
-    private _lookASL = AGLToASL [_teamRef select 0, _teamRef select 1, (_teamRef select 2) + 1.0];
-    private _camGround8 = [_teamRef, 11, 16, _lookASL, 1.6] call LL_fnc_findOpenCamSpot;
-    if (_camGround8 isEqualTo []) then {
-        private _fallback = _teamRef getPos [13, 220];
-        _camGround8 = [_fallback select 0, _fallback select 1, (getTerrainHeightASL _fallback) + 1.6];
-    };
-
-    _cam camSetPos (ASLToAGL _camGround8);
-    _cam camSetTarget _teamRef;
-    _cam camSetFov 0.50;
-    _cam camCommit 0;
-    waitUntil { camCommitted _cam };
+    private _toLz = _teamRef getDir _destPos;
+    private _awayDir = (_toLz + 180 + 18) % 360;
+    private _aimPos = _teamRef getPos [10, _toLz];
+    private _aimASL = [_aimPos select 0, _aimPos select 1, (getTerrainHeightASL _aimPos) + 2.0];
+    private _camGround8 = [_teamRef, 11, 16, _aimASL, 1.5, _awayDir, 40] call LL_fnc_camGroundSpot;
 
     missionNamespace setVariable ["LL_p8_t0", _t0 + 71.56];
     missionNamespace setVariable ["LL_p8_baseASL", _camGround8];
-    missionNamespace setVariable ["LL_p8_targetASL", _lookASL];
+    missionNamespace setVariable ["LL_p8_targetASL", _aimASL];
+    missionNamespace setVariable ["LL_p8_dir", (_awayDir + 90) % 360];
+
+    [_cam, _camGround8, _aimASL, 0.55] call LL_fnc_camSnap;
 
     private _ehPlan8 = addMissionEventHandler ["EachFrame", {
         private _cam = missionNamespace getVariable ["LL_cam_obj", objNull];
         if (isNull _cam) exitWith {};
 
-        private _baseASL = missionNamespace getVariable ["LL_p8_baseASL", [0,0,0]];
-        private _tgtASL = missionNamespace getVariable ["LL_p8_targetASL", [0,0,0]];
+        private _baseASL = missionNamespace getVariable ["LL_p8_baseASL", []];
+        private _aimASL = missionNamespace getVariable ["LL_p8_targetASL", []];
+        if (count _baseASL < 3 || {count _aimASL < 3}) exitWith {};
 
         private _start = missionNamespace getVariable ["LL_p8_t0", diag_tickTime];
-        private _prog = ((diag_tickTime - _start) / 8.72) min 1;
-        private _smooth = _prog * _prog * (3 - 2 * _prog);
+        private _elapsed = diag_tickTime - _start;
+        private _prog = ((_elapsed / 8.72) max 0) min 1;
+        private _dir = missionNamespace getVariable ["LL_p8_dir", 0];
 
         private _wantASL = [
-            (_baseASL select 0) + (_smooth * 0.8),
-            (_baseASL select 1) - (_smooth * 0.6),
-            (_baseASL select 2) + (_smooth * 0.4)
+            (_baseASL select 0) + (_prog * 1.4 * sin _dir),
+            (_baseASL select 1) + (_prog * 1.4 * cos _dir),
+            (_baseASL select 2) + (_prog * 0.1)
         ];
-        private _fov = 0.50 - (_smooth * 0.05);
 
-        [_cam, _wantASL, _tgtASL, _fov] call LL_fnc_camApply;
+        private _tgtASL = +_aimASL;
+        private _heli = missionNamespace getVariable ["LL_cam_target", objNull];
+        if (!isNull _heli && {alive _heli}) then {
+            private _w = (((_elapsed - 2.8) / 4.2) max 0) min 1;
+            private _wS = _w * _w * (3 - 2 * _w);
+            _tgtASL = _aimASL vectorAdd (((getPosASLVisual _heli) vectorDiff _aimASL) vectorMultiply _wS);
+        };
+
+        private _fov = 0.55 - (_prog * 0.13);
+
+        [_cam, _wantASL, _tgtASL, _fov] call LL_fnc_camSnap;
     }];
-
-    cutText ["", "BLACK IN", 0.5];
 
     waitUntil { (diag_tickTime - _t0) >= 80.28 };
     cutText ["", "BLACK OUT", 0.4];

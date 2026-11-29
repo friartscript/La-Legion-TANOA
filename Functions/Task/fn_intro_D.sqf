@@ -1,8 +1,6 @@
 params ["_ctx"];
 _ctx params ["_cam", "_heli", "_destPos", "_startPos", "_allUnits", "_t0", "_helipad", "_ppColor", "_ppGrain", "_lzASL", "_ppBlurIntro", "_inboundDir", "_heliHeading"];
 
-call LL_fnc_camReset;
-
 if (isServer) then {
     _heli flyInHeight 45;
     _heli limitSpeed 105;
@@ -10,32 +8,38 @@ if (isServer) then {
 
 missionNamespace setVariable ["LL_p4_t0", _t0 + 30.03];
 
+if (hasInterface) then {
+    private _hASL = getPosASLVisual _heli;
+    private _hDir = getDirVisual _heli;
+    private _spd = ((vectorMagnitude (velocity _heli)) min 40) max 22;
+    private _ahead = _spd * 0.9 * 6.4;
+    private _camASL = [
+        (_hASL select 0) + (sin _hDir * _ahead) + (sin (_hDir + 90) * 105),
+        (_hASL select 1) + (cos _hDir * _ahead) + (cos (_hDir + 90) * 105),
+        (_hASL select 2) - 4
+    ];
+    _camASL = [_camASL, _hASL, [_heli], 6] call LL_fnc_safeCamPos;
+    missionNamespace setVariable ["LL_p4_camASL", _camASL];
+
+    [_cam, _camASL, _hASL vectorAdd [0, 0, 0.3], 0.52] call LL_fnc_camSnap;
+};
+
 private _ehPlan4 = addMissionEventHandler ["EachFrame", {
     private _cam = missionNamespace getVariable ["LL_cam_obj", objNull];
     private _heli = missionNamespace getVariable ["LL_cam_target", objNull];
     if (isNull _cam || isNull _heli) exitWith {};
 
+    private _camASL = missionNamespace getVariable ["LL_p4_camASL", []];
+    if (count _camASL < 3) exitWith {};
+
     private _start = missionNamespace getVariable ["LL_p4_t0", diag_tickTime];
-    private _elapsed = diag_tickTime - _start;
-    private _prog = (_elapsed / 9.39) min 1;
-    private _smooth = _prog * _prog * (3 - 2 * _prog);
+    private _prog = (((diag_tickTime - _start) / 9.39) max 0) min 1;
 
-    private _hASL = getPosASLVisual _heli;
-    private _hDir = getDirVisual _heli;
-    private _angle = _hDir - 50 - (_smooth * 15);
-    private _dist = 42 - (_smooth * 6);
-    private _wantASL = [
-        (_hASL select 0) + (sin _angle * _dist),
-        (_hASL select 1) + (cos _angle * _dist),
-        (_hASL select 2) + 8 - (_smooth * 3)
-    ];
-    private _tgtASL = getPosASLVisual _heli vectorAdd [0, 0, 0.3];
-    private _fov = 0.60 + (_smooth * 0.04);
+    private _tgtASL = (getPosASLVisual _heli) vectorAdd [0, 0, 0.3];
+    private _fov = 0.52 + (_prog * 0.06);
 
-    [_cam, _wantASL, _tgtASL, _fov] call LL_fnc_camApply;
+    [_cam, _camASL, _tgtASL, _fov] call LL_fnc_camSnap;
 }];
-
-if (hasInterface) then { cutText ["", "BLACK IN", 0.5]; };
 
 [] spawn {
     sleep 0.8;
@@ -53,11 +57,7 @@ if (hasInterface) then { cutText ["", "BLACK IN", 0.5]; };
     ] spawn BIS_fnc_dynamicText;
 };
 
-waitUntil { sleep 0.01; (diag_tickTime - _t0) >= 39.02 };
-if (hasInterface) then { cutText ["", "BLACK OUT", 0.4]; };
 waitUntil { sleep 0.01; (diag_tickTime - _t0) >= 39.42 };
 removeMissionEventHandler ["EachFrame", _ehPlan4];
 
-call LL_fnc_camReset;
-
-[_ctx] spawn LL_fnc_intro_E;
+[_ctx] call LL_fnc_intro_E;

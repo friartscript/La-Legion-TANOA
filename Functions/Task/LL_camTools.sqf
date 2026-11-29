@@ -76,25 +76,110 @@ LL_fnc_camApply = {
 };
 
 LL_fnc_findOpenCamSpot = {
-    params ["_center", "_rMin", "_rMax", "_lookAtASL", ["_h", 1.2]];
+    params ["_center", "_rMin", "_rMax", "_lookAtASL", ["_h", 1.2], ["_prefDir", -1], ["_spread", 360]];
 
     private _best = [];
     private _bestScore = -1e6;
     private _types = ["TREE", "SMALL TREE", "BUSH", "ROCK", "ROCKS", "BUILDING", "HOUSE", "WALL", "FENCE"];
 
-    for "_i" from 1 to 40 do {
-        private _p = _center getPos [_rMin + random (_rMax - _rMin), random 360];
+    for "_i" from 1 to 60 do {
+        private _dir = if (_prefDir < 0) then { random 360 } else { (_prefDir + (random _spread) - (_spread / 2) + 360) % 360 };
+        private _p = _center getPos [_rMin + random (_rMax - _rMin), _dir];
         if (!surfaceIsWater _p) then {
             private _asl = [_p select 0, _p select 1, (getTerrainHeightASL _p) + _h];
             private _obst = count nearestTerrainObjects [_p, _types, 6, false, true];
+            private _veh = count nearestObjects [_p, ["AllVehicles"], 6];
             private _flat = (surfaceNormal _p) select 2;
             private _los = !(terrainIntersectASL [_asl, _lookAtASL]) &&
                             { count lineIntersectsSurfaces [_asl, _lookAtASL, objNull, objNull, true, 1, "VIEW", "NONE"] == 0 };
-            private _score = (if (_los) then { 100 } else { 0 }) - (_obst * 10) + (_flat * 20);
+            private _score = (if (_los) then { 100 } else { 0 }) - (_obst * 10) - (_veh * 40) + (_flat * 20);
             if (_score > _bestScore) then { _bestScore = _score; _best = _asl; };
         };
     };
     _best
+};
+
+LL_fnc_camGroundSpot = {
+    params ["_center", "_rMin", "_rMax", "_lookAtASL", "_h", "_prefDir", "_spread"];
+
+    private _spot = [_center, _rMin, _rMax, _lookAtASL, _h, _prefDir, _spread] call LL_fnc_findOpenCamSpot;
+    if (_spot isEqualTo []) then {
+        private _fb = _center getPos [(_rMin + _rMax) / 2, _prefDir];
+        _spot = [_fb select 0, _fb select 1, (getTerrainHeightASL _fb) + _h];
+    };
+    _spot
+};
+
+LL_fnc_camSnap = {
+    params ["_cam", "_posASL", "_tgtASL", "_fov"];
+
+    _cam camSetPos (ASLToAGL _posASL);
+    _cam camSetTarget (ASLToAGL _tgtASL);
+    _cam camSetFov _fov;
+    _cam camCommit 0;
+};
+
+LL_fnc_camRig = {
+    params ["_cam", "_heli", "_off", "_tgtOff", "_fov"];
+
+    _cam camSetPos (_heli modelToWorldVisual _off);
+    _cam camSetTarget (_heli modelToWorldVisual _tgtOff);
+    _cam camSetFov _fov;
+    _cam camCommit 0;
+};
+
+LL_fnc_introHeliPath = {
+    params ["_t"];
+
+    private _tt = (_t max 0) min 29.11;
+    private _tau = (_tt min 21.91) / 21.91;
+    private _dist = 320 * (1 - (1.5 * _tau) + (0.5 * _tau * _tau * _tau));
+    private _vh = 21.906 * (1 - (_tau * _tau));
+    private _descended = 0;
+    private _vv = 0;
+
+    if (_tt <= 21.91) then {
+        _descended = (0.9 * _tt) + ((0.95 / 21.91) * _tt * _tt);
+        _vv = 0.9 + ((1.9 / 21.91) * _tt);
+    } else {
+        private _l = _tt - 21.91;
+        _descended = 40.53 + (2.8 * _l) - (0.5 * (2.41 / 7.2) * _l * _l);
+        _vv = 2.8 - ((2.41 / 7.2) * _l);
+    };
+
+    [_dist, (52 - _descended) max 0, _vh, -_vv]
+};
+
+LL_fnc_introHeliStep = {
+    params ["_heli", "_elapsed", "_destPos", "_lzASL", "_inboundDir", "_heliHeading"];
+
+    if (isNull _heli) exitWith {};
+
+    if (_elapsed >= 29.11) exitWith {
+        private _up = surfaceNormal _destPos;
+        private _right = [sin (_heliHeading + 90), cos (_heliHeading + 90), 0];
+        private _fwd = vectorNormalized (_up vectorCrossProduct _right);
+        _heli setPosASL _lzASL;
+        _heli setVectorDirAndUp [_fwd, _up];
+        _heli setVelocity [0, 0, 0];
+    };
+
+    private _p = [_elapsed] call LL_fnc_introHeliPath;
+    _p params ["_dist", "_alt", "_vh", "_vv"];
+
+    private _pLater = [_elapsed + 0.25] call LL_fnc_introHeliPath;
+    private _decel = (_vh - (_pLater select 2)) / 0.25;
+    private _pitch = ((((_decel * 5) max (-3)) min 9) * (((_vh / 4) min 1) max 0));
+
+    private _pos = _destPos getPos [_dist, _inboundDir];
+    _pos set [2, (_lzASL select 2) + _alt];
+
+    private _dirV = [sin _heliHeading * cos _pitch, cos _heliHeading * cos _pitch, sin _pitch];
+    private _upV = [(-(sin _heliHeading)) * sin _pitch, (-(cos _heliHeading)) * sin _pitch, cos _pitch];
+
+    _heli setPosASL _pos;
+    _heli setVectorDirAndUp [_dirV, _upV];
+    _heli setVelocity [sin _heliHeading * _vh, cos _heliHeading * _vh, _vv];
 };
 
 LL_fnc_pickApproachDir = {
