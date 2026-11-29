@@ -46,7 +46,7 @@ if (hasInterface) then { cutText ["", "BLACK IN", 0.5]; };
             "<t align='center'><t size='1.6' font='PuristaBold' shadow='2'><t color='#000091'>LA LÉ</t><t color='#FFFFFF'>GION [French</t><t color='#E1000F'>Point]</t></t><br/><t size='0.8' font='PuristaMedium' color='#FFFFFF' shadow='2'>%1</t></t>",
             localize "STR_LL_Mission_Subtitle"
         ],
-        -1, 0.16, 6.8, 0.8, 0, 790
+        -1, 0.40, 6.8, 0.8, 0, 790
     ] spawn BIS_fnc_dynamicText;
 };
 
