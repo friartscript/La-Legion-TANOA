@@ -234,10 +234,11 @@ if (hasInterface) then {
             format [
                 "<t align='left'>" +
                 "<t size='1.15' color='#F8FAFC' font='PuristaMedium'>%1</t><br/>" +
-                "<t size='0.85' color='#94A3B8' font='PuristaLight'>VECTEUR D'INSERTION TACTIQUE // CE</t><br/>" +
+                "<t size='0.85' color='#94A3B8' font='PuristaLight'>%2</t><br/>" +
                 "<t size='0.55'><t color='#1E88E5'>━━━━━━ </t><t color='#FFFFFF'>━━━━━━ </t><t color='#E53935'>━━━━━━</t></t>" +
                 "</t>",
-                toUpper _dateTime
+                toUpper _dateTime,
+                toUpper (localize "STR_LL_Intro_Insertion")
             ],
             0.08, 0.74, 6.2, 0.8, 0, 790
         ] spawn BIS_fnc_dynamicText;

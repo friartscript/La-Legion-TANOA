@@ -256,21 +256,21 @@
         <Turkish>Lejyon cepheye doğru yürüyor</Turkish>
     </Key>
     <Key ID="STR_LL_Song_Verse_16">
-        <Original>Singing, we march</Original>
-        <English>Singing, we march</English>
-        <French>En chantant nous marchons</French>
-        <Spanish>Cantando marchamos</Spanish>
-        <German>Singend marschieren wir</German>
-        <Italian>Cantando marciamo</Italian>
-        <Polish>Śpiewając maszerujemy</Polish>
-        <Portuguese>Cantando nós marchamos</Portuguese>
-        <Russian>С песней мы маршируем</Russian>
-        <Czech>Se zpěvem pochodujeme</Czech>
-        <Korean>우리는 노래하며 행진한다</Korean>
-        <Japanese>歌いながら我らは行進する</Japanese>
-        <Chinese>高歌前行</Chinese>
-        <Chinesesimp>高歌前行</Chinesesimp>
-        <Turkish>Şarkı söyleyerek yürüyoruz</Turkish>
+        <Original>Singing, we follow</Original>
+        <English>Singing, we follow</English>
+        <French>En chantant nous suivons</French>
+        <Spanish>Cantando la seguimos</Spanish>
+        <German>Singend folgen wir</German>
+        <Italian>Cantando noi seguiamo</Italian>
+        <Polish>Śpiewając idziemy za nią</Polish>
+        <Portuguese>Cantando nós seguimos</Portuguese>
+        <Russian>С песней мы следуем за ней</Russian>
+        <Czech>Se zpěvem ji následujeme</Czech>
+        <Korean>우리는 노래하며 뒤따른다</Korean>
+        <Japanese>歌いながら我らは従う</Japanese>
+        <Chinese>高歌隨行</Chinese>
+        <Chinesesimp>高歌随行</Chinesesimp>
+        <Turkish>Şarkı söyleyerek takip ediyoruz</Turkish>
     </Key>
     <Key ID="STR_LL_Song_Verse_17">
         <Original>Heirs to its traditions</Original>

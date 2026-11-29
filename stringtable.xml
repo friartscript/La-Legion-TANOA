@@ -2035,6 +2035,74 @@ Ağ doluysa istekleriniz reddedilebilir veya kesintiye uğrayabilir.&lt;br/&gt;&
             <Portuguese>Embarcar no helicóptero</Portuguese>
             <Czech>Nastoupit do vrtulníku</Czech>
         </Key>
+        <Key ID="STR_LL_Intro_Insertion">
+            <Original>Tactical insertion vehicle // CE</Original>
+            <English>Tactical insertion vehicle // CE</English>
+            <French>Vecteur d'insertion tactique // CE</French>
+            <Spanish>Vehículo de inserción táctica // CE</Spanish>
+            <German>Taktisches Einsatzfahrzeug // CE</German>
+            <Italian>Veicolo di inserzione tattica // CE</Italian>
+            <Polish>Pojazd do taktycznego przerzutu // CE</Polish>
+            <Portuguese>Veículo de inserção tática // CE</Portuguese>
+            <Russian>Средство тактической высадки // CE</Russian>
+            <Czech>Prostředek taktického výsadku // CE</Czech>
+            <Korean>전술 투입 수단 // CE</Korean>
+            <Japanese>戦術投入機 // CE</Japanese>
+            <Chinese>戰術投送載具 // CE</Chinese>
+            <Chinesesimp>战术投送载具 // CE</Chinesesimp>
+            <Turkish>Taktik intikal aracı // CE</Turkish>
+        </Key>
+        <Key ID="STR_LL_Intro_TheatreDetail">
+            <Original>South Pacific archipelago // Hostile zone</Original>
+            <English>South Pacific archipelago // Hostile zone</English>
+            <French>Archipel du Pacifique Sud // Zone hostile</French>
+            <Spanish>Archipiélago del Pacífico Sur // Zona hostil</Spanish>
+            <German>Südpazifischer Archipel // Feindliches Gebiet</German>
+            <Italian>Arcipelago del Pacifico meridionale // Zona ostile</Italian>
+            <Polish>Archipelag południowego Pacyfiku // Strefa wroga</Polish>
+            <Portuguese>Arquipélago do Pacífico Sul // Zona hostil</Portuguese>
+            <Russian>Архипелаг в южной части Тихого океана // Враждебная зона</Russian>
+            <Czech>Souostroví v jižním Pacifiku // Nepřátelská oblast</Czech>
+            <Korean>남태평양 군도 // 적대 지역</Korean>
+            <Japanese>南太平洋の群島 // 敵対地域</Japanese>
+            <Chinese>南太平洋群島 // 敵對區域</Chinese>
+            <Chinesesimp>南太平洋群岛 // 敌对区域</Chinesesimp>
+            <Turkish>Güney Pasifik takımadaları // Düşman bölgesi</Turkish>
+        </Key>
+        <Key ID="STR_LL_Mission_Subtitle">
+            <Original>French Foreign Legion operations</Original>
+            <English>French Foreign Legion operations</English>
+            <French>Opérations de la Légion étrangère française</French>
+            <Spanish>Operaciones de la Legión Extranjera francesa</Spanish>
+            <German>Operationen der französischen Fremdenlegion</German>
+            <Italian>Operazioni della Legione straniera francese</Italian>
+            <Polish>Operacje francuskiej Legii Cudzoziemskiej</Polish>
+            <Portuguese>Operações da Legião Estrangeira Francesa</Portuguese>
+            <Russian>Операции Французского иностранного легиона</Russian>
+            <Czech>Operace francouzské cizinecké legie</Czech>
+            <Korean>프랑스 외인부대 작전</Korean>
+            <Japanese>フランス外人部隊の作戦</Japanese>
+            <Chinese>法國外籍兵團行動</Chinese>
+            <Chinesesimp>法国外籍兵团行动</Chinesesimp>
+            <Turkish>Fransız Yabancı Lejyonu operasyonları</Turkish>
+        </Key>
+        <Key ID="STR_LL_Mission_Overview">
+            <Original>Tanoa — French Foreign Legion operations. Solo and co-op for 1–6 players (AI can fill the squad in multiplayer). Secure the archipelago and neutralize threats.</Original>
+            <English>Tanoa — French Foreign Legion operations. Solo and co-op for 1–6 players (AI can fill the squad in multiplayer). Secure the archipelago and neutralize threats.</English>
+            <French>Tanoa — Opérations de la Légion étrangère française. Solo et coop 1 à 6 joueurs (IA disponibles en multijoueur pour compléter l'escouade). Sécurisation de l'archipel et neutralisation des menaces.</French>
+            <Spanish>Tanoa — Operaciones de la Legión Extranjera francesa. En solitario y cooperativo de 1 a 6 jugadores (la IA puede completar el equipo en multijugador). Asegura el archipiélago y neutraliza las amenazas.</Spanish>
+            <German>Tanoa — Operationen der französischen Fremdenlegion. Solo und Koop für 1–6 Spieler (KI kann den Trupp im Mehrspielermodus ergänzen). Sichert den Archipel und neutralisiert Bedrohungen.</German>
+            <Italian>Tanoa — Operazioni della Legione straniera francese. Giocatore singolo e cooperativa per 1–6 giocatori (l'IA può completare la squadra in multigiocatore). Metti in sicurezza l'arcipelago e neutralizza le minacce.</Italian>
+            <Polish>Tanoa — Operacje francuskiej Legii Cudzoziemskiej. Gra solo i kooperacja dla 1–6 graczy (w trybie wieloosobowym SI może uzupełnić drużynę). Zabezpiecz archipelag i zneutralizuj zagrożenia.</Polish>
+            <Portuguese>Tanoa — Operações da Legião Estrangeira Francesa. Solo e cooperativo para 1 a 6 jogadores (a IA pode completar o esquadrão no multijogador). Proteja o arquipélago e neutralize as ameaças.</Portuguese>
+            <Russian>Таноа — операции Французского иностранного легиона. Одиночная игра и кооператив на 1–6 игроков (в сетевой игре бойцы под управлением ИИ могут пополнить отряд). Обеспечьте безопасность архипелага и устраните угрозы.</Russian>
+            <Czech>Tanoa — Operace francouzské cizinecké legie. Hra pro jednoho a kooperace pro 1–6 hráčů (ve hře více hráčů může tým doplnit AI). Zajistěte souostroví a odstraňte hrozby.</Czech>
+            <Korean>타노아 — 프랑스 외인부대 작전. 싱글 플레이 및 1~6인 협동 플레이 (멀티플레이에서 AI로 분대를 채울 수 있습니다). 군도를 확보하고 위협을 제거하십시오.</Korean>
+            <Japanese>タノア — フランス外人部隊の作戦。ソロおよび1～6人協力プレイ（マルチプレイではAIで分隊を補充可能）。群島を確保し、脅威を排除せよ。</Japanese>
+            <Chinese>塔諾亞 — 法國外籍兵團行動。單人及1至6人合作遊玩（多人模式可由AI補充分隊）。保衛群島並消除威脅。</Chinese>
+            <Chinesesimp>塔诺亚 — 法国外籍兵团行动。单人及1至6人合作游玩（多人模式可由AI补充分队）。保卫群岛并消除威胁。</Chinesesimp>
+            <Turkish>Tanoa — Fransız Yabancı Lejyonu operasyonları. Tek oyunculu ve 1–6 kişilik iş birliği (çok oyunculuda ekip yapay zekâ ile tamamlanabilir). Takımadaları güvenceye alın ve tehditleri etkisiz hâle getirin.</Turkish>
+        </Key>
         <Key ID="STR_LL_Intro_Author">
             <Original>MISSION LÉGION ÉTRANGÈRE</Original>
             <English>MISSION FRENCH FOREIGN LEGION</English>
@@ -2478,21 +2546,21 @@ Ağ doluysa istekleriniz reddedilebilir veya kesintiye uğrayabilir.&lt;br/&gt;&
             <Turkish>Lejyon cepheye doğru yürüyor</Turkish>
         </Key>
         <Key ID="STR_LL_Song_Verse_16">
-            <Original>Singing, we march</Original>
-            <English>Singing, we march</English>
-            <French>En chantant nous marchons</French>
-            <Spanish>Cantando marchamos</Spanish>
-            <German>Singend marschieren wir</German>
-            <Italian>Cantando marciamo</Italian>
-            <Polish>Śpiewając maszerujemy</Polish>
-            <Portuguese>Cantando nós marchamos</Portuguese>
-            <Russian>С песней мы маршируем</Russian>
-            <Czech>Se zpěvem pochodujeme</Czech>
-            <Korean>우리는 노래하며 행진한다</Korean>
-            <Japanese>歌いながら我らは行進する</Japanese>
-            <Chinese>高歌前行</Chinese>
-            <Chinesesimp>高歌前行</Chinesesimp>
-            <Turkish>Şarkı söyleyerek yürüyoruz</Turkish>
+            <Original>Singing, we follow</Original>
+            <English>Singing, we follow</English>
+            <French>En chantant nous suivons</French>
+            <Spanish>Cantando la seguimos</Spanish>
+            <German>Singend folgen wir</German>
+            <Italian>Cantando noi seguiamo</Italian>
+            <Polish>Śpiewając idziemy za nią</Polish>
+            <Portuguese>Cantando nós seguimos</Portuguese>
+            <Russian>С песней мы следуем за ней</Russian>
+            <Czech>Se zpěvem ji následujeme</Czech>
+            <Korean>우리는 노래하며 뒤따른다</Korean>
+            <Japanese>歌いながら我らは従う</Japanese>
+            <Chinese>高歌隨行</Chinese>
+            <Chinesesimp>高歌随行</Chinesesimp>
+            <Turkish>Şarkı söyleyerek takip ediyoruz</Turkish>
         </Key>
         <Key ID="STR_LL_Song_Verse_17">
             <Original>Heirs to its traditions</Original>

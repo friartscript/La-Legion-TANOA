@@ -43,7 +43,7 @@ private _verses = [
     [61.33, 4.39, "À ceux qui vont mourir", "STR_LL_Song_Verse_13"],
     [66.18, 4.93, "À ceux qui vont mourir", "STR_LL_Song_Verse_14"],
     [71.56, 3.77, "La Légion marche vers le front", "STR_LL_Song_Verse_15"],
-    [75.78, 4.29, "En chantant nous marchons", "STR_LL_Song_Verse_16"],
+    [75.78, 4.29, "En chantant nous suivons", "STR_LL_Song_Verse_16"],
     [80.58, 4.35, "Héritiers de ses traditions", "STR_LL_Song_Verse_17"],
     [85.33, 4.79, "Nous aussi nous marchons", "STR_LL_Song_Verse_18"]
 ];

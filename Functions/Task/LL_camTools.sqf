@@ -44,42 +44,33 @@ LL_fnc_safeCamPos = {
 };
 
 LL_fnc_camReset = {
-    missionNamespace setVariable ["LL_cam_lastOff", [0, 0, 0]];
+    missionNamespace setVariable ["LL_cam_lastPos", []];
+    missionNamespace setVariable ["LL_cam_lastTarget", []];
     missionNamespace setVariable ["LL_cam_lastT", diag_tickTime];
 };
 
 LL_fnc_camApply = {
-    params ["_cam", "_wantASL", "_tgtASL", "_fov", ["_ignore", []], ["_shake", 0.03], ["_rate", 6]];
+    params ["_cam", "_wantASL", "_tgtASL", "_fov", ["_rate", 6]];
 
     private _now = diag_tickTime;
     private _lastT = missionNamespace getVariable ["LL_cam_lastT", _now];
     private _dt = ((_now - _lastT) max 0) min 0.1;
     missionNamespace setVariable ["LL_cam_lastT", _now];
 
-    private _safe = [_wantASL, _tgtASL, _ignore] call LL_fnc_safeCamPos;
-
-    private _off = _safe vectorDiff _wantASL;
-    private _lastOff = missionNamespace getVariable ["LL_cam_lastOff", [0, 0, 0]];
-    if ((vectorMagnitude _off) < (vectorMagnitude _lastOff)) then {
-        _off = _lastOff vectorAdd ((_off vectorDiff _lastOff) vectorMultiply (1 - exp (-_rate * _dt)));
+    private _lastPos = missionNamespace getVariable ["LL_cam_lastPos", []];
+    private _lastTarget = missionNamespace getVariable ["LL_cam_lastTarget", []];
+    private _pos = +_wantASL;
+    private _target = +_tgtASL;
+    if (count _lastPos == 3 && {count _lastTarget == 3}) then {
+        private _blend = 1 - exp (-_rate * _dt);
+        _pos = _lastPos vectorAdd ((_wantASL vectorDiff _lastPos) vectorMultiply _blend);
+        _target = _lastTarget vectorAdd ((_tgtASL vectorDiff _lastTarget) vectorMultiply _blend);
     };
-    missionNamespace setVariable ["LL_cam_lastOff", _off];
-
-    private _pos = _wantASL vectorAdd _off;
-
-    private _floorZ = ((getTerrainHeightASL _pos) max 0) + 1.2;
-    if ((_pos select 2) < _floorZ) then { _pos set [2, _floorZ]; };
-
-    if (_shake > 0) then {
-        _pos = _pos vectorAdd [
-            (sin (_now * 47) + 0.5 * sin (_now * 113)) * _shake,
-            (cos (_now * 53) + 0.5 * sin (_now * 97)) * _shake,
-            (sin (_now * 61) + 0.5 * cos (_now * 131)) * _shake * 0.7
-        ];
-    };
+    missionNamespace setVariable ["LL_cam_lastPos", _pos];
+    missionNamespace setVariable ["LL_cam_lastTarget", _target];
 
     _cam camSetPos (ASLToAGL _pos);
-    _cam camSetTarget (ASLToAGL _tgtASL);
+    _cam camSetTarget (ASLToAGL _target);
     _cam camSetFov _fov;
     _cam camCommit 0;
 };

@@ -3,6 +3,8 @@
 > **Document de référence pour la refonte intégrale de la cinématique d'introduction (fn_intro_A à fn_intro_H).**  
 > *Objectif : Transformer l'introduction en une séquence cinématographique immersive de calibre professionnel (standard cinéma militaire type Sicario / Black Hawk Down / Act of Valor), éliminer les transitions nauséeuses, épurer les textes et fluidifier la séquence d'atterrissage.*
 
+> **Implémentation actuelle :** le premier plan reste inchangé. Les plans B à H utilisent des positions de caméra en altitude ASL, avec interpolation sans vibration artificielle ; les plans au sol choisissent leur point de départ une fois. L'approche E à G est pilotée uniquement par le serveur en altitude ASL par rapport à la LZ. Les transitions entre plans utilisent un fondu noir puis une réouverture ; les coupes franches proposées dans le storyboard ci-dessous ne décrivent donc plus le montage actuel.
+
 ---
 
 ## 1. DIAGNOSTIC CRITIQUE DES SÉQUENCES ACTUELLES

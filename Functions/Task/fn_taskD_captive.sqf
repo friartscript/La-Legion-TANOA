@@ -255,14 +255,11 @@ _hostage addEventHandler ["Killed", {
     missionNamespace setVariable ["LL_g_taskInProgress", false, true];
 }];
 
-_hostage addAction [
+[
+    _hostage,
     format ["<t color='#FFFF00'>%1</t>", localize "STR_LL_Task_00_Action"],
     {
-        params ["_target", "_caller", "_actionId", "_arguments"];
-        if (missionNamespace getVariable ["LL_TaskDCaptive_Triggered", false]) exitWith {};
-        missionNamespace setVariable ["LL_TaskDCaptive_Triggered", true];
-        
-        _target removeAction _actionId;
+        params ["_target", "_caller"];
         _target setVariable ["LL_Task_Status", "ACTION"];
         
         [_target, _caller] spawn {
@@ -290,8 +287,6 @@ _hostage addAction [
             _hostage switchMove "";
             _hostage setVariable ["LL_Task_Status", "FREE"];
             
-            [_hostage] joinSilent (group _caller);
-            
             { _hostage enableAI _x; } forEach ["MOVE", "AUTOTARGET", "TARGET"];
             _hostage setUnitPos "UP";
             _hostage setSkill ["courage", 1];
@@ -301,12 +296,14 @@ _hostage addAction [
             _hostage disableAI "SUPPRESSION";
             _hostage setBehaviour "CARELESS";
             _hostage setSpeedMode "FULL";
-            
-            [_hostage] spawn {
-                params ["_h"];
-                while {alive _h && group _h == group player} do {
-                    if (vehicle _h == _h && _h distance2D player > 30) then {
-                        _h doMove (getPosATL player);
+
+            [_hostage] joinSilent (group _caller);
+
+            [_hostage, _caller] spawn {
+                params ["_h", "_rescuer"];
+                while {alive _h && alive _rescuer && group _h == group _rescuer} do {
+                    if (vehicle _h == _h && _h distance2D _rescuer > 30) then {
+                        [_h, getPosATL _rescuer] remoteExecCall ["doMove", _h];
                     };
                     sleep 5;
                 };
@@ -316,11 +313,11 @@ _hostage addAction [
             missionNamespace setVariable ["LL_g_taskInProgress", false, true];
         };
     },
-    nil, 6, true, true, "", "_this distance _target < 4"
-];
+    4, false, false
+] call LL_fnc_taskActionRegister;
 
 [
-    group player,
+    [west, independent],
     ["task_d_captive"],
     [
         localize "STR_LL_Task_00_Desc",

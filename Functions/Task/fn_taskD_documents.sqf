@@ -78,7 +78,6 @@ if (count _sitePrimary == 3) then {
 missionNamespace setVariable ["LL_g_usedTaskPos", _usedPositions];
 
 missionNamespace setVariable ["LL_TaskD_Doc_NumZones", _numSpawns, true];
-missionNamespace setVariable ["LL_TaskD_Doc_Triggered", false, true];
 private _targetIndex = floor random _numSpawns;
 missionNamespace setVariable ["LL_TaskD_Doc_AllUnits", [], true];
 private _officersData = [];
@@ -259,43 +258,16 @@ for "_i" from 0 to (_numSpawns - 1) do {
                 }];
             };
 
-            private _actionTitle = format ["<t color='#FFFF00'>%1</t>", localize "STR_LL_Task_01_Action"];
-            
             [
-                _unit, 
-                _actionTitle, 
-                "\a3\ui_f\data\IGUI\Cfg\holdactions\holdAction_search_ca.paa", 
-                "\a3\ui_f\data\IGUI\Cfg\holdactions\holdAction_search_ca.paa", 
-                "_this distance _target < 3", 
-                "true", 
-                { (_this select 1) playActionNow "PutDown"; }, 
-                {}, 
+                _unit,
+                format ["<t color='#FFFF00'>%1</t>", localize "STR_LL_Task_01_Action"],
                 {
-                    params ["_target", "_caller", "_actionId", "_arguments"];
-                    _arguments params ["_unit"];
-                    
-                    if (missionNamespace getVariable ["LL_TaskD_Doc_Triggered", false]) exitWith {};
-                    missionNamespace setVariable ["LL_TaskD_Doc_Triggered", true];
-                    
-                    private _docClass = "";
-                    {
-                        if (isClass (configFile >> "CfgWeapons" >> _x)) exitWith { _docClass = _x; };
-                    } forEach ["Files_F", "Document_01_F", "Item_File1"];
-                    if (_docClass != "" && { _caller canAdd _docClass }) then {
-                        _caller addItem _docClass;
-                    };
-                    systemChat (localize "STR_LL_Task_01_Retrieved");
-                    
-                    [_target, _actionId] call BIS_fnc_holdActionRemove;
-                    [_unit] call (missionNamespace getVariable "LL_fnc_taskD_docComplete");
-                }, 
-                {}, 
-                [_unit], 
-                1.5, 
-                10, 
-                true, 
-                false
-            ] call BIS_fnc_holdActionAdd;
+                    params ["_target", "_caller"];
+                    [_caller] remoteExecCall ["LL_fnc_taskDocumentReward", _caller];
+                    [_target] call (missionNamespace getVariable "LL_fnc_taskD_docComplete");
+                },
+                3, true
+            ] call LL_fnc_taskActionRegister;
             
             private _alivePlayers = allPlayers select { alive _x };
             private _allTaskUnits = missionNamespace getVariable ["LL_TaskD_Doc_AllUnits", []];
@@ -324,7 +296,7 @@ for "_i" from 0 to (_numSpawns - 1) do {
 };
 
 [
-    group player,
+    [west, independent],
     ["task_d_documents"],
     [
         localize "STR_LL_Task_01_Desc",

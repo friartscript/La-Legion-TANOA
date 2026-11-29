@@ -3,6 +3,11 @@ _ctx params ["_cam", "_heli", "_destPos", "_startPos", "_allUnits", "_t0", "_hel
 
 call LL_fnc_camReset;
 
+if (hasInterface) then {
+    cutText ["", "BLACK OUT", 0.4];
+    sleep 0.4;
+};
+
 missionNamespace setVariable ["LL_cam_obj", _cam];
 missionNamespace setVariable ["LL_cam_target", _heli];
 missionNamespace setVariable ["LL_p2_t0", _t0 + 10.11];
@@ -29,23 +34,25 @@ private _ehPlan2 = addMissionEventHandler ["EachFrame", {
     private _tgtASL = getPosASLVisual _heli vectorAdd [0, 0, 0.5];
     private _fov = 0.65 - (_smooth * 0.08);
 
-    [_cam, _wantASL, _tgtASL, _fov, [_heli], 0.02] call LL_fnc_camApply;
+    [_cam, _wantASL, _tgtASL, _fov] call LL_fnc_camApply;
 }];
+
+if (hasInterface) then { cutText ["", "BLACK IN", 0.5]; };
 
 [] spawn {
     sleep 0.5;
     [
-        "<t align='center'>" +
-        "<t size='1.25' font='PuristaMedium' color='#4FC3F7'>M I S S I O N</t><br/>" +
-        "<t size='1.75' font='PuristaBold' color='#FFFFFF'>L É G I O N</t><br/>" +
-        "<t size='1.55' font='PuristaBold' color='#EF4444'>É T R A N G È R E</t><br/>" +
-        "<t size='0.55'><t color='#1E88E5'>━━━━━━ </t><t color='#FFFFFF'>━━━━━━ </t><t color='#E53935'>━━━━━━</t></t>" +
-        "</t>",
+        format [
+            "<t align='center'><t size='1.6' font='PuristaBold' shadow='2'><t color='#000091'>LA LÉ</t><t color='#FFFFFF'>GION [French</t><t color='#E1000F'>Point]</t></t><br/><t size='0.8' font='PuristaMedium' color='#FFFFFF' shadow='2'>%1</t></t>",
+            localize "STR_LL_Mission_Subtitle"
+        ],
         -1, 0.16, 6.8, 0.8, 0, 790
     ] spawn BIS_fnc_dynamicText;
 };
 
-waitUntil { (diag_tickTime - _t0) >= 19.48 };
+waitUntil { sleep 0.01; (diag_tickTime - _t0) >= 19.08 };
+if (hasInterface) then { cutText ["", "BLACK OUT", 0.4]; };
+waitUntil { sleep 0.01; (diag_tickTime - _t0) >= 19.48 };
 removeMissionEventHandler ["EachFrame", _ehPlan2];
 
 call LL_fnc_camReset;

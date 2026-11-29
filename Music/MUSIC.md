@@ -71,8 +71,8 @@
 > **La Légion marche vers le front**  
 > *The Legion marches to the front*  
 >  
-> **En chantant nous marchons**  
-> *Singing, we march*  
+> **En chantant nous suivons**  
+> *Singing, we follow*  
 >  
 > **Héritiers de ses traditions**  
 > *Heirs to its traditions*  
@@ -145,7 +145,7 @@ FIN DU MORCEAU : 01:30.72
 | **13** | **01:01.33** | 01:05.72 | 4.39 s | « À ceux qui vont mourir » | *« To those who are about to die »* | `STR_LL_Song_Verse_13` | **Plan 6** : Freinage d'assaut, approche sol immédiate |
 | **14** | **01:06.18** | 01:11.11 | 4.93 s | « À ceux qui vont mourir » *(répétition)* | *« To those who are about to die »* | `STR_LL_Song_Verse_14` | **Plan 7** : Posé / touchdown au sol, poussière soufflée |
 | **15** | **01:11.56** | 01:15.33 | 3.77 s | « La Légion marche vers le front » | *« The Legion marches to the front »* | `STR_LL_Song_Verse_15` | **Phase Sol** : Débarquement escouade, vue 1ère personne |
-| **16** | **01:15.78** | 01:20.07 | 4.29 s | « En chantant nous marchons » | *« Singing, we march »* | `STR_LL_Song_Verse_16` | **Phase Sol** : Redécollage appareil, prise en main joueur |
+| **16** | **01:15.78** | 01:20.07 | 4.29 s | « En chantant nous suivons » | *« Singing, we follow »* | `STR_LL_Song_Verse_16` | **Phase Sol** : Redécollage appareil, prise en main joueur |
 | **17** | **01:20.58** | 01:24.93 | 4.35 s | « Héritiers de ses traditions » | *« Heirs to its traditions »* | `STR_LL_Song_Verse_17` | **Phase Sol** : En formation au sol, briefing opérationnel |
 | **18** | **01:25.33** | 01:30.12 | 4.79 s | « Nous aussi nous marchons » | *« We too, we march »* | `STR_LL_Song_Verse_18` | **Phase Sol** : Final orchestral solennel |
 | **--** | **01:30.12** | 01:30.72 | 0.60 s | *(Accord martial final & extinction sonore)* | *—* | *—* | **Action** : Clôture du calque sous-titres à 90.72 s |
@@ -154,7 +154,7 @@ FIN DU MORCEAU : 01:30.72
 
 ## ⚙️ 4. Architecture Technique dans la Mission
 
-- **Déclencheur d'exécution** : Lancé de manière autonome dans [`fn_intro_01.sqf`](file:///c:/Users/kevin/Documents/Arma%203/missions/La Legion [FrenchPoint].Tanoa/Functions/Task/fn_intro_01.sqf) dès que la musique `Legion_001` démarre :
+- **Déclencheur d'exécution** : Lancé de manière autonome dans [`fn_intro_A.sqf`](../Functions/Task/fn_intro_A.sqf) dès que la musique `Legion_001` démarre :
   ```sqf
   [_t0] spawn LL_fnc_subtitles_legion;
   ```

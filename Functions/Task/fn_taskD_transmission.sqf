@@ -76,7 +76,7 @@ private _firstLogicPos = getPosATL (_selectedLogics select 0);
 if (_firstLogicPos isEqualTo [0,0,0]) then { _firstLogicPos = getPos (_selectedLogics select 0); };
 
 [
-    group player,
+    [west, independent],
     ["task_d_transmission"],
     [
         localize "STR_LL_Task_D_Transmission_Desc",
@@ -182,7 +182,7 @@ for "_i" from 0 to (_numRadios - 1) do {
 
     private _taskChildId = format ["task_d_transmission_radio_%1", _i];
     [
-        group player,
+        [west, independent],
         [_taskChildId, "task_d_transmission"],
         [
             localize "STR_LL_Task_D_Transmission_Sub_Desc",
@@ -197,17 +197,13 @@ for "_i" from 0 to (_numRadios - 1) do {
         false
     ] call BIS_fnc_taskCreate;
 
-    _radio addAction [
+    _radio setVariable ["LL_TaskD_Trans_ChildId", _taskChildId];
+    [
+        _radio,
         format ["<t color='#FFFF00'>%1</t>", localize "STR_LL_Task_D_Transmission_Action"],
         {
-            params ["_target", "_caller", "_actionId", "_arguments"];
-            _arguments params ["_radio", "_taskChildId"];
-
-            if (_radio getVariable ["LL_TaskD_Trans_Triggered", false]) exitWith {};
-            _radio setVariable ["LL_TaskD_Trans_Triggered", true, true];
-
-            _target removeAction _actionId;
-            _caller playActionNow "PutDown";
+            params ["_radio", "_caller"];
+            private _taskChildId = _radio getVariable "LL_TaskD_Trans_ChildId";
 
             private _pos = getPosATL _radio;
             private _charge = createVehicle ["DemoCharge_F", _pos, [], 0, "CAN_COLLIDE"];
@@ -293,7 +289,6 @@ for "_i" from 0 to (_numRadios - 1) do {
                 };
             };
         },
-        [_radio, _taskChildId],
-        10, true, true, "", "_this distance _target < 4", 4
-    ];
+        4, false, true, 10
+    ] call LL_fnc_taskActionRegister;
 };

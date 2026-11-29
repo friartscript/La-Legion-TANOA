@@ -186,7 +186,7 @@ private _subVeh1 = "task_tigris_veh_1";
 private _subVeh2 = "task_tigris_veh_2";
 
 [
-    group player,
+    [west, independent],
     ["task_tigris"],
     [
         localize "STR_LL_Task_08_Desc",
@@ -203,7 +203,7 @@ private _subVeh2 = "task_tigris_veh_2";
 call LL_fnc_saveProgress;
 
 [
-    group player,
+    [west, independent],
     [_subVehicles, "task_tigris"],
     [
         localize "STR_LL_Task_08_MarkerVehicles",
@@ -220,7 +220,7 @@ call LL_fnc_saveProgress;
 call LL_fnc_saveProgress;
 
 [
-    group player,
+    [west, independent],
     [_subVeh1, _subVehicles],
     [
         localize "STR_LL_Task_08_MarkerVehicles",
@@ -237,7 +237,7 @@ call LL_fnc_saveProgress;
 call LL_fnc_saveProgress;
 
 [
-    group player,
+    [west, independent],
     [_subVeh2, _subVehicles],
     [
         localize "STR_LL_Task_08_MarkerVehicles",
@@ -271,15 +271,11 @@ call LL_fnc_saveProgress;
 
 private _addActionCode = {
     params ["_target"];
-    _target addAction [
+    [
+        _target,
         format ["<t color='#FFFF00'>%1</t>", localize "STR_LL_Task_D_Transmission_Action"],
         {
-            params ["_target", "_caller", "_actionId"];
-            if (_target getVariable ["LL_TaskD_Tigris_Triggered", false]) exitWith {};
-            _target setVariable ["LL_TaskD_Tigris_Triggered", true, true];
-            
-            _target removeAction _actionId;
-            _caller playActionNow "PutDown";
+            params ["_target", "_caller"];
             
             private _pos = getPosATL _target;
             private _charge = createVehicle ["DemoCharge_F", _pos, [], 0, "CAN_COLLIDE"];
@@ -338,8 +334,8 @@ private _addActionCode = {
                 };
             };
         },
-        nil, 6.0, true, true, "", "alive _target && _this distance _target < 7 && !(_target getVariable ['LL_TaskD_Tigris_Triggered', false])", 7
-    ];
+        7
+    ] call LL_fnc_taskActionRegister;
 };
 
 [_dca1] call _addActionCode;

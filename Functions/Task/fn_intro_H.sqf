@@ -77,31 +77,30 @@ if (hasInterface) then {
 
     missionNamespace setVariable ["LL_p8_t0", _t0 + 71.56];
     missionNamespace setVariable ["LL_p8_baseASL", _camGround8];
+    missionNamespace setVariable ["LL_p8_targetASL", _lookASL];
 
     private _ehPlan8 = addMissionEventHandler ["EachFrame", {
         private _cam = missionNamespace getVariable ["LL_cam_obj", objNull];
         if (isNull _cam) exitWith {};
 
-        private _teamPos = missionNamespace getVariable ["MISSION_intro_lz", [0,0,0]];
-        if (!isNil "vehicule_team" && {!isNull vehicule_team}) then { _teamPos = getPosATL vehicule_team; };
+        private _baseASL = missionNamespace getVariable ["LL_p8_baseASL", [0,0,0]];
+        private _tgtASL = missionNamespace getVariable ["LL_p8_targetASL", [0,0,0]];
 
         private _start = missionNamespace getVariable ["LL_p8_t0", diag_tickTime];
         private _prog = ((diag_tickTime - _start) / 8.72) min 1;
         private _smooth = _prog * _prog * (3 - 2 * _prog);
 
-        private _angle = 220 + (_smooth * 75);
-        private _dist = 14 - (_smooth * 2.5);
-        private _wantPos = [
-            (_teamPos select 0) + (sin _angle * _dist),
-            (_teamPos select 1) + (cos _angle * _dist),
-            (_teamPos select 2) + 1.4 + (_smooth * 0.4)
+        private _wantASL = [
+            (_baseASL select 0) + (_smooth * 0.8),
+            (_baseASL select 1) - (_smooth * 0.6),
+            (_baseASL select 2) + (_smooth * 0.4)
         ];
-        private _wantASL = AGLToASL _wantPos;
-        private _tgtASL = AGLToASL [_teamPos select 0, _teamPos select 1, (_teamPos select 2) + 1.1];
         private _fov = 0.50 - (_smooth * 0.05);
 
-        [_cam, _wantASL, _tgtASL, _fov, [], 0.015] call LL_fnc_camApply;
+        [_cam, _wantASL, _tgtASL, _fov] call LL_fnc_camApply;
     }];
+
+    cutText ["", "BLACK IN", 0.5];
 
     waitUntil { (diag_tickTime - _t0) >= 80.28 };
     cutText ["", "BLACK OUT", 0.4];

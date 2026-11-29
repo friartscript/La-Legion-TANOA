@@ -32,8 +32,10 @@ private _ehPlan4 = addMissionEventHandler ["EachFrame", {
     private _tgtASL = getPosASLVisual _heli vectorAdd [0, 0, 0.3];
     private _fov = 0.60 + (_smooth * 0.04);
 
-    [_cam, _wantASL, _tgtASL, _fov, [_heli], 0.02] call LL_fnc_camApply;
+    [_cam, _wantASL, _tgtASL, _fov] call LL_fnc_camApply;
 }];
+
+if (hasInterface) then { cutText ["", "BLACK IN", 0.5]; };
 
 [] spawn {
     sleep 0.8;
@@ -41,16 +43,19 @@ private _ehPlan4 = addMissionEventHandler ["EachFrame", {
         format [
             "<t align='center'>" +
             "<t size='1.25' color='#FFFFFF' font='PuristaMedium'>%1</t><br/>" +
-            "<t size='0.85' color='#94A3B8' font='PuristaLight'>ARCHIPEL DU PACIFIQUE SUD // ZONE HOSTILE</t><br/>" +
+            "<t size='0.85' color='#94A3B8' font='PuristaLight'>%2</t><br/>" +
             "<t size='0.55'><t color='#1E88E5'>━━━━ </t><t color='#FFFFFF'>━━━━ </t><t color='#E53935'>━━━━</t></t>" +
             "</t>",
-            toUpper (localize "STR_LL_Intro_Theatre")
+            toUpper (localize "STR_LL_Intro_Theatre"),
+            toUpper (localize "STR_LL_Intro_TheatreDetail")
         ],
         -1, 0.18, 6.2, 0.8, 0, 790
     ] spawn BIS_fnc_dynamicText;
 };
 
-waitUntil { (diag_tickTime - _t0) >= 39.42 };
+waitUntil { sleep 0.01; (diag_tickTime - _t0) >= 39.02 };
+if (hasInterface) then { cutText ["", "BLACK OUT", 0.4]; };
+waitUntil { sleep 0.01; (diag_tickTime - _t0) >= 39.42 };
 removeMissionEventHandler ["EachFrame", _ehPlan4];
 
 call LL_fnc_camReset;

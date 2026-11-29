@@ -5,13 +5,13 @@ class Header
     maxPlayers = 6;
 };
 
-briefingName = "MISSION LÉGION ÉTRANGÈRE";
-onLoadName = "MISSION LÉGION ÉTRANGÈRE";
-onLoadMission = "Tanoa — Opérations de la Légion Étrangère (SP / COOP 1-6 + IA)";
+briefingName = "LA LÉGION [FrenchPoint]";
+onLoadName = "LA LÉGION [FrenchPoint]";
+onLoadMission = "$STR_LL_Mission_Subtitle";
 author = "Friart Script";
 loadScreen = "loadScreen.jpg";
 overviewPicture = "overviewPicture.jpg";
-overviewText = "Tanoa — Opérations de la Légion Étrangère. Solo & Coop 1-6 (IA disponibles en multi pour compléter l'escouade). Sécurisation de l'archipel et neutralisation des menaces.";
+overviewText = "$STR_LL_Mission_Overview";
 disabledAI = 0;
 
 respawn = 3;
@@ -140,6 +140,9 @@ class CfgFunctions
             class taskBonus {};
             class taskC {};
             class taskCleanup {};
+            class taskActionRegister {};
+            class taskActionInvoke {};
+            class taskDocumentReward {};
             class taskD_captive {};
             class taskD_chemical {};
             class taskD_chemical_01 {};

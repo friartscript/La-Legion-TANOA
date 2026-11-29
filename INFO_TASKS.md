@@ -102,30 +102,23 @@ _unit setVariable ["LL_Task_Status", "WAIT"];
 
 ## 4. Règles des addActions de tâche
 
-### Couleur jaune obligatoire
-Les addActions **spécifiques à une tâche** (interaction avec un PNJ, désamorçage...) utilisent **toujours la couleur jaune** (`#FFFF00`). Les addActions permanentes d'escouade/support restent blanches.
+### Couleur jaune et installation multijoueur
+Les actions **spécifiques à une tâche** utilisent la couleur jaune (`#FFFF00`). Les actions permanentes d'escouade/support restent blanches. Le serveur installe les interactions d'objectif avec `LL_fnc_taskActionRegister` : elles sont disponibles sur chaque client et pour les joueurs qui rejoignent ensuite. Leur traitement reste sur le serveur.
 
 ```sqf
-_unit addAction [
+[
+    _unit,
     format ["<t color='#FFFF00'>%1</t>", localize "STR_LL_Task_XX_Action"],
     {
-        params ["_target", "_caller", "_actionId", "_arguments"];
-        // Lancement direct de la suite du scénario
-        ["scenario", _arguments] spawn LL_fnc_taskXX;
+        params ["_target", "_caller"];
+        [_target, _caller] spawn LL_fnc_taskXX;
     },
-    ...
-];
+    4
+] call LL_fnc_taskActionRegister;
 ```
 
 ### Distance d'interaction & Anti-double déclenchement
-La condition de visibilité doit forcer le joueur à s'approcher (ex: `_this distance _target < 4`).
-Toujours utiliser une variable de verrouillage locale pour éviter qu'un scénario se déclenche deux fois.
-
-```sqf
-if (missionNamespace getVariable ["LL_TaskXX_Triggered", false]) exitWith {};
-missionNamespace setVariable ["LL_TaskXX_Triggered", true];
-_target removeAction _id; 
-```
+La distance est vérifiée sur le client et à nouveau sur le serveur. Le serveur verrouille chaque cible avant de lancer son scénario et diffuse cet état pour masquer l'action à tous, y compris en cas d'interactions simultanées. Pour une fouille maintenue sur un corps, passer `true` après la distance ; les effets locaux au joueur doivent être exécutés sur son client.
 
 ---
 

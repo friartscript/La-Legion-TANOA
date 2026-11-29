@@ -29,11 +29,13 @@ private _ehPlan3 = addMissionEventHandler ["EachFrame", {
         (_hASL select 1) + (cos _angle * _dist),
         (_hASL select 2) - 8 + (_smooth * 4)
     ];
-    private _tgtASL = _heli modelToWorldVisual [0, 1, 1.0];
+    private _tgtASL = AGLToASL (_heli modelToWorldVisual [0, 1, 1.0]);
     private _fov = 0.62 - (_smooth * 0.06);
 
-    [_cam, _wantASL, _tgtASL, _fov, [_heli], 0.02] call LL_fnc_camApply;
+    [_cam, _wantASL, _tgtASL, _fov] call LL_fnc_camApply;
 }];
+
+if (hasInterface) then { cutText ["", "BLACK IN", 0.5]; };
 
 [] spawn {
     sleep 0.8;
@@ -49,7 +51,9 @@ private _ehPlan3 = addMissionEventHandler ["EachFrame", {
     ] spawn BIS_fnc_dynamicText;
 };
 
-waitUntil { (diag_tickTime - _t0) >= 30.03 };
+waitUntil { sleep 0.01; (diag_tickTime - _t0) >= 29.63 };
+if (hasInterface) then { cutText ["", "BLACK OUT", 0.4]; };
+waitUntil { sleep 0.01; (diag_tickTime - _t0) >= 30.03 };
 removeMissionEventHandler ["EachFrame", _ehPlan3];
 
 call LL_fnc_camReset;

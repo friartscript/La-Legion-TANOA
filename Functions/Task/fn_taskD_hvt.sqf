@@ -339,7 +339,7 @@ private _fn_triggerAlert = {
 } forEach (_allGuards + [_hvt]);
 
 [
-    group player,
+    [west, independent],
     ["task_d_hvt"],
     [
         localize "STR_LL_Task_D_HVT_Desc",

@@ -913,22 +913,6 @@ private _fnc_findSafeLandPos = {
 
     [_truck] call _fnc_chemical_effects;
 
-    _truck addAction [
-        format ["<t color='#FFFF00'>%1</t>", localize "STR_LL_Task_04_Action"],
-        {
-            params ["_target", "_caller", "_actionId", "_arguments"];
-            _arguments params ["_fnc_extract"];
-            if (_target getVariable ["LL_TaskDChemical_Triggered", false]) exitWith {};
-            _target setVariable ["LL_TaskDChemical_Triggered", true];
-
-            _target removeAction _actionId;
-            _caller playActionNow "PutDown";
-
-            [_target] spawn _fnc_extract;
-        },
-        [_fnc_chemical_extract], 6.0, true, true, "", "alive _target && _this distance _target < 15", 15
-    ];
-
 } forEach _selectedLogics;
 
 missionNamespace setVariable ["LL_TaskDChemical_RemainingTrucks", _allTrucks];
@@ -937,7 +921,7 @@ missionNamespace setVariable ["LL_TaskDChemical_AllUnits", _allUnits];
 private _mainDest = if (count _allTrucks > 0) then { [_allTrucks select 0, true] } else { _centerPos };
 
 [
-    group player,
+    [west, independent],
     ["task_chemical"],
     [
         localize "STR_LL_Task_04_Desc",
@@ -961,7 +945,7 @@ call LL_fnc_saveProgress;
     private _subPrio = if (_idx == 1) then { 4 } else { 3 };
 
     [
-        group player,
+        [west, independent],
         [_subTaskID, "task_chemical"],
         [
             format ["%1 (%2/%3)", localize "STR_LL_Task_04_MarkerMain", _idx, count _allTrucks],
@@ -977,6 +961,18 @@ call LL_fnc_saveProgress;
     ] call BIS_fnc_taskCreate;
 
     _truck setVariable ["LL_TaskDChemical_SubTask", _subTaskID];
+} forEach _allTrucks;
+
+{
+    [
+        _x,
+        format ["<t color='#FFFF00'>%1</t>", localize "STR_LL_Task_04_Action"],
+        {
+            params ["_target", "_caller"];
+            [_target] spawn (missionNamespace getVariable "LL_fnc_taskD_chemical_extract");
+        },
+        15
+    ] call LL_fnc_taskActionRegister;
 } forEach _allTrucks;
 
 if (count _allTrucks > 0) then {
