@@ -4,36 +4,9 @@ params [
     ["_locMarker", "", [""]]
 ];
 
-if (_locMarker == "" || !(_locMarker in allMapMarkers)) exitWith { missionNamespace setVariable ["LL_g_taskInProgress", false, true]; false };
-
-private _fnc_findSafeLandPos = {
-    params ["_center", "_minDist", "_maxDist", ["_prefDir", -1], ["_dirArc", 120]];
-    private _res = [];
-    for "_attempt" from 1 to 24 do {
-        private _d = if (_prefDir >= 0) then {
-            (_prefDir - (_dirArc / 2) + random _dirArc + 360) % 360
-        } else {
-            random 360
-        };
-        private _dist = _minDist + random ((_maxDist - _minDist) max 5);
-        private _test = _center getPos [_dist, _d];
-        if (!surfaceIsWater _test) exitWith {
-            _test set [2, 0];
-            _res = _test;
-        };
-    };
-    if (_res isEqualTo []) then {
-        for "_r" from _minDist to 10 step -10 do {
-            for "_stepD" from 0 to 315 step 45 do {
-                private _tp = _center getPos [_r, _stepD];
-                if (!surfaceIsWater _tp) exitWith { _res = _tp; };
-            };
-            if (!(_res isEqualTo [])) exitWith {};
-        };
-    };
-    if (_res isEqualTo []) then { _res = +_center; };
-    _res set [2, 0];
-    _res
+if (_locMarker == "" || { !(_locMarker in allMapMarkers) }) exitWith {
+    missionNamespace setVariable ["LL_g_taskInProgress", false, true];
+    false
 };
 
 private _centerPos = getMarkerPos _locMarker;
@@ -45,51 +18,54 @@ private _nearLogics = nearestObjects [_centerPos, ["Logic"], _radius];
 private _usedPositions = missionNamespace getVariable ["LL_g_usedTaskPos", []];
 private _validSpawnPoints = (_nearLogics + _nearHelipads) select {
     private _candidate = _x;
-    !(_candidate getVariable ["LL_logic_occupied", false]) && 
+    !(_candidate getVariable ["LL_logic_occupied", false]) &&
     { (_usedPositions findIf { _x distance2D _candidate < 20 }) == -1 }
 };
 
-private _hvtPos = _centerPos;
+private _hvtPos = +_centerPos;
+private _hvtDir = random 360;
 private _otherLogics = [];
 private _sitePrimary = missionNamespace getVariable [format ["LL_g_sitePrimaryPos_%1", _locMarker], []];
 
 if (count _sitePrimary == 3) then {
     _hvtPos = +_sitePrimary;
-    _otherLogics = _validSpawnPoints select { (getPosATL _x) distance2D _hvtPos > 2 };
-    _usedPositions pushBack _hvtPos;
-    missionNamespace setVariable ["LL_g_usedTaskPos", _usedPositions];
+    private _primaryMatches = _validSpawnPoints select { (getPosATL _x) distance2D _hvtPos < 2 };
+    if (count _primaryMatches > 0) then {
+        private _pl = _primaryMatches select 0;
+        _pl setVariable ["LL_logic_occupied", true];
+        _hvtDir = _pl getVariable ["LL_spot_dir", getDir _pl];
+    };
+    _otherLogics = (_validSpawnPoints select { (getPosATL _x) distance2D _hvtPos > 2 }) call BIS_fnc_arrayShuffle;
 } else {
     if (count _validSpawnPoints > 0) then {
         private _shuffled = _validSpawnPoints call BIS_fnc_arrayShuffle;
         private _chosenLogic = _shuffled select 0;
         _chosenLogic setVariable ["LL_logic_occupied", true];
         _hvtPos = getPosATL _chosenLogic;
+        _hvtDir = _chosenLogic getVariable ["LL_spot_dir", getDir _chosenLogic];
         _otherLogics = _shuffled select [1, (count _shuffled - 1)];
-        _usedPositions pushBack _hvtPos;
-        missionNamespace setVariable ["LL_g_usedTaskPos", _usedPositions];
     } else {
-        _hvtPos = _centerPos getPos [60 + random 80, random 360];
-        _usedPositions pushBack _hvtPos;
-        missionNamespace setVariable ["LL_g_usedTaskPos", _usedPositions];
+        _hvtPos = [_centerPos, 35, (_radius min 120), -1, 360, 2.5, 0.90] call LL_fnc_findSafeLandPos;
     };
 };
 
-_hvtPos set [2, (_hvtPos select 2) + 0.2];
-
 private _nearBldgHVT = nearestBuilding _hvtPos;
+private _hvtIndoor = false;
 if (!isNull _nearBldgHVT && { _hvtPos distance2D _nearBldgHVT < 35 }) then {
     private _cfgHVT = configFile >> "CfgVehicles" >> (typeOf _nearBldgHVT);
     private _doorsHVT = if (isClass _cfgHVT) then { getNumber (_cfgHVT >> "numberOfDoors") } else { 0 };
-    private _isSealedHVT = false;
+    private _refHvt = [_hvtPos, _nearBldgHVT] call LL_fnc_findIndoorSpot;
+    _refHvt params ["_refPos", "_openDir", "_minClr", "_avgClr", "_hasRoof"];
 
-    if (_doorsHVT == 0) then {
+    private _isSealedHVT = (_minClr < 0.48);
+    if (!_isSealedHVT && { _doorsHVT == 0 }) then {
         private _hasExitHVT = false;
-        private _spASLHVT = ATLToASL [_hvtPos select 0, _hvtPos select 1, (_hvtPos select 2) + 1.0];
+        private _spASLHVT = ATLToASL [_refPos select 0, _refPos select 1, (_refPos select 2) + 1.0];
         for "_deg" from 0 to 315 step 45 do {
             private _outASLHVT = ATLToASL [
-                (_hvtPos select 0) + (sin _deg * 8),
-                (_hvtPos select 1) + (cos _deg * 8),
-                (_hvtPos select 2) + 1.0
+                (_refPos select 0) + (sin _deg * 8),
+                (_refPos select 1) + (cos _deg * 8),
+                (_refPos select 2) + 1.0
             ];
             if (!lineIntersects [_spASLHVT, _outASLHVT]) exitWith { _hasExitHVT = true; };
         };
@@ -98,49 +74,80 @@ if (!isNull _nearBldgHVT && { _hvtPos distance2D _nearBldgHVT < 35 }) then {
 
     if (_isSealedHVT) then {
         private _altPtHVT = objNull;
+        private _altRefHVT = [];
         {
             private _cPosHVT = getPosATL _x;
             private _cBldgHVT = nearestBuilding _cPosHVT;
             private _cDoorsHVT = if (!isNull _cBldgHVT) then { getNumber (configFile >> "CfgVehicles" >> (typeOf _cBldgHVT) >> "numberOfDoors") } else { 0 };
-            if (_cDoorsHVT > 0) exitWith { _altPtHVT = _x; };
+            if (_cDoorsHVT > 0) then {
+                private _candRef = [_cPosHVT, _cBldgHVT] call LL_fnc_findIndoorSpot;
+                if ((_candRef select 2) >= 0.48) exitWith {
+                    _altPtHVT = _x;
+                    _altRefHVT = _candRef;
+                };
+            };
         } forEach _validSpawnPoints;
 
         if (!isNull _altPtHVT) then {
             _altPtHVT setVariable ["LL_logic_occupied", true];
-            _hvtPos = getPosATL _altPtHVT;
-            _hvtPos set [2, (_hvtPos select 2) + 0.2];
+            _hvtPos = _altRefHVT select 0;
+            _hvtDir = _altRefHVT select 1;
+            _hvtIndoor = _altRefHVT select 4;
+            _nearBldgHVT = nearestBuilding _hvtPos;
+            _doorsHVT = if (!isNull _nearBldgHVT) then { getNumber (configFile >> "CfgVehicles" >> (typeOf _nearBldgHVT) >> "numberOfDoors") } else { 0 };
         } else {
-            private _safeOutHVT = [_centerPos, 15, 65, 4, 0, 0.3, 0] call BIS_fnc_findSafePos;
-            if (count _safeOutHVT == 2) then {
-                _hvtPos = [_safeOutHVT select 0, _safeOutHVT select 1, 0.2];
-            };
+            _hvtPos = [_centerPos, 15, 70, -1, 360, 2.5, 0.90] call LL_fnc_findSafeLandPos;
+            _hvtPos set [2, 0.05];
+            _hvtIndoor = false;
         };
+    } else {
+        _hvtPos = _refPos;
+        _hvtDir = _openDir;
+        _hvtIndoor = _hasRoof;
     };
 
-    if (_doorsHVT > 0) then {
+    if (!isNull _nearBldgHVT && { _doorsHVT > 0 }) then {
         for "_d" from 1 to _doorsHVT do {
             _nearBldgHVT setVariable [format ["bis_disabled_Door_%1", _d], 0, true];
         };
     };
+} else {
+    _hvtPos set [2, 0.05];
 };
+
+_usedPositions pushBack _hvtPos;
+missionNamespace setVariable ["LL_g_usedTaskPos", _usedPositions];
 
 private _allGuards = [];
 private _allGroups = [];
+private _fEnemyClasses = (missionNamespace getVariable ["MISSION_EnemyClasses_Female", []]) select { isClass (configFile >> "CfgVehicles" >> _x) };
 
 private _sentinelLogics = _otherLogics select [0, 4];
 {
     private _sPos = getPosATL _x;
+    private _sDir = _x getVariable ["LL_spot_dir", random 360];
     if (surfaceIsWater _sPos) then {
-        _sPos = [_hvtPos, 15, 30] call _fnc_findSafeLandPos;
+        _sPos = [_hvtPos, 15, 35, -1, 360, 2.0, 0.88] call LL_fnc_findSafeLandPos;
+    } else {
+        private _sBldg = nearestBuilding _sPos;
+        if (!isNull _sBldg && { _sPos distance2D _sBldg < 25 }) then {
+            private _sRef = [_sPos, _sBldg] call LL_fnc_findIndoorSpot;
+            if ((_sRef select 2) >= 0.45) then {
+                _sPos = _sRef select 0;
+                _sDir = _sRef select 1;
+            } else {
+                _sPos = [_hvtPos, 14, 35, -1, 360, 2.0, 0.88] call LL_fnc_findSafeLandPos;
+            };
+        } else {
+            _sPos set [2, 0.05];
+        };
     };
-    _sPos set [2, (_sPos select 2) + 0.2];
-    
+
     private _sGrp = createGroup [east, true];
     _sGrp setBehaviour "SAFE";
     _sGrp setCombatMode "WHITE";
     _allGroups pushBack _sGrp;
 
-    private _fEnemyClasses = (missionNamespace getVariable ["MISSION_EnemyClasses_Female", []]) select { isClass (configFile >> "CfgVehicles" >> _x) };
     private _isSentinelFemale = (random 1) < 0.20 && { count _fEnemyClasses > 0 };
     private _sClass = "O_G_Soldier_F";
     if (_isSentinelFemale) then {
@@ -153,93 +160,62 @@ private _sentinelLogics = _otherLogics select [0, 4];
     [_sentinel] joinSilent _sGrp;
     _sentinel setVariable ["not_Random", true, true];
     _sentinel setPosATL _sPos;
-    _sentinel setDir (random 360);
+    _sentinel setDir _sDir;
     _sentinel disableAI "MOVE";
     _sentinel allowDamage false;
-    [_sentinel] spawn { sleep 3; (_this select 0) allowDamage true; };
+    [_sentinel] spawn {
+        params ["_u"];
+        sleep 3;
+        if (!isNull _u) then { _u allowDamage true; };
+    };
     [_sentinel, _isSentinelFemale, true] call LL_fnc_applyTakistaniIdentity;
-    
+
     _allGuards pushBack _sentinel;
     sleep 0.15;
 } forEach _sentinelLogics;
 
 private _hvtPatrolConfigs = [
-    [3, 30, 60, 45, "SAFE"],
-    [3, 65, 110, 165, "SAFE"],
-    [3, 120, 190, 285, "AWARE"]
+    [3, 25, 58, 0, "SAFE"],
+    [3, 62, 115, 120, "SAFE"],
+    [3, 120, 195, 240, "AWARE"]
 ];
 
-{
-    _x params ["_sz", "_minD", "_maxD", "_baseDir", "_behav"];
-    private _pGrp = createGroup [east, true];
-    _pGrp setBehaviour _behav;
-    _pGrp setCombatMode "WHITE";
-    _pGrp setSpeedMode "LIMITED";
-    _allGroups pushBack _pGrp;
-
-    private _grpCenter = [_hvtPos, _minD, _maxD, _baseDir, 90] call _fnc_findSafeLandPos;
-
-    for "_g" from 1 to _sz do {
-        private _fEnemyClasses = (missionNamespace getVariable ["MISSION_EnemyClasses_Female", []]) select { isClass (configFile >> "CfgVehicles" >> _x) };
-        private _isPGuardFemale = (random 1) < 0.15 && { count _fEnemyClasses > 0 };
-        private _pGuardClass = "O_G_Soldier_F";
-        if (_isPGuardFemale) then {
-            private _picked = selectRandom _fEnemyClasses;
-            if (!isNil "_picked" && { _picked != "" }) then {
-                _pGuardClass = _picked;
-            };
-        };
-        private _pGuardSpot = [_grpCenter, 2, 7] call _fnc_findSafeLandPos;
-        _pGuardSpot set [2, (_hvtPos select 2) + 0.2];
-        private _pGuard = _pGrp createUnit [_pGuardClass, _pGuardSpot, [], 0, "CAN_COLLIDE"];
-        [_pGuard] joinSilent _pGrp;
-        _pGuard setVariable ["not_Random", true, true];
-        _pGuard setPosATL _pGuardSpot;
-        _pGuard allowDamage false;
-        [_pGuard] spawn { sleep 3; (_this select 0) allowDamage true; };
-        [_pGuard, _isPGuardFemale, true] call LL_fnc_applyTakistaniIdentity;
-        _allGuards pushBack _pGuard;
-        sleep 0.15;
-    };
-
-    private _wpPos1 = [_grpCenter, 10, 25, _baseDir - 35, 60] call _fnc_findSafeLandPos;
-    private _wpPos2 = [_grpCenter, 15, 35, _baseDir + 35, 60] call _fnc_findSafeLandPos;
-    private _wpPos3 = [_grpCenter, 5, 20, _baseDir + 180, 80] call _fnc_findSafeLandPos;
-
-    private _wp1 = _pGrp addWaypoint [_wpPos1, 0];
-    _wp1 setWaypointType "MOVE";
-    _wp1 setWaypointSpeed "LIMITED";
-    _wp1 setWaypointFormation "STAG COLUMN";
-    _wp1 setWaypointBehaviour _behav;
-    _wp1 setWaypointTimeout [4, 8, 14];
-
-    private _wp2 = _pGrp addWaypoint [_wpPos2, 0];
-    _wp2 setWaypointType "MOVE";
-    _wp2 setWaypointSpeed "LIMITED";
-    _wp2 setWaypointTimeout [4, 8, 14];
-
-    private _wp3 = _pGrp addWaypoint [_wpPos3, 0];
-    _wp3 setWaypointType "MOVE";
-    _wp3 setWaypointSpeed "LIMITED";
-    _wp3 setWaypointTimeout [4, 8, 14];
-
-    private _wp4 = _pGrp addWaypoint [_wpPos1, 0];
-    _wp4 setWaypointType "CYCLE";
-
-    sleep 0.5;
-} forEach _hvtPatrolConfigs;
+private _patrolRes = [_hvtPos, _hvtPatrolConfigs, "WHITE", 0.15, ["O_G_Soldier_F", "O_G_Soldier_GL_F", "O_G_Soldier_AR_F"], true] call LL_fnc_spawnEnemyPatrols;
+_allGuards append (_patrolRes select 0);
+_allGroups append (_patrolRes select 1);
 
 private _bgGrp = createGroup [east, true];
 _bgGrp setBehaviour "SAFE";
 _bgGrp setCombatMode "WHITE";
 _allGroups pushBack _bgGrp;
 
-private _angles = [0, 120, 240];
-{
-    private _bgPos = [_hvtPos, 3, 5, _x, 40] call _fnc_findSafeLandPos;
-    _bgPos set [2, (_hvtPos select 2) + 0.2];
+private _bgSpots = [];
+if (_hvtIndoor && { !isNull _nearBldgHVT }) then {
+    private _bPosCand = (_nearBldgHVT buildingPos -1) call BIS_fnc_arrayShuffle;
+    {
+        if (count _bgSpots >= 2) exitWith {};
+        if (_x distance2D _hvtPos >= 2.2) then {
+            private _bRef = [_x, _nearBldgHVT] call LL_fnc_findIndoorSpot;
+            if ((_bRef select 2) >= 0.45) then {
+                _bgSpots pushBack [_bRef select 0, _bRef select 1];
+            };
+        };
+    } forEach _bPosCand;
+};
 
-    private _fEnemyClasses = (missionNamespace getVariable ["MISSION_EnemyClasses_Female", []]) select { isClass (configFile >> "CfgVehicles" >> _x) };
+private _bgNeed = 3 - (count _bgSpots);
+if (_bgNeed > 0) then {
+    private _baseAng = random 360;
+    for "_b" from 0 to (_bgNeed - 1) do {
+        private _dirOut = (_baseAng + (_b * (360 / _bgNeed))) % 360;
+        private _outPos = [_hvtPos, 7, 16, _dirOut, 65, 2.0, 0.88] call LL_fnc_findSafeLandPos;
+        _outPos set [2, 0.05];
+        _bgSpots pushBack [_outPos, _hvtPos getDir _outPos];
+    };
+};
+
+{
+    _x params ["_bgPos", "_bgDir"];
     private _isBgFemale = (random 1) < 0.15 && { count _fEnemyClasses > 0 };
     private _bgClass = "O_G_Soldier_F";
     if (_isBgFemale) then {
@@ -252,22 +228,25 @@ private _angles = [0, 120, 240];
     [_bg] joinSilent _bgGrp;
     _bg setVariable ["not_Random", true, true];
     _bg setPosATL _bgPos;
-    _bg setDir (_x + 180);
+    _bg setDir _bgDir;
     _bg allowDamage false;
-    [_bg] spawn { sleep 3; (_this select 0) allowDamage true; };
+    [_bg] spawn {
+        params ["_u"];
+        sleep 3;
+        if (!isNull _u) then { _u allowDamage true; };
+    };
     [_bg, _isBgFemale, true] call LL_fnc_applyTakistaniIdentity;
     _allGuards pushBack _bg;
     sleep 0.2;
-} forEach _angles;
+} forEach _bgSpots;
 
-sleep 1.5;
+sleep 1.2;
 
 private _hvtGrp = createGroup [east, true];
 _hvtGrp setBehaviour "SAFE";
 _hvtGrp setCombatMode "WHITE";
 _allGroups pushBack _hvtGrp;
 
-private _fEnemyClasses = (missionNamespace getVariable ["MISSION_EnemyClasses_Female", []]) select { isClass (configFile >> "CfgVehicles" >> _x) };
 private _isHvtFemale = (random 1) < 0.10 && { count _fEnemyClasses > 0 };
 private _hvtClass = "O_Officer_F";
 if (_isHvtFemale) then {
@@ -280,25 +259,35 @@ private _hvt = _hvtGrp createUnit [_hvtClass, _hvtPos, [], 0, "CAN_COLLIDE"];
 [_hvt] joinSilent _hvtGrp;
 _hvt setVariable ["not_Random", true, true];
 _hvt setPosATL _hvtPos;
-_hvt setDir (random 360);
+_hvt setDir _hvtDir;
 _hvt allowDamage false;
-[_hvt] spawn { sleep 3; (_this select 0) allowDamage true; };
+[_hvt] spawn {
+    params ["_u"];
+    sleep 3;
+    if (!isNull _u) then { _u allowDamage true; };
+};
 [_hvt, _isHvtFemale, true] call LL_fnc_applyTakistaniIdentity;
 _hvt setRank "COLONEL";
 
 missionNamespace setVariable ["LL_g_hvtAlertTriggered", false, true];
+missionNamespace setVariable ["LL_g_hvtAllGuards", _allGuards];
+missionNamespace setVariable ["LL_g_hvtAllGroups", _allGroups];
 
 private _fn_triggerAlert = {
-    params ["_shooterPos"];
+    params [["_shooter", objNull, [objNull]]];
     if (missionNamespace getVariable ["LL_g_hvtAlertTriggered", false]) exitWith {};
     missionNamespace setVariable ["LL_g_hvtAlertTriggered", true, true];
+
+    private _guardsList = missionNamespace getVariable ["LL_g_hvtAllGuards", []];
+    private _groupsList = missionNamespace getVariable ["LL_g_hvtAllGroups", []];
 
     {
         if (!isNull _x) then {
             _x enableAI "MOVE";
+            _x enableAI "PATH";
             _x setUnitPos "AUTO";
         };
-    } forEach _allGuards;
+    } forEach _guardsList;
 
     {
         if (!isNull _x) then {
@@ -306,34 +295,37 @@ private _fn_triggerAlert = {
             _x setCombatMode "RED";
             _x setSpeedMode "FULL";
         };
-    } forEach _allGroups;
+    } forEach _groupsList;
 
-    if (!isNil "_shooterPos" && { count _shooterPos >= 2 }) then {
+    if (!isNull _shooter && { side _shooter != east }) then {
         {
             if (!isNull _x) then {
-                _x reveal [_shooterPos, 2];
+                _x reveal [_shooter, 2];
             };
-        } forEach _allGroups;
+        } forEach _groupsList;
     };
 };
+missionNamespace setVariable ["LL_fnc_hvtTriggerAlert", _fn_triggerAlert];
 
 {
     if (!isNull _x) then {
         _x addEventHandler ["FiredNear", {
             params ["_unit", "_firer", "_distance"];
-            if (_distance < 250 && { side _firer != east }) then {
-                [getPosATL _firer] call _fn_triggerAlert;
+            if (_distance < 250 && { !isNull _firer } && { side _firer != east }) then {
+                [_firer] call (missionNamespace getVariable ["LL_fnc_hvtTriggerAlert", {}]);
             };
         }];
 
         _x addEventHandler ["Killed", {
-            params ["_unit", "_killer"];
-            [getPosATL _unit] call _fn_triggerAlert;
+            params ["_unit", "_killer", "_instigator"];
+            private _src = if (!isNull _instigator) then { _instigator } else { _killer };
+            [_src] call (missionNamespace getVariable ["LL_fnc_hvtTriggerAlert", {}]);
         }];
 
         _x addEventHandler ["Hit", {
-            params ["_unit", "_causedBy"];
-            [getPosATL _unit] call _fn_triggerAlert;
+            params ["_unit", "_causedBy", "_damage", "_instigator"];
+            private _src = if (!isNull _instigator) then { _instigator } else { _causedBy };
+            [_src] call (missionNamespace getVariable ["LL_fnc_hvtTriggerAlert", {}]);
         }];
     };
 } forEach (_allGuards + [_hvt]);
@@ -355,9 +347,11 @@ private _fn_triggerAlert = {
 ] call BIS_fnc_taskCreate;
 call LL_fnc_saveProgress;
 
+["STR_LL_Task_D_HVT_Title", "STR_LL_Task_D_HVT_Desc"] call LL_fnc_addTaskDiary;
+
 waitUntil {
     sleep 2;
-    isNull _hvt || {!alive _hvt}
+    isNull _hvt || { !alive _hvt }
 };
 
 ["task_d_hvt", "SUCCEEDED", true] call BIS_fnc_taskSetState;

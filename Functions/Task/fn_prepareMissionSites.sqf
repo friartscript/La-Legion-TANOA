@@ -163,7 +163,8 @@ private _siteCandidates = [];
         private _size = markerSize _marker;
         private _searchRadius = sqrt (((_size select 0) ^ 2) + ((_size select 1) ^ 2));
         private _buildings = nearestObjects [_center, ["House", "Building"], _searchRadius];
-        private _spawnPositions = [];
+        private _scoredPositions = [];
+        private _fallbackPositions = [];
 
         {
             private _building = _x;
@@ -179,18 +180,39 @@ private _siteCandidates = [];
                     if (
                         count _position == 3 &&
                         { _position inArea _marker } &&
-                        { !surfaceIsWater _position } &&
-                        { (_spawnPositions findIf { _x distance2D _position < 4 }) == -1 }
+                        { !surfaceIsWater _position }
                     ) then {
-                        private _posASL = ATLToASL [_position select 0, _position select 1, (_position select 2) + 0.1];
-                        private _headASL = [_posASL select 0, _posASL select 1, (_posASL select 2) + 1.7];
+                        private _posASL = ATLToASL [_position select 0, _position select 1, (_position select 2) + 0.15];
+                        private _headASL = [_posASL select 0, _posASL select 1, (_posASL select 2) + 1.65];
                         if (!lineIntersects [_posASL, _headASL]) then {
-                            _spawnPositions pushBack _position;
+                            private _refined = [_position, _building] call LL_fnc_findIndoorSpot;
+                            _refined params ["_refPos", "_openDir", "_minClr", "_avgClr", "_hasRoof"];
+                            if (_minClr >= 0.48) then {
+                                if ((_scoredPositions findIf { (_x select 1) distance2D _refPos < 4 }) == -1) then {
+                                    private _score = (_minClr * 100) + (_avgClr * 30) + (if (_hasRoof) then { 80 } else { 0 }) + (if (_numDoors > 0) then { 25 } else { 0 });
+                                    _scoredPositions pushBack [_score, _refPos, _openDir];
+                                };
+                            } else {
+                                if ((_fallbackPositions findIf { (_x select 1) distance2D _position < 4 }) == -1) then {
+                                    _fallbackPositions pushBack [0, _position, random 360];
+                                };
+                            };
                         };
                     };
                 } forEach (_building buildingPos -1);
             };
         } forEach _buildings;
+
+        _scoredPositions sort false;
+        private _spawnPositions = _scoredPositions;
+        if (count _spawnPositions < 5) then {
+            {
+                private _fp = _x;
+                if ((_spawnPositions findIf { (_x select 1) distance2D (_fp select 1) < 4 }) == -1) then {
+                    _spawnPositions pushBack _fp;
+                };
+            } forEach _fallbackPositions;
+        };
 
         if (count _spawnPositions >= 5) then {
             _siteCandidates pushBack [
@@ -260,7 +282,6 @@ if (_explicitLZMarker in allMapMarkers) then {
 private _lastZone = profileNamespace getVariable ["LL_hist_lastZone", ""];
 private _lastSites = profileNamespace getVariable ["LL_hist_lastSites", []];
 
-// Zone tirée au hasard ; la zone de la partie précédente passe en dernier choix pour éviter la répétition.
 private _otherValid = (_validZones select { !(_x in _candidateZones) }) call BIS_fnc_arrayShuffle;
 if (count _otherValid > 1 && { _lastZone in _otherValid }) then {
     _otherValid = (_otherValid - [_lastZone]) + [_lastZone];
@@ -291,7 +312,6 @@ private _tiers = [2000, 3000, 4500, 999999];
 
                 if (count _candSites >= 2 && { !_avoidHistory || { count _candSites < count _zoneSites } }) then {
                     private _desiredSiteCount = 2 + floor (random 2);
-                    // Chaque site est équiprobable comme point de départ de la chaîne.
                     private _starts = _candSites call BIS_fnc_arrayShuffle;
 
                     {
@@ -397,7 +417,9 @@ private _selectedMarkers = [];
     private _sitePrimaryPos = [];
     for "_i" from 1 to 8 do {
         if (count _remainingPositions == 0) exitWith {};
-        private _position = _remainingPositions deleteAt (floor (random (count _remainingPositions)));
+        private _pickPool = if (_i == 1) then { (count _remainingPositions) min 4 } else { (count _remainingPositions) min 12 };
+        private _entry = _remainingPositions deleteAt (floor (random _pickPool));
+        _entry params ["_spotScore", "_position", "_spotDir"];
         if (_i == 1) then {
             _sitePrimaryPos = +_position;
         };
@@ -405,6 +427,8 @@ private _selectedMarkers = [];
         private _logic = _logicGroup createUnit ["Logic", _position, [], 0, "CAN_COLLIDE"];
         if (!isNull _logic) then {
             _logic setPosATL _position;
+            _logic setDir _spotDir;
+            _logic setVariable ["LL_spot_dir", _spotDir, true];
             _logic setVariable ["LL_logic_occupied", false, true];
             _logic setVariable ["LL_dynamicSiteObject", true, true];
             _logic setVariable ["LL_dynamicSiteMarker", _marker, true];

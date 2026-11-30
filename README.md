@@ -205,7 +205,7 @@ L'intégralité des briefings, objectifs, messages radio, indices et sous-titres
 
 ## 🏗️ Architecture Technique du Projet
 
-Le projet totalise **77 modules SQF** compilés et vérifiés selon des critères de propreté stricts (0 commentaire résiduel, 0 commande `diag_log`, parenthèses et accolades strictement équilibrées) :
+Le projet totalise **81 modules SQF** compilés et vérifiés selon des critères de propreté stricts (0 commentaire résiduel, 0 commande `diag_log`, parenthèses et accolades strictement équilibrées) :
 
 ```
 La Legion [FrenchPoint].Tanoa/
@@ -214,20 +214,22 @@ La Legion [FrenchPoint].Tanoa/
 ├── description.ext               # CfgFunctions (tag LL), CfgSounds, CfgCommunicationMenu
 ├── stringtable.xml               # Base de données multilingue compilée (15 langues)
 ├── compile_stringtable.py        # Script de compilation XML non destructive
+├── qwen_coder_assistant.py       # Assistant local Ollama (la-legion-coder) avec contexte projet
+├── Modelfile.la-legion           # Profil Ollama pré-configuré (qwen2.5-coder:7b)
 ├── FN_INTRO.md                   # Dossier d'expertise et storyboard des cinématiques A-H
 ├── LL_camTools.sqf               # Bibliothèque caméra : anti-collision et lissage dynamique
 ├── Dialogs/                      # Interfaces HUD et menus personnalisés
 ├── Images/                       # Logos Légion, visuels et textures de présentation
 ├── TTS/                          # Fichiers audio radio des transmissions voix
-└── Functions/                    # 74 modules fonctionnels répartis en 10 catégories :
+└── Functions/                    # 78 modules fonctionnels répartis en 10 catégories :
     ├── Briefing/ (2)             # Menus contextuels et journal de bord
     ├── Civilian/ (7)             # Population pacifique authentique Tanoa et faune insulaire
     ├── Drone/ (2)                # Flux vidéo et contrôle de reconnaissance MQ-12 Falcon
     ├── Environment/ (4)          # Météo dynamique, portes automatiques et sécurité eau
     ├── Helicopter/ (5)           # Ravitaillement par largage, appui CAS, extraction et gestionnaire leader
     ├── Medical/ (1)              # Gestion des premiers soins et automédication IA
-    ├── Player/ (6)               # Identité, tenues réglementaires, arsenal et soins joueur
-    ├── Task/ (35)                # Moteur des 6 opérations, cinématiques réseau A-H et clustering
+    ├── Player/ (7)               # Identité, tenues réglementaires, JVN garanties, arsenal et soins joueur
+    ├── Task/ (38)                # Moteur des 6 opérations, dotation véhicule, cinématiques A-H et clustering
     ├── Team/ (11)                # Postures R.O.E, délégation du commandement, veille 5s et IA
     └── UI/ (1)                   # Système de sous-titres et messages radio stylisés
 ```

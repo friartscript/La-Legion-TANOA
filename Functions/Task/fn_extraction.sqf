@@ -6,11 +6,9 @@ if (missionNamespace getVariable ["LL_g_extractionActive", false]) exitWith {};
 missionNamespace setVariable ["LL_g_extractionActive", true, true];
 
 if (_taskPos isEqualTo [0,0,0]) then {
-    private _players = allPlayers select { alive _x };
+    private _players = (allPlayers + switchableUnits) select { !isNull _x && { alive _x } };
     if (count _players > 0) then {
         _taskPos = getPosATL (_players select 0);
-    } else {
-        _taskPos = getPosATL player;
     };
 };
 
@@ -41,7 +39,7 @@ _heli addEventHandler ["Killed", {
 }];
 
 [
-    [group player, west, independent],
+    [west, independent],
     ["task_extraction"],
     [
         localize "STR_LL_Task_Extraction_Desc",

@@ -90,14 +90,16 @@ missionNamespace setVariable ["MISSION_intro_finished", false, true];
         };
 
         if (_stepIdx > 0) then {
-            [_stepPos, 400, 25, getPosATL player] spawn LL_fnc_ambientCivilians;
+            private _aliveRef = (allPlayers + switchableUnits) select { !isNull _x && { alive _x } };
+            private _refFrom = if (count _aliveRef > 0) then { getPosATL (_aliveRef select 0) } else { _startLZ };
+            [_stepPos, 400, 25, _refFrom] spawn LL_fnc_ambientCivilians;
             [_stepPos] spawn LL_fnc_ambientAnimal;
         };
 
         sleep 5;
 
         [
-            [group player, west, independent],
+            [west, independent],
             [_moveId],
             [
                 localize "STR_LL_Task_Man1_Desc",
@@ -118,7 +120,7 @@ missionNamespace setVariable ["MISSION_intro_finished", false, true];
 
         waitUntil {
             sleep 2;
-            ({ alive _x && (_x distance2D _stepPos) < 800 } count (allPlayers + switchableUnits + [player])) > 0
+            ({ !isNull _x && { alive _x } && { (_x distance2D _stepPos) < 800 } } count (allPlayers + switchableUnits)) > 0
         };
 
         [_stepPos] spawn LL_fnc_secureOpforLanguage;

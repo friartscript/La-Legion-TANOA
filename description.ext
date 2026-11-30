@@ -118,8 +118,12 @@ class CfgFunctions
         {
             file = "Functions\Task";
             class addTaskAction {};
+            class addTaskDiary {};
             class extraction {};
             class extraction_secure {};
+            class findIndoorSpot {};
+            class findSafeLandPos {};
+            class findVehicleSpot {};
             class initVehicleLoadout {};
             class intro_A {};
             class intro_B {};
@@ -132,6 +136,7 @@ class CfgFunctions
             class prepareMissionSites {};
             class saveProgress {};
             class selectOperation {};
+            class spawnEnemyPatrols {};
             class spawnStartArsenal {};
             class startOperation {};
             class subtitles_legion {};

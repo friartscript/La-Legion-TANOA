@@ -1,50 +1,20 @@
+if (!isServer) exitWith {};
+
 params [
     ["_locMarker", "", [""]]
 ];
 
-if (_locMarker == "" || _locMarker == "init" || !(_locMarker in allMapMarkers)) exitWith { missionNamespace setVariable ["LL_g_taskInProgress", false, true]; false };
+if (_locMarker == "" || { _locMarker == "init" } || { !(_locMarker in allMapMarkers) }) exitWith {
+    missionNamespace setVariable ["LL_g_taskInProgress", false, true];
+    false
+};
 
 private _fnc_chemical_effects = {
     params [
         ["_truck", objNull, [objNull]]
     ];
 
-    if (isNull _truck || !alive _truck) exitWith {};
-
-    private _fnc_smokeRing = {
-        params [
-            ["_center", [0,0,0], [[]]],
-            ["_maxRadius", 40, [0]],
-            ["_duration", 3, [0]],
-            ["_color", [0.8, 0.8, 0.8, 1], [[]]]
-        ];
-
-        private _source = createVehicleLocal ["#particlesource", _center];
-        _source setParticleCircle [0.1, [2, 2, 0.1]];
-        _source setParticleRandom [0.3, [0.2, 0.2, 0.1], [0.3, 0.3, 0.1], 0, 0.3, [0,0,0,0.05], 0, 0];
-        _source setParticleParams [
-            ["\A3\data_f\ParticleEffects\Universal\Universal", 16, 7, 48, 1], "", "Billboard",
-            1, 2.5, [0,0,0], [0,0,0], 0, 1.275, 1, 0.2,
-            [1.5, 6, 10],
-            [
-                [_color select 0, _color select 1, _color select 2, (_color select 3) * 0.8],
-                [_color select 0, _color select 1, _color select 2, (_color select 3) * 0.4],
-                [_color select 0, _color select 1, _color select 2, 0]
-            ],
-            [0.5], 0.1, 0, "", "", _source
-        ];
-        _source setDropInterval 0.01;
-
-        private _startTime = time;
-        private _radius = 0.1;
-        while { _radius < _maxRadius && (time - _startTime) < _duration } do {
-            private _progress = (time - _startTime) / _duration;
-            _radius = 0.1 + (_maxRadius - 0.1) * _progress;
-            _source setParticleCircle [_radius, [2 * (1 - _progress), 2 * (1 - _progress), 0.1]];
-            sleep 0.03;
-        };
-        deleteVehicle _source;
-    };
+    if (isNull _truck || { !alive _truck }) exitWith {};
 
     _truck addEventHandler ["HandleDamage", {
         params ["_unit", "_selection", "_damage", "_source", "_projectile"];
@@ -55,8 +25,7 @@ private _fnc_chemical_effects = {
         if (isNil "_oldDmg") then { _oldDmg = 0; };
 
         private _delta = (_damage - _oldDmg) max 0;
-
-        if (_projectile != "" && _selection == "" && _delta < 0.008) then {
+        if (_projectile != "" && { _selection == "" } && { _delta < 0.008 }) then {
             _delta = 0.008;
         };
 
@@ -66,52 +35,62 @@ private _fnc_chemical_effects = {
             _unit setVariable ["LL_Truck_AccumDamage", _cumul];
 
             if (_cumul >= 0.05 && { (_unit getVariable ["LL_Toxic_Level", 0]) < 1 }) then {
-                _unit setVariable ["LL_Toxic_Level", 1];
+                _unit setVariable ["LL_Toxic_Level", 1, true];
 
-                [_unit] spawn {
+                [[_unit], {
                     params ["_truck"];
-                    private _emitter = "#particlesource" createVehicleLocal (getPos _truck);
-                    _emitter attachTo [_truck, [0, -1.5, 0.5]];
-                    _emitter setParticleCircle [0.2, [0.2, 0.2, 0.1]];
-                    _emitter setParticleRandom [0.5, [0.3, 0.3, 0.2], [0.3, 0.3, 0.2], 0, 0.2, [0, 0, 0, 0.05], 0, 0];
-                    _emitter setParticleParams [
-                        ["\A3\data_f\ParticleEffects\Universal\Universal", 16, 7, 48, 1], "", "Billboard", 1, 6,
-                        [0, 0, 0], [0, 0, 0.8], 0, 1.28, 1, 0.05, [0.8, 2.5, 4.5],
-                        [[0.9, 0.85, 0.1, 0.5], [0.8, 0.75, 0.08, 0.25], [0.6, 0.55, 0.05, 0]], [0.125], 1, 0, "", "", _truck
-                    ];
-                    _emitter setDropInterval 0.03;
+                    if (!hasInterface || { isNull _truck }) exitWith {};
+                    [_truck] spawn {
+                        params ["_truck"];
+                        private _emitter = "#particlesource" createVehicleLocal (getPosATL _truck);
+                        _emitter attachTo [_truck, [0, -1.5, 0.5]];
+                        _emitter setParticleCircle [0.2, [0.2, 0.2, 0.1]];
+                        _emitter setParticleRandom [0.5, [0.3, 0.3, 0.2], [0.3, 0.3, 0.2], 0, 0.2, [0, 0, 0, 0.05], 0, 0];
+                        _emitter setParticleParams [
+                            ["\A3\data_f\ParticleEffects\Universal\Universal", 16, 7, 48, 1], "", "Billboard", 1, 6,
+                            [0, 0, 0], [0, 0, 0.8], 0, 1.28, 1, 0.05, [0.8, 2.5, 4.5],
+                            [[0.9, 0.85, 0.1, 0.5], [0.8, 0.75, 0.08, 0.25], [0.6, 0.55, 0.05, 0]], [0.125], 1, 0, "", "", _truck
+                        ];
+                        _emitter setDropInterval 0.03;
 
-                    while { alive _truck && !isNull _emitter } do {
-                        private _lvl = _truck getVariable ["LL_Toxic_Level", 1];
-                        if (_lvl >= 2) then {
-                            _emitter setDropInterval 0.015;
-                            _emitter setParticleParams [
-                                ["\A3\data_f\ParticleEffects\Universal\Universal", 16, 7, 48, 1], "", "Billboard", 1, 7,
-                                [0, 0, 0], [0, 0, 1.2], 0, 1.28, 1, 0.05, [1.5, 4.0, 7.0],
-                                [[0.92, 0.88, 0.1, 0.7], [0.82, 0.75, 0.08, 0.45], [0.6, 0.55, 0.05, 0]], [0.125], 1, 0, "", "", _truck
-                            ];
+                        private _upgraded = false;
+                        while { !isNull _truck && { alive _truck } && { !isNull _emitter } } do {
+                            if (!_upgraded && { (_truck getVariable ["LL_Toxic_Level", 1]) >= 2 }) then {
+                                _upgraded = true;
+                                _emitter setDropInterval 0.015;
+                                _emitter setParticleParams [
+                                    ["\A3\data_f\ParticleEffects\Universal\Universal", 16, 7, 48, 1], "", "Billboard", 1, 7,
+                                    [0, 0, 0], [0, 0, 1.2], 0, 1.28, 1, 0.05, [1.5, 4.0, 7.0],
+                                    [[0.92, 0.88, 0.1, 0.7], [0.82, 0.75, 0.08, 0.45], [0.6, 0.55, 0.05, 0]], [0.125], 1, 0, "", "", _truck
+                                ];
+                            };
+                            sleep 1;
                         };
-                        sleep 1;
+                        if (!isNull _emitter) then { deleteVehicle _emitter; };
                     };
-                    deleteVehicle _emitter;
-                };
+                }] remoteExec ["call", 0];
 
                 [_unit] spawn {
                     params ["_truck"];
-                    while { alive _truck } do {
+                    while { !isNull _truck && { alive _truck } } do {
                         private _lvl = _truck getVariable ["LL_Toxic_Level", 0];
                         if (_lvl >= 1) then {
                             private _radius = if (_lvl >= 2) then { 14 } else { 8 };
                             private _dmg = if (_lvl >= 2) then { 0.03 } else { 0.015 };
                             {
-                                if (alive _x && _x distance2D _truck < _radius) then {
+                                if (alive _x && { _x distance2D _truck < _radius }) then {
                                     _x setDamage ((damage _x) + _dmg);
                                     if (isPlayer _x) then {
-                                        _x setFatigue 1;
-                                        addCamShake [2, 1, 15];
+                                        [[_x], {
+                                            params ["_pl"];
+                                            if (player == _pl) then {
+                                                _pl setFatigue 1;
+                                                addCamShake [2, 1, 15];
+                                            };
+                                        }] remoteExec ["call", _x];
                                     };
                                 };
-                            } forEach allUnits;
+                            } forEach (allUnits select { alive _x && { _x distance2D _truck < _radius } });
                         };
                         sleep 1;
                     };
@@ -119,7 +98,7 @@ private _fnc_chemical_effects = {
             };
 
             if (_cumul >= 0.25 && { (_unit getVariable ["LL_Toxic_Level", 0]) < 2 }) then {
-                _unit setVariable ["LL_Toxic_Level", 2];
+                _unit setVariable ["LL_Toxic_Level", 2, true];
             };
 
             if (_cumul >= 0.65) then {
@@ -143,7 +122,7 @@ private _fnc_chemical_effects = {
         };
 
         if (!(missionNamespace getVariable ["LL_TaskDChemical_Failed", false])) then {
-            missionNamespace setVariable ["LL_TaskDChemical_Failed", true];
+            missionNamespace setVariable ["LL_TaskDChemical_Failed", true, true];
             ["task_chemical", "FAILED", true] call BIS_fnc_taskSetState;
             missionNamespace setVariable ["LL_g_taskInProgress", false, true];
         };
@@ -153,34 +132,41 @@ private _fnc_chemical_effects = {
 
         "HelicopterExploBig" createVehicle _posATL;
 
-        private _fnc_ring = {
-            params ["_center", "_maxRadius", "_duration", "_color"];
-            private _source = createVehicleLocal ["#particlesource", _center];
-            _source setParticleCircle [0.1, [2, 2, 0.1]];
-            _source setParticleRandom [0.3, [0.2, 0.2, 0.1], [0.3, 0.3, 0.1], 0, 0.3, [0,0,0,0.05], 0, 0];
-            _source setParticleParams [
-                ["\A3\data_f\ParticleEffects\Universal\Universal", 16, 7, 48, 1], "", "Billboard",
-                1, 2.5, [0,0,0], [0,0,0], 0, 1.275, 1, 0.2,
-                [1.5, 6, 10],
-                [
-                    [_color select 0, _color select 1, _color select 2, (_color select 3) * 0.8],
-                    [_color select 0, _color select 1, _color select 2, (_color select 3) * 0.4],
-                    [_color select 0, _color select 1, _color select 2, 0]
-                ],
-                [0.5], 0.1, 0, "", "", _source
-            ];
-            _source setDropInterval 0.01;
-            private _startTime = time;
-            private _radius = 0.1;
-            while { _radius < _maxRadius && (time - _startTime) < _duration } do {
-                private _progress = (time - _startTime) / _duration;
-                _radius = 0.1 + (_maxRadius - 0.1) * _progress;
-                _source setParticleCircle [_radius, [2 * (1 - _progress), 2 * (1 - _progress), 0.1]];
-                sleep 0.03;
+        [[_posATL], {
+            params ["_center"];
+            if (!hasInterface) exitWith {};
+            [_center] spawn {
+                params ["_center"];
+                private _maxRadius = 110;
+                private _duration = 8;
+                private _color = [0.9, 0.85, 0.1, 0.85];
+                private _source = createVehicleLocal ["#particlesource", _center];
+                _source setParticleCircle [0.1, [2, 2, 0.1]];
+                _source setParticleRandom [0.3, [0.2, 0.2, 0.1], [0.3, 0.3, 0.1], 0, 0.3, [0, 0, 0, 0.05], 0, 0];
+                _source setParticleParams [
+                    ["\A3\data_f\ParticleEffects\Universal\Universal", 16, 7, 48, 1], "", "Billboard",
+                    1, 2.5, [0, 0, 0], [0, 0, 0], 0, 1.275, 1, 0.2,
+                    [1.5, 6, 10],
+                    [
+                        [_color select 0, _color select 1, _color select 2, (_color select 3) * 0.8],
+                        [_color select 0, _color select 1, _color select 2, (_color select 3) * 0.4],
+                        [_color select 0, _color select 1, _color select 2, 0]
+                    ],
+                    [0.5], 0.1, 0, "", "", _source
+                ];
+                _source setDropInterval 0.01;
+
+                private _startTime = time;
+                private _radius = 0.1;
+                while { _radius < _maxRadius && { (time - _startTime) < _duration } } do {
+                    private _progress = (time - _startTime) / _duration;
+                    _radius = 0.1 + (_maxRadius - 0.1) * _progress;
+                    _source setParticleCircle [_radius, [2 * (1 - _progress), 2 * (1 - _progress), 0.1]];
+                    sleep 0.03;
+                };
+                deleteVehicle _source;
             };
-            deleteVehicle _source;
-        };
-        [_posATL, 110, 8, [0.9, 0.85, 0.1, 0.85]] spawn _fnc_ring;
+        }] remoteExec ["call", 0];
 
         [_posATL, _posASL] spawn {
             params ["_posATL", "_posASL"];
@@ -193,7 +179,7 @@ private _fnc_chemical_effects = {
                 private _progress = (time - _startTime) / _duration;
                 private _currentRadius = _maxRadius * _progress;
                 {
-                    if (alive _x && !(_x in _damagedUnits)) then {
+                    if (alive _x && { !(_x in _damagedUnits) }) then {
                         private _dist = _x distance _posATL;
                         if (_dist <= _currentRadius) then {
                             _damagedUnits pushBack _x;
@@ -218,14 +204,16 @@ private _fnc_chemical_effects = {
                             };
                         };
                     };
-                } forEach (allUnits select { alive _x });
+                } forEach (allUnits select { alive _x && { _x distance2D _posATL <= _maxRadius } });
                 sleep 0.05;
             };
         };
 
         private _allUnits = missionNamespace getVariable ["LL_TaskDChemical_AllUnits", []];
-        private _guards = _allUnits select { alive _x && _x isKindOf "Man" };
-        [_guards] spawn LL_fnc_taskCleanup;
+        private _guards = _allUnits select { alive _x && { _x isKindOf "Man" } };
+        if (count _guards > 0) then {
+            [_guards] spawn LL_fnc_taskCleanup;
+        };
     }];
 };
 
@@ -235,9 +223,10 @@ private _fnc_chemical_extract = {
         ["_dropPos", nil]
     ];
 
-    if (isNull _cargo || !alive _cargo) exitWith {};
+    if (isNull _cargo || { !alive _cargo }) exitWith {};
 
-    private _playerPos = if (!isNull player && { alive player }) then { getPosATL player } else { getPosATL _cargo };
+    private _alivePlayers = allPlayers select { alive _x };
+    private _playerPos = if (count _alivePlayers > 0) then { getPosATL (_alivePlayers select 0) } else { getPosATL _cargo };
     private _spawnDir = random 360;
     private _spawnPosHeli = _playerPos getPos [1500, _spawnDir];
 
@@ -665,7 +654,7 @@ private _fnc_chemical_extract = {
 
     private _remaining = missionNamespace getVariable ["LL_TaskDChemical_RemainingTrucks", []];
     _remaining = _remaining - [_cargo];
-    missionNamespace setVariable ["LL_TaskDChemical_RemainingTrucks", _remaining];
+    missionNamespace setVariable ["LL_TaskDChemical_RemainingTrucks", _remaining, true];
 
     private _subTask = _cargo getVariable ["LL_TaskDChemical_SubTask", ""];
     if (_subTask != "") then {
@@ -675,6 +664,12 @@ private _fnc_chemical_extract = {
     if (count _remaining == 0) then {
         ["task_chemical", "SUCCEEDED", true] call BIS_fnc_taskSetState;
         missionNamespace setVariable ["LL_g_taskInProgress", false, true];
+
+        private _allUnits = missionNamespace getVariable ["LL_TaskDChemical_AllUnits", []];
+        private _guards = _allUnits select { !isNull _x && { alive _x } && { _x isKindOf "Man" } };
+        if (count _guards > 0) then {
+            [_guards] spawn LL_fnc_taskCleanup;
+        };
     } else {
         private _nextTruck = _remaining select 0;
         private _nextSub = _nextTruck getVariable ["LL_TaskDChemical_SubTask", ""];
@@ -716,207 +711,64 @@ private _radius = (markerSize _locMarker) select 0;
 if (_radius == 0) then { _radius = 250; };
 missionNamespace setVariable ["LL_TaskDChemical_Center", _centerPos, true];
 
-private _nearHelipads = nearestObjects [_centerPos, ["Land_HelipadEmpty_F"], _radius];
-private _nearLogics = nearestObjects [_centerPos, ["Logic"], _radius];
-
 private _usedPositions = missionNamespace getVariable ["LL_g_usedTaskPos", []];
-private _validSpawnPoints = (_nearLogics + _nearHelipads) select {
-    private _candidate = _x;
-    !(_candidate getVariable ["LL_logic_occupied", false]) && 
-    { (_usedPositions findIf { _x distance2D _candidate < 20 }) == -1 }
-};
-
-if (count _validSpawnPoints == 0) then {
-    private _nearRoads = _centerPos nearRoads _radius;
-    private _candPos = [];
-    if (count _nearRoads > 0) then {
-        _candPos = getPosATL (selectRandom _nearRoads);
-    } else {
-        _candPos = [_centerPos, 10, _radius, 8, 0, 0.25, 0] call BIS_fnc_findSafePos;
-    };
-    if (count _candPos == 2) then { _candPos pushBack 0; };
-    if (_candPos isEqualTo [] || surfaceIsWater _candPos) then {
-        _candPos = _centerPos getPos [30, random 360];
-        _candPos set [2, 0];
-    };
-    private _dummyLogic = "Logic" createVehicleLocal _candPos;
-    _validSpawnPoints = [_dummyLogic];
-};
-
-private _sitePrimary = missionNamespace getVariable [format ["LL_g_sitePrimaryPos_%1", _locMarker], []];
 private _numTrucks = 1 + floor (random 2);
-if (_numTrucks > count _validSpawnPoints) then { _numTrucks = count _validSpawnPoints; };
-if (_numTrucks < 1) then { _numTrucks = 1; };
 
-private _shuffled = _validSpawnPoints call BIS_fnc_arrayShuffle;
-private _selectedLogics = _shuffled select [0, _numTrucks];
-
-if (count _sitePrimary == 3) then {
-    private _pLogicMatches = _validSpawnPoints select { (getPosATL _x) distance2D _sitePrimary < 2 };
-    if (count _pLogicMatches > 0) then {
-        private _pLogic = _pLogicMatches select 0;
-        _selectedLogics = [_pLogic] + ((_validSpawnPoints - [_pLogic]) select [0, _numTrucks - 1]);
-    };
-};
-
-{
-    _x setVariable ["LL_logic_occupied", true];
-    private _p = getPosATL _x;
-    if (_p isEqualTo [0,0,0]) then { _p = getPos _x; };
-    _usedPositions pushBack _p;
-} forEach _selectedLogics;
-missionNamespace setVariable ["LL_g_usedTaskPos", _usedPositions];
-
-missionNamespace setVariable ["LL_TaskDChemical_RemainingTrucks", []];
-missionNamespace setVariable ["LL_TaskDChemical_AllUnits", []];
-missionNamespace setVariable ["LL_TaskDChemical_Failed", false];
+missionNamespace setVariable ["LL_TaskDChemical_RemainingTrucks", [], true];
+missionNamespace setVariable ["LL_TaskDChemical_AllUnits", [], true];
+missionNamespace setVariable ["LL_TaskDChemical_Failed", false, true];
 
 private _allTrucks = [];
 private _allUnits = [];
+private _avoidSpots = +_usedPositions;
+private _truckClasses = ["O_Truck_02_fuel_F", "O_Truck_03_fuel_F", "I_Truck_02_fuel_F"];
 
-private _fnc_findSafeLandPos = {
-    params ["_center", "_minDist", "_maxDist", ["_prefDir", -1], ["_dirArc", 120]];
-    private _res = [];
-    for "_attempt" from 1 to 24 do {
-        private _d = if (_prefDir >= 0) then {
-            (_prefDir - (_dirArc / 2) + random _dirArc + 360) % 360
-        } else {
-            random 360
-        };
-        private _dist = _minDist + random ((_maxDist - _minDist) max 5);
-        private _test = _center getPos [_dist, _d];
-        if (!surfaceIsWater _test) exitWith {
-            _test set [2, 0];
-            _res = _test;
-        };
-    };
-    if (_res isEqualTo []) then {
-        for "_r" from _minDist to 10 step -10 do {
-            for "_stepD" from 0 to 315 step 45 do {
-                private _tp = _center getPos [_r, _stepD];
-                if (!surfaceIsWater _tp) exitWith { _res = _tp; };
-            };
-            if (!(_res isEqualTo [])) exitWith {};
-        };
-    };
-    if (_res isEqualTo []) then { _res = +_center; };
-    _res set [2, 0];
-    _res
-};
-
-{
-    private _selectedLogic = _x;
-    private _spawnPos = getPosATL _selectedLogic;
-    if (_spawnPos isEqualTo [0,0,0]) then { _spawnPos = getPos _selectedLogic; };
-    if (typeOf _selectedLogic == "Land_HelipadEmpty_F") then { deleteVehicle _selectedLogic; };
-    _spawnPos set [2, 0];
-
-    private _guardRadii = [
-        [3, 14, 28, 45, "SAFE"],
-        [3, 50, 90, 180, "SAFE"],
-        [3, 110, 180, 300, "AWARE"]
-    ];
+for "_tIdx" from 1 to _numTrucks do {
+    private _searchMin = if (_tIdx == 1) then { 12 } else { 35 };
+    private _searchMax = (_radius min 210) max 120;
+    private _spotData = [_centerPos, _searchMin, _searchMax, 9.5, _avoidSpots, 35] call LL_fnc_findVehicleSpot;
+    _spotData params ["_spawnPos", "_vehDir"];
 
     {
-        _x params ["_sz", "_minD", "_maxD", "_baseDir", "_behav"];
-        private _grp = createGroup [east, true];
-        _grp setBehaviour _behav;
-        _grp setSpeedMode "LIMITED";
-        _grp setCombatMode "YELLOW";
+        deleteVehicle _x;
+    } forEach (nearestObjects [_spawnPos, ["Land_HelipadEmpty_F", "Helipad_Invisible_F"], 15]);
 
-        private _grpCenter = [_spawnPos, _minD, _maxD, _baseDir, 90] call _fnc_findSafeLandPos;
-
-        for "_g" from 1 to _sz do {
-            private _fEnemyClasses = (missionNamespace getVariable ["MISSION_EnemyClasses_Female", []]) select { isClass (configFile >> "CfgVehicles" >> _x) };
-            private _isGuardFemale = (random 1) < 0.15 && { count _fEnemyClasses > 0 };
-            private _guardClass = "O_G_Soldier_F";
-            if (_isGuardFemale) then {
-                private _picked = selectRandom _fEnemyClasses;
-                if (!isNil "_picked" && { _picked != "" }) then {
-                    _guardClass = _picked;
-                };
-            };
-            private _guardSpot = [_grpCenter, 2, 7] call _fnc_findSafeLandPos;
-            _guardSpot set [2, (_spawnPos select 2)];
-            private _guard = _grp createUnit [_guardClass, _guardSpot, [], 0, "CAN_COLLIDE"];
-            [_guard] joinSilent _grp;
-            _guard setVariable ["not_Random", true, true];
-            _guard setPosATL _guardSpot;
-            _guard allowDamage false;
-            [_guard] spawn { sleep 3; if (!isNull (_this select 0)) then { (_this select 0) allowDamage true; }; };
-            [_guard, _isGuardFemale, true] call LL_fnc_applyTakistaniIdentity;
-            _allUnits pushBack _guard;
-            sleep 0.15;
-        };
-
-        private _wpPos1 = [_grpCenter, 10, 25, _baseDir - 35, 60] call _fnc_findSafeLandPos;
-        private _wpPos2 = [_grpCenter, 15, 35, _baseDir + 35, 60] call _fnc_findSafeLandPos;
-        private _wpPos3 = [_grpCenter, 5, 20, _baseDir + 180, 80] call _fnc_findSafeLandPos;
-
-        private _wp1 = _grp addWaypoint [_wpPos1, 0];
-        _wp1 setWaypointType "MOVE";
-        _wp1 setWaypointSpeed "LIMITED";
-        _wp1 setWaypointFormation "STAG COLUMN";
-        _wp1 setWaypointBehaviour _behav;
-        _wp1 setWaypointTimeout [4, 8, 14];
-
-        private _wp2 = _grp addWaypoint [_wpPos2, 0];
-        _wp2 setWaypointType "MOVE";
-        _wp2 setWaypointSpeed "LIMITED";
-        _wp2 setWaypointTimeout [4, 8, 14];
-
-        private _wp3 = _grp addWaypoint [_wpPos3, 0];
-        _wp3 setWaypointType "MOVE";
-        _wp3 setWaypointSpeed "LIMITED";
-        _wp3 setWaypointTimeout [4, 8, 14];
-
-        private _wp4 = _grp addWaypoint [_wpPos1, 0];
-        _wp4 setWaypointType "CYCLE";
-
-        sleep 0.5;
-    } forEach _guardRadii;
-
-    private _nearBldg = nearestBuilding _spawnPos;
-    if (!isNull _nearBldg && { _spawnPos distance2D _nearBldg < 12 }) then {
-        private _roads = _spawnPos nearRoads 35;
-        if (count _roads > 0) then {
-            _spawnPos = getPosATL (_roads select 0);
-        } else {
-            private _safe = [_spawnPos, 5, 40, 7, 0, 0.3, 0] call BIS_fnc_findSafePos;
-            if (count _safe == 2) then { _safe pushBack 0; };
-            _spawnPos = _safe;
-        };
-    };
     _spawnPos set [2, 0];
+    _avoidSpots pushBack _spawnPos;
+    _usedPositions pushBack _spawnPos;
 
-    private _truckClasses = ["O_Truck_02_fuel_F", "O_Truck_03_fuel_F", "I_Truck_02_fuel_F"];
-    private _truck = createVehicle [selectRandom _truckClasses, _spawnPos, [], 0, "NONE"];
-    if (isNull _truck) then {
-        _truck = createVehicle ["O_Truck_02_fuel_F", _spawnPos, [], 0, "CAN_COLLIDE"];
+    private _guardConfigs = [
+        [3, 14, 28, 0, "SAFE"],
+        [3, 45, 90, 120, "SAFE"],
+        [3, 105, 175, 240, "AWARE"]
+    ];
+    private _patrolRes = [_spawnPos, _guardConfigs, "YELLOW", 0.15, ["O_G_Soldier_F", "O_G_Soldier_GL_F", "O_G_Soldier_AR_F"], true] call LL_fnc_spawnEnemyPatrols;
+    _allUnits append (_patrolRes select 0);
+
+    private _truckClass = selectRandom _truckClasses;
+    private _truck = createVehicle [_truckClass, _spawnPos, [], 0, "CAN_COLLIDE"];
+    if (!isNull _truck) then {
+        _truck allowDamage false;
+        _truck setDir _vehDir;
+        _truck setPosATL [_spawnPos select 0, _spawnPos select 1, 0];
+        _truck setVectorUp surfaceNormal _spawnPos;
+        _truck setVelocity [0, 0, 0];
+        _truck setFuel 0;
+        _truck lock 2;
+        clearWeaponCargoGlobal _truck;
+        clearItemCargoGlobal _truck;
+        clearMagazineCargoGlobal _truck;
+        clearBackpackCargoGlobal _truck;
+
+        _allTrucks pushBack _truck;
+        _allUnits pushBack _truck;
+        [_truck] call _fnc_chemical_effects;
     };
+};
 
-    _truck allowDamage false;
-    _truck setPosATL [_spawnPos select 0, _spawnPos select 1, 0];
-    _truck setVectorUp surfaceNormal _spawnPos;
-    _truck setVelocity [0, 0, 0];
-    _truck setDir (random 360);
-    _truck setFuel 0;
-    _truck lock 2;
-    clearWeaponCargoGlobal _truck;
-    clearItemCargoGlobal _truck;
-    clearMagazineCargoGlobal _truck;
-    clearBackpackCargoGlobal _truck;
-
-
-    _allTrucks pushBack _truck;
-    _allUnits pushBack _truck;
-
-    [_truck] call _fnc_chemical_effects;
-
-} forEach _selectedLogics;
-
-missionNamespace setVariable ["LL_TaskDChemical_RemainingTrucks", _allTrucks];
-missionNamespace setVariable ["LL_TaskDChemical_AllUnits", _allUnits];
+missionNamespace setVariable ["LL_g_usedTaskPos", _usedPositions];
+missionNamespace setVariable ["LL_TaskDChemical_RemainingTrucks", _allTrucks, true];
+missionNamespace setVariable ["LL_TaskDChemical_AllUnits", _allUnits, true];
 
 private _mainDest = if (count _allTrucks > 0) then { [_allTrucks select 0, true] } else { _centerPos };
 
@@ -979,14 +831,15 @@ if (count _allTrucks > 0) then {
     ["task_chemical_1", true] call BIS_fnc_taskSetCurrent;
 };
 
-{ _x createDiaryRecord ["diary", [localize "STR_LL_Diary_Task04_Title", localize "STR_LL_Diary_Task04_Text"]]; } forEach (units group player);
+["STR_LL_Diary_Task04_Title", "STR_LL_Diary_Task04_Text"] call LL_fnc_addTaskDiary;
+
 [_allTrucks] spawn {
     params ["_trucks"];
     sleep 1.0;
     {
         if (!isNull _x && { alive _x }) then {
             private _p = getPosATL _x;
-            if ((_p select 2) < -0.1 || (_p select 2) > 1.5) then {
+            if ((_p select 2) < -0.1 || { (_p select 2) > 1.5 }) then {
                 _x setPosATL [_p select 0, _p select 1, 0];
                 _x setVectorUp surfaceNormal _p;
                 _x setVelocity [0, 0, 0];

@@ -106,12 +106,20 @@ if (count _enemyUnits > 0) then {
                     if (!isNull _closestPlayer) then {
                         { _x reveal [_closestPlayer, 4]; } forEach (units _grp);
 
-                        while { count waypoints _grp > 0 } do { deleteWaypoint [_grp, 0]; };
-                        private _wp = _grp addWaypoint [getPosATL _closestPlayer, 10];
-                        _wp setWaypointType "SAD";
-                        _wp setWaypointSpeed "FULL";
-                        _wp setWaypointBehaviour "COMBAT";
-                        _wp setWaypointCombatMode "RED";
+                        private _targetPos = getPosATL _closestPlayer;
+                        private _needUpdate = (count waypoints _grp == 0);
+                        if (!_needUpdate) then {
+                            private _curWp = waypointPosition [_grp, currentWaypoint _grp];
+                            if (_curWp distance2D _targetPos > 25) then { _needUpdate = true; };
+                        };
+                        if (_needUpdate) then {
+                            while { count waypoints _grp > 0 } do { deleteWaypoint [_grp, 0]; };
+                            private _wp = _grp addWaypoint [_targetPos, 10];
+                            _wp setWaypointType "SAD";
+                            _wp setWaypointSpeed "FULL";
+                            _wp setWaypointBehaviour "COMBAT";
+                            _wp setWaypointCombatMode "RED";
+                        };
                     };
                 };
             } forEach _groups;

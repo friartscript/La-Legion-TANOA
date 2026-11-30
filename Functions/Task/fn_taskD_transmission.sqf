@@ -4,36 +4,9 @@ params [
     ["_locMarker", "", [""]]
 ];
 
-if (_locMarker == "" || !(_locMarker in allMapMarkers)) exitWith { missionNamespace setVariable ["LL_g_taskInProgress", false, true]; false };
-
-private _fnc_findSafeLandPos = {
-    params ["_center", "_minDist", "_maxDist", ["_prefDir", -1], ["_dirArc", 120]];
-    private _res = [];
-    for "_attempt" from 1 to 24 do {
-        private _d = if (_prefDir >= 0) then {
-            (_prefDir - (_dirArc / 2) + random _dirArc + 360) % 360
-        } else {
-            random 360
-        };
-        private _dist = _minDist + random ((_maxDist - _minDist) max 5);
-        private _test = _center getPos [_dist, _d];
-        if (!surfaceIsWater _test) exitWith {
-            _test set [2, 0];
-            _res = _test;
-        };
-    };
-    if (_res isEqualTo []) then {
-        for "_r" from _minDist to 10 step -10 do {
-            for "_stepD" from 0 to 315 step 45 do {
-                private _tp = _center getPos [_r, _stepD];
-                if (!surfaceIsWater _tp) exitWith { _res = _tp; };
-            };
-            if (!(_res isEqualTo [])) exitWith {};
-        };
-    };
-    if (_res isEqualTo []) then { _res = +_center; };
-    _res set [2, 0];
-    _res
+if (_locMarker == "" || { !(_locMarker in allMapMarkers) }) exitWith {
+    missionNamespace setVariable ["LL_g_taskInProgress", false, true];
+    false
 };
 
 private _centerPos = getMarkerPos _locMarker;
@@ -51,7 +24,8 @@ private _validSpawnPoints = (_nearLogics + _nearHelipads) select {
 
 if (count _validSpawnPoints < 2) then {
     while { count _validSpawnPoints < 2 } do {
-        private _dummyLogic = "Logic" createVehicleLocal (_centerPos getPos [100 + random 200, random 360]);
+        private _fbPos = [_centerPos, 40, (_radius min 160), -1, 360, 3.0, 0.90] call LL_fnc_findSafeLandPos;
+        private _dummyLogic = "Logic" createVehicleLocal _fbPos;
         _validSpawnPoints pushBack _dummyLogic;
     };
 };
@@ -60,11 +34,70 @@ private _numRadios = (1 + floor (random 2)) min (count _validSpawnPoints);
 private _shuffled = _validSpawnPoints call BIS_fnc_arrayShuffle;
 private _selectedLogics = _shuffled select [0, _numRadios];
 
+private _sitePrimary = missionNamespace getVariable [format ["LL_g_sitePrimaryPos_%1", _locMarker], []];
+if (count _sitePrimary == 3) then {
+    private _pLogicMatches = _validSpawnPoints select { (getPosATL _x) distance2D _sitePrimary < 2 };
+    if (count _pLogicMatches > 0) then {
+        private _pLogic = _pLogicMatches select 0;
+        private _others = _validSpawnPoints select { _x != _pLogic && { (getPosATL _x) distance2D _sitePrimary >= 25 } };
+        if (count _others == 0) then { _others = _validSpawnPoints - [_pLogic]; };
+        _selectedLogics = [_pLogic] + (_others select [0, _numRadios - 1]);
+    };
+};
+
+private _resolvedRadios = [];
+private _avoidRadioPos = +_usedPositions;
 {
-    _x setVariable ["LL_logic_occupied", true];
-    private _p = getPosATL _x;
-    if (_p isEqualTo [0,0,0]) then { _p = getPos _x; };
-    _usedPositions pushBack _p;
+    private _logic = _x;
+    _logic setVariable ["LL_logic_occupied", true];
+    private _candPos = getPosATL _logic;
+    if (_candPos isEqualTo [0, 0, 0]) then { _candPos = getPos _logic; };
+    private _candDir = _logic getVariable ["LL_spot_dir", getDir _logic];
+
+    private _nearBldg = nearestBuilding _candPos;
+    private _useIndoor = false;
+    if (!isNull _nearBldg && { _candPos distance2D _nearBldg < 30 }) then {
+        private _cfg = configFile >> "CfgVehicles" >> (typeOf _nearBldg);
+        private _numDoors = if (isClass _cfg) then { getNumber (_cfg >> "numberOfDoors") } else { 0 };
+        private _ref = [_candPos, _nearBldg] call LL_fnc_findIndoorSpot;
+        _ref params ["_refPos", "_openDir", "_minClr"];
+
+        private _hasExit = _numDoors > 0;
+        if (!_hasExit) then {
+            private _spASL = ATLToASL [_refPos select 0, _refPos select 1, (_refPos select 2) + 1.0];
+            for "_deg" from 0 to 315 step 45 do {
+                private _outASL = ATLToASL [
+                    (_refPos select 0) + (sin _deg * 8),
+                    (_refPos select 1) + (cos _deg * 8),
+                    (_refPos select 2) + 1.0
+                ];
+                if (!lineIntersects [_spASL, _outASL]) exitWith { _hasExit = true; };
+            };
+        };
+
+        if (_hasExit && { _minClr >= 0.72 }) then {
+            _candPos = _refPos;
+            _candDir = _openDir;
+            _useIndoor = true;
+        };
+
+        if (_numDoors > 0) then {
+            for "_d" from 1 to _numDoors do {
+                _nearBldg setVariable [format ["bis_disabled_Door_%1", _d], 0, true];
+            };
+        };
+    };
+
+    if (!_useIndoor) then {
+        private _extSpot = [_centerPos, 15, (_radius min 140), 4.5, _avoidRadioPos, 25] call LL_fnc_findVehicleSpot;
+        _candPos = _extSpot select 0;
+        _candDir = _extSpot select 1;
+        _candPos set [2, 0];
+    };
+
+    _avoidRadioPos pushBack _candPos;
+    _usedPositions pushBack _candPos;
+    _resolvedRadios pushBack [_candPos, _candDir];
 } forEach _selectedLogics;
 missionNamespace setVariable ["LL_g_usedTaskPos", _usedPositions];
 
@@ -72,8 +105,7 @@ missionNamespace setVariable ["LL_TaskD_Trans_AllUnits", [], true];
 missionNamespace setVariable ["LL_TaskD_Trans_Destroyed", 0, true];
 missionNamespace setVariable ["LL_TaskD_Trans_Total", _numRadios, true];
 
-private _firstLogicPos = getPosATL (_selectedLogics select 0);
-if (_firstLogicPos isEqualTo [0,0,0]) then { _firstLogicPos = getPos (_selectedLogics select 0); };
+private _firstLogicPos = (_resolvedRadios select 0) select 0;
 
 [
     [west, independent],
@@ -92,80 +124,18 @@ if (_firstLogicPos isEqualTo [0,0,0]) then { _firstLogicPos = getPos (_selectedL
 ] call BIS_fnc_taskCreate;
 call LL_fnc_saveProgress;
 
-{ _x createDiaryRecord ["diary", [localize "STR_LL_Diary_TaskD_Transmission_Title", localize "STR_LL_Diary_TaskD_Transmission_Text"]]; } forEach (units group player);
+["STR_LL_Diary_TaskD_Transmission_Title", "STR_LL_Diary_TaskD_Transmission_Text"] call LL_fnc_addTaskDiary;
 
 for "_i" from 0 to (_numRadios - 1) do {
-    private _logic = _selectedLogics select _i;
-    private _spawnPos = getPosATL _logic;
-    if (_spawnPos isEqualTo [0,0,0]) then { _spawnPos = getPos _logic; };
-    _spawnPos set [2, (_spawnPos select 2) + 0.2];
-
-    private _zoneGuards = [];
+    (_resolvedRadios select _i) params ["_spawnPos", "_spawnDir"];
 
     private _transPatrols = [
-        [3, 12, 26, 45, "SAFE"],
-        [3, 45, 80, 165, "SAFE"],
-        [3, 95, 160, 285, "AWARE"]
+        [3, 12, 28, 0, "SAFE"],
+        [3, 42, 85, 120, "SAFE"],
+        [3, 92, 165, 240, "AWARE"]
     ];
-
-    {
-        _x params ["_sz", "_minD", "_maxD", "_baseDir", "_behav"];
-        private _grp = createGroup [east, true];
-        _grp setBehaviour _behav;
-        _grp setSpeedMode "LIMITED";
-        _grp setCombatMode "YELLOW";
-
-        private _grpCenter = [_spawnPos, _minD, _maxD, _baseDir, 90] call _fnc_findSafeLandPos;
-
-        for "_g" from 1 to _sz do {
-            private _fEnemyClasses = (missionNamespace getVariable ["MISSION_EnemyClasses_Female", []]) select { isClass (configFile >> "CfgVehicles" >> _x) };
-            private _isGuardFemale = (random 1) < 0.15 && { count _fEnemyClasses > 0 };
-            private _guardClass = "O_G_Soldier_F";
-            if (_isGuardFemale) then {
-                private _picked = selectRandom _fEnemyClasses;
-                if (!isNil "_picked" && { _picked != "" }) then {
-                    _guardClass = _picked;
-                };
-            };
-            private _guardSpot = [_grpCenter, 2, 7] call _fnc_findSafeLandPos;
-            _guardSpot set [2, (_spawnPos select 2) + 0.2];
-            private _guard = _grp createUnit [_guardClass, _guardSpot, [], 0, "CAN_COLLIDE"];
-            [_guard] joinSilent _grp;
-            _guard setVariable ["not_Random", true, true];
-            _guard setPosATL _guardSpot;
-            _guard allowDamage false;
-            [_guard] spawn { sleep 3; if (!isNull (_this select 0)) then { (_this select 0) allowDamage true; }; };
-            [_guard, _isGuardFemale, true] call LL_fnc_applyTakistaniIdentity;
-            _zoneGuards pushBack _guard;
-            sleep 0.15;
-        };
-
-        private _wpPos1 = [_grpCenter, 10, 25, _baseDir - 35, 60] call _fnc_findSafeLandPos;
-        private _wpPos2 = [_grpCenter, 15, 35, _baseDir + 35, 60] call _fnc_findSafeLandPos;
-        private _wpPos3 = [_grpCenter, 5, 20, _baseDir + 180, 80] call _fnc_findSafeLandPos;
-
-        private _wp1 = _grp addWaypoint [_wpPos1, 0];
-        _wp1 setWaypointType "MOVE";
-        _wp1 setWaypointSpeed "LIMITED";
-        _wp1 setWaypointFormation "STAG COLUMN";
-        _wp1 setWaypointBehaviour _behav;
-        _wp1 setWaypointTimeout [4, 8, 14];
-
-        private _wp2 = _grp addWaypoint [_wpPos2, 0];
-        _wp2 setWaypointType "MOVE";
-        _wp2 setWaypointSpeed "LIMITED";
-        _wp2 setWaypointTimeout [4, 8, 14];
-
-        private _wp3 = _grp addWaypoint [_wpPos3, 0];
-        _wp3 setWaypointType "MOVE";
-        _wp3 setWaypointSpeed "LIMITED";
-        _wp3 setWaypointTimeout [4, 8, 14];
-
-        private _wp4 = _grp addWaypoint [_wpPos1, 0];
-        _wp4 setWaypointType "CYCLE";
-
-        sleep 0.5;
-    } forEach _transPatrols;
+    private _patrolRes = [_spawnPos, _transPatrols, "YELLOW", 0.15, ["O_G_Soldier_F", "O_G_Soldier_GL_F", "O_G_Soldier_AR_F"], true] call LL_fnc_spawnEnemyPatrols;
+    private _zoneGuards = _patrolRes select 0;
 
     private _allUnits = missionNamespace getVariable ["LL_TaskD_Trans_AllUnits", []];
     _allUnits append _zoneGuards;
@@ -173,12 +143,16 @@ for "_i" from 0 to (_numRadios - 1) do {
 
     private _radioClass = "RuggedTerminal_01_communications_F";
     private _radio = createVehicle [_radioClass, _spawnPos, [], 0, "CAN_COLLIDE"];
-    _radio setPosATL [_spawnPos select 0, _spawnPos select 1, (_spawnPos select 2) - 0.2];
-    _radio setDir (getDir _logic);
+    _radio setDir _spawnDir;
+    _radio setPosATL _spawnPos;
     _radio setVectorUp [0, 0, 1];
 
     _radio allowDamage false;
-    [_radio] spawn { sleep 3; (_this select 0) allowDamage true; };
+    [_radio] spawn {
+        params ["_r"];
+        sleep 3;
+        if (!isNull _r) then { _r allowDamage true; };
+    };
 
     private _taskChildId = format ["task_d_transmission_radio_%1", _i];
     [
@@ -240,7 +214,7 @@ for "_i" from 0 to (_numRadios - 1) do {
 
                 {
                     _x params ["_count", "_interval", "_pitch"];
-                    for "_i" from 1 to _count do {
+                    for "_j" from 1 to _count do {
                         if (isNull _radio || isNull _charge) exitWith {};
 
                         if (!isNull _light) then {
@@ -283,8 +257,11 @@ for "_i" from 0 to (_numRadios - 1) do {
                         [_guards] spawn LL_fnc_taskCleanup;
                     };
                 } else {
-                    if (["task_d_transmission_radio_1"] call BIS_fnc_taskExists) then {
-                        ["task_d_transmission_radio_1", true] call BIS_fnc_taskSetCurrent;
+                    for "_k" from 0 to (_total - 1) do {
+                        private _candTask = format ["task_d_transmission_radio_%1", _k];
+                        if ((_candTask call BIS_fnc_taskExists) && { (_candTask call BIS_fnc_taskState) != "SUCCEEDED" }) exitWith {
+                            [_candTask, true] call BIS_fnc_taskSetCurrent;
+                        };
                     };
                 };
             };
