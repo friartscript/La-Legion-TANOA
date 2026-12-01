@@ -124,6 +124,12 @@ private _fnc_chemical_effects = {
         if (!(missionNamespace getVariable ["LL_TaskDChemical_Failed", false])) then {
             missionNamespace setVariable ["LL_TaskDChemical_Failed", true, true];
             ["task_chemical", "FAILED", true] call BIS_fnc_taskSetState;
+            {
+                private _t = format ["task_chemical_%1", _x];
+                if ([_t] call BIS_fnc_taskExists && { ([_t] call BIS_fnc_taskState) != "SUCCEEDED" }) then {
+                    [_t, "FAILED", true] call BIS_fnc_taskSetState;
+                };
+            } forEach [1, 2];
             missionNamespace setVariable ["LL_g_taskInProgress", false, true];
         };
 
@@ -770,24 +776,7 @@ missionNamespace setVariable ["LL_g_usedTaskPos", _usedPositions];
 missionNamespace setVariable ["LL_TaskDChemical_RemainingTrucks", _allTrucks, true];
 missionNamespace setVariable ["LL_TaskDChemical_AllUnits", _allUnits, true];
 
-private _mainDest = if (count _allTrucks > 0) then { [_allTrucks select 0, true] } else { _centerPos };
-
-[
-    [west, independent],
-    ["task_chemical"],
-    [
-        localize "STR_LL_Task_04_Desc",
-        localize "STR_LL_Task_04_Title",
-        ""
-    ],
-    _mainDest,
-    "AUTOASSIGNED",
-    5,
-    true,
-    "danger",
-    false
-] call BIS_fnc_taskCreate;
-call LL_fnc_saveProgress;
+private _taskCount = count _allTrucks;
 
 {
     private _truck = _x;
@@ -795,13 +784,18 @@ call LL_fnc_saveProgress;
     private _subTaskID = format ["task_chemical_%1", _idx];
     private _subState = if (_idx == 1) then { "AUTOASSIGNED" } else { "CREATED" };
     private _subPrio = if (_idx == 1) then { 4 } else { 3 };
+    private _subTitle = if (_taskCount > 1) then {
+        format ["%1 (%2/%3)", localize "STR_LL_Task_04_Title", _idx, _taskCount]
+    } else {
+        localize "STR_LL_Task_04_Title"
+    };
 
     [
         [west, independent],
-        [_subTaskID, "task_chemical"],
+        [_subTaskID],
         [
-            format ["%1 (%2/%3)", localize "STR_LL_Task_04_MarkerMain", _idx, count _allTrucks],
-            format ["%1 (%2/%3)", localize "STR_LL_Task_04_MarkerMain", _idx, count _allTrucks],
+            localize "STR_LL_Task_04_Desc",
+            _subTitle,
             ""
         ],
         [_truck, true],
@@ -811,6 +805,7 @@ call LL_fnc_saveProgress;
         "danger",
         false
     ] call BIS_fnc_taskCreate;
+    call LL_fnc_saveProgress;
 
     _truck setVariable ["LL_TaskDChemical_SubTask", _subTaskID];
 } forEach _allTrucks;

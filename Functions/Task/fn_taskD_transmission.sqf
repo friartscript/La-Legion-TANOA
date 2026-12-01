@@ -107,21 +107,6 @@ missionNamespace setVariable ["LL_TaskD_Trans_Total", _numRadios, true];
 
 private _firstLogicPos = (_resolvedRadios select 0) select 0;
 
-[
-    [west, independent],
-    ["task_d_transmission"],
-    [
-        localize "STR_LL_Task_D_Transmission_Desc",
-        localize "STR_LL_Task_D_Transmission_Title",
-        localize "STR_LL_Task_D_Transmission_Marker"
-    ],
-    _firstLogicPos,
-    "AUTOASSIGNED",
-    5,
-    true,
-    "destroy",
-    false
-] call BIS_fnc_taskCreate;
 call LL_fnc_saveProgress;
 
 ["STR_LL_Diary_TaskD_Transmission_Title", "STR_LL_Diary_TaskD_Transmission_Text"] call LL_fnc_addTaskDiary;
@@ -155,13 +140,18 @@ for "_i" from 0 to (_numRadios - 1) do {
     };
 
     private _taskChildId = format ["task_d_transmission_radio_%1", _i];
+    private _childTitle = if (_numRadios > 1) then {
+        format ["%1 (%2/%3)", localize "STR_LL_Task_D_Transmission_Title", _i + 1, _numRadios]
+    } else {
+        localize "STR_LL_Task_D_Transmission_Title"
+    };
     [
         [west, independent],
-        [_taskChildId, "task_d_transmission"],
+        [_taskChildId],
         [
-            localize "STR_LL_Task_D_Transmission_Sub_Desc",
-            localize "STR_LL_Task_D_Transmission_Sub_Title",
-            localize "STR_LL_Task_D_Transmission_Sub_Marker"
+            localize "STR_LL_Task_D_Transmission_Desc",
+            _childTitle,
+            localize "STR_LL_Task_D_Transmission_Marker"
         ],
         [_radio, true],
         "AUTOASSIGNED",

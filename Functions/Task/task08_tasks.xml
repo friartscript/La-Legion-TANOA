@@ -1,143 +1,173 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Keys>
-    <Key ID="STR_LL_Task_08_Title">
-        <Original>Détruire les camions KamAZ LRM</Original>
-        <French>Détruire les camions KamAZ LRM</French>
-        <English>Neutralize Jamming Network</English>
-        <Spanish>Neutralizar la red de interferencias</Spanish>
-        <Italian>Neutralizzare la rete di disturbo</Italian>
-        <German>Störnetzwerk neutralisieren</German>
-        <Polish>Neutralizacja sieci zakłócającej</Polish>
-        <Russian>Нейтрализовать сеть помех</Russian>
-        <Turkish>Karıştırma Ağını Etkisiz Hale Getir</Turkish>
-        <Korean>교란 네트워크 무력화</Korean>
-        <Japanese>ジャミングネットワークの無力化</Japanese>
-        <Chinese>消灭干扰网络</Chinese>
-    </Key>
-    <Key ID="STR_LL_Task_08_Desc">
-        <Original>Détruisez les camions armés KamAZ LRM du cartel pour sécuriser l'espace aérien et débloquer les appuis.</Original>
-        <French>MISSION À RISQUE ÉLEVÉ : Le cartel a déployé deux camions KamAZ LRM DCA lourdement défendus par une garnison doublée de 28 miliciens armés. Neutralisez les deux véhicules pour sécuriser l'espace aérien et débloquer les appuis hélicoptère.</French>
-        <English>HIGH RISK MISSION: The cartel has deployed two KamAZ MRL AA trucks heavily guarded by a doubled garrison of 28 armed militia. Neutralize both vehicles to secure allied airspace and unlock helicopter support.</English>
-        <Spanish>Destruye el Tempest (inhibidor), el Tigris DCA y la artillería BM-21 Grad. El dron se puede llamar tras destruir el inhibidor.</Spanish>
-        <Italian>Distruggi il Tempest (disturbatore), la DCA Tigris e l'artiglieria BM-21 Grad. Il drone può essere chiamato dopo la distruzione del disturbatore.</Italian>
-        <German>Zerstören Sie den Tempest (Störsender), die Tigris Flak und die BM-21 Grad Artillerie. Die Drohne kann nach Zerstörung des Störsenders gerufen werden.</German>
-        <Polish>Zniszcz Tempest (zagłuszacz), Tigris DCA i artylerię BM-21 Grad. Dron może być wezwany po zniszczeniu zagłuszacza.</Polish>
-        <Russian>Уничтожьте Tempest (помехопостановщик), ПВО Tigris и артиллерию BM-21 Grad. Дрон можно вызвать после уничтожения помехопостановщика.</Russian>
-        <Turkish>Tempest (karıştırıcı), Tigris uçaksavarı ve BM-21 Grad topçusunu yok edin. Karıştırıcı yok edildikten sonra dron çağrılabilir.</Turkish>
-        <Korean>템페스트(교란기), 티그리스 대공포, BM-21 그라드 포병을 파괴하십시오. 교란기 파괴 후 드론을 호출할 수 있습니다.</Korean>
-        <Japanese>テンペスト（ジャマー）、チグリス対空砲、BM-21グラード砲兵を破壊する。ジャマー破壊後にドローンを要請できます。</Japanese>
-        <Chinese>摧毁神风干扰车、Tigris防空车与BM-21 Grad火箭炮。摧毁干扰车后可呼叫无人机支持。</Chinese>
-    </Key>
     <Key ID="STR_LL_Task_08_Marker">
-        <Original>Tempest Brouilleur</Original>
-        <French>Tempest Brouilleur</French>
+        <Original>Tempest Jammer</Original>
         <English>Tempest Jammer</English>
+        <French>Tempest Brouilleur</French>
         <Spanish>Inhibidor Tempest</Spanish>
-        <Italian>Disturbatore Tempest</Italian>
         <German>Tempest-Störsender</German>
+        <Italian>Disturbatore Tempest</Italian>
         <Polish>Zagłuszacz Tempest</Polish>
+        <Portuguese>Inibidor Tempest</Portuguese>
         <Russian>Помехопостановщик Tempest</Russian>
+        <Czech>Rušička Tempest</Czech>
         <Turkish>Tempest Karıştırıcı</Turkish>
         <Korean>템페스트 교란기</Korean>
         <Japanese>テンペストジャマー</Japanese>
         <Chinese>神风干扰车</Chinese>
-    </Key>
-    <Key ID="STR_LL_Task_08_MarkerVehicles">
-        <Original>KamAZ LRM - Risque Élevé</Original>
-        <French>KamAZ LRM - Risque Élevé</French>
-        <English>KamAZ MRL - High Risk</English>
-        <Spanish>DCA - Riesgo Alto</Spanish>
-        <Italian>DCA - Rischio Elevato</Italian>
-        <German>Flak - Hohes Risiko</German>
-        <Polish>DCA - Wysokie Ryzyko</Polish>
-        <Russian>ПВО - Высокий риск</Russian>
-        <Turkish>Uçaksavar - Yüksek Risk</Turkish>
-        <Korean>대공 - 높은 위험</Korean>
-        <Japanese>対空 - 高いリスク</Japanese>
-        <Chinese>防空 - 高风险</Chinese>
+        <Chinesesimp>神风干扰车</Chinesesimp>
     </Key>
     <Key ID="STR_LL_Heli_Action_Jammed">
-        <Original>Menace antiaérienne détectée. Impossible de contacter l'hélicoptère.</Original>
-        <French>Menace antiaérienne détectée. Impossible de contacter l'hélicoptère.</French>
+        <Original>Anti-aircraft threat detected. Unable to contact the helicopter.</Original>
         <English>Anti-aircraft threat detected. Unable to contact the helicopter.</English>
+        <French>Menace antiaérienne détectée. Impossible de contacter l'hélicoptère.</French>
         <Spanish>Amenaza antiaérea detectada. Imposible contactar al helicóptero.</Spanish>
-        <Italian>Minaccia antiaerea rilevata. Impossibile contattare l'elicottero.</Italian>
         <German>Flugabwehrbedrohung erkannt. Verbindung zum Hubschrauber nicht möglich.</German>
+        <Italian>Minaccia antiaerea rilevata. Impossibile contattare l'elicottero.</Italian>
         <Polish>Wykryto zagrożenie przeciwlotnicze. Brak kontaktu z helikopterem.</Polish>
+        <Portuguese>Ameaça antiaérea detetada. Impossível contactar o helicóptero.</Portuguese>
         <Russian>Обнаружена угроза ПВО. Связь с вертолетом невозможна.</Russian>
+        <Czech>Zjištěna protiletadlová hrozba. Spojení s vrtulníkem není možné.</Czech>
         <Turkish>Uçaksavar tehdidi algılandı. Helikopterle iletişim kurulamıyor.</Turkish>
-        <Korean>대공 위협이 감지되었습니다. 헬리콥ter와 통신할 수 없습니다.</Korean>
+        <Korean>대공 위협이 감지되었습니다. 헬리콥터와 통신할 수 없습니다.</Korean>
         <Japanese>対空脅威を検出。ヘリコプターと通信できません。</Japanese>
         <Chinese>检测到防空威胁。无法联系直升机。</Chinese>
+        <Chinesesimp>检测到防空威胁。无法联系直升机。</Chinesesimp>
     </Key>
     <Key ID="STR_LL_Heli_Action_Unjammed">
-        <Original>Menace DCA éliminée. Le soutien hélicoptère est disponible.</Original>
-        <French>Menace DCA éliminée. Le soutien hélicoptère est disponible.</French>
-        <English>Anti-aircraft threat eliminated. Helicopter support is available.</English>
-        <Spanish>Amenaza antiaérea eliminada. Soporte de helicóptero disponible.</Spanish>
-        <Italian>Minaccia antiaerea eliminata. Supporto elicottero disponibile.</Italian>
-        <German>Flugabwehrbedrohung eliminiert. Hubschrauberunterstützung verfügbar.</German>
-        <Polish>Zagrożenie przeciwlotnicze wyeliminowane. Wsparcie helikoptera dostępne.</Polish>
-        <Russian>Угроза ПВО устранена. Доступна поддержка вертолета.</Russian>
-        <Turkish>Uçaksavar tehdidi ortadan kaldırıldı. Helikopter desteği mevcut.</Turkish>
-        <Korean>대공 위협이 제거되었습니다. 헬리콥터 지원을 사용할 수 있습니다.</Korean>
-        <Japanese>対空脅威を排除。ヘリコプターの支援が利用可能です。</Japanese>
-        <Chinese>防空威胁已消除。直升机支持已可用。</Chinese>
+        <Original>Airspace clear. Air support is available again.</Original>
+        <English>Airspace clear. Air support is available again.</English>
+        <French>Espace aérien libéré. Les appuis aériens sont de nouveau disponibles.</French>
+        <Spanish>Espacio aéreo despejado. El apoyo aéreo vuelve a estar disponible.</Spanish>
+        <German>Luftraum frei. Luftunterstützung ist wieder verfügbar.</German>
+        <Italian>Spazio aereo libero. Il supporto aereo è di nuovo disponibile.</Italian>
+        <Polish>Przestrzeń powietrzna wolna. Wsparcie lotnicze jest znów dostępne.</Polish>
+        <Portuguese>Espaço aéreo livre. O apoio aéreo está novamente disponível.</Portuguese>
+        <Russian>Воздушное пространство свободно. Авиаподдержка снова доступна.</Russian>
+        <Czech>Vzdušný prostor je volný. Letecká podpora je opět dostupná.</Czech>
+        <Turkish>Hava sahası temiz. Hava desteği yeniden kullanılabilir.</Turkish>
+        <Korean>공역이 확보되었습니다. 항공 지원을 다시 사용할 수 있습니다.</Korean>
+        <Japanese>空域を確保。航空支援が再び利用可能です。</Japanese>
+        <Chinese>空域已清除。空中支援已恢復可用。</Chinese>
+        <Chinesesimp>空域已清除。空中支援已恢复可用。</Chinesesimp>
     </Key>
     <Key ID="STR_LL_Drone_Action_Unjammed">
-        <Original>Brouilleur détruit. Le soutien drone est rétabli.</Original>
-        <French>Brouilleur détruit. Le soutien drone est rétabli.</French>
+        <Original>Jammer destroyed. Drone support has been restored.</Original>
         <English>Jammer destroyed. Drone support has been restored.</English>
+        <French>Brouilleur détruit. Le soutien drone est rétabli.</French>
         <Spanish>Inhibidor destruido. Soporte de dron restablecido.</Spanish>
-        <Italian>Disturbatore distrutto. Supporto drone ripristinato.</Italian>
         <German>Störsender zerstört. Drohnenunterstützung wiederhergestellt.</German>
+        <Italian>Disturbatore distrutto. Supporto drone ripristinato.</Italian>
         <Polish>Zagłuszacz zniszczony. Wsparcie drona przywrócone.</Polish>
+        <Portuguese>Inibidor destruído. O apoio de drone foi restabelecido.</Portuguese>
         <Russian>Помехопостановщик уничтожен. Поддержка дрона восстановлена.</Russian>
+        <Czech>Rušička zničena. Podpora dronu byla obnovena.</Czech>
         <Turkish>Karıştırıcı yok edildi. Dron desteği yeniden sağlandı.</Turkish>
         <Korean>교란기가 파괴되었습니다. 드론 지원이 복구되었습니다.</Korean>
         <Japanese>ジャマー破壊。ドローン支援が復旧しました。</Japanese>
         <Chinese>干扰车已摧毁。无人机支持已恢复。</Chinese>
+        <Chinesesimp>干扰车已摧毁。无人机支持已恢复。</Chinesesimp>
+    </Key>
+    <Key ID="STR_LL_Task_08_ClearAirspace">
+        <Original>You must clear the airspace before the cargo plane passes! Destroy the Tigris vehicles.</Original>
+        <English>You must clear the airspace before the cargo plane passes! Destroy the Tigris vehicles.</English>
+        <French>Vous devez libérer l'espace aérien avant le passage du cargo ! Détruisez les Tigris.</French>
+        <Spanish>¡Deben despejar el espacio aéreo antes del paso del avión de carga! Destruyan los Tigris.</Spanish>
+        <German>Sie müssen den Luftraum freimachen, bevor das Frachtflugzeug eintrifft! Zerstören Sie die Tigris.</German>
+        <Italian>Dovete liberare lo spazio aereo prima del passaggio del cargo! Distruggete i Tigris.</Italian>
+        <Polish>Musicie oczyścić przestrzeń powietrzną przed przelotem samolotu transportowego! Zniszczcie Tigrisy.</Polish>
+        <Portuguese>Têm de libertar o espaço aéreo antes da passagem do avião de carga! Destruam os Tigris.</Portuguese>
+        <Russian>Вы должны освободить воздушное пространство до пролёта транспортника! Уничтожьте Tigris.</Russian>
+        <Czech>Musíte uvolnit vzdušný prostor před přeletem nákladního letadla! Zničte vozidla Tigris.</Czech>
+        <Turkish>Kargo uçağı geçmeden önce hava sahasını temizlemelisiniz! Tigris araçlarını yok edin.</Turkish>
+        <Korean>수송기가 통과하기 전에 공역을 확보해야 합니다! 티그리스를 파괴하십시오.</Korean>
+        <Japanese>輸送機が通過する前に空域を確保せよ！ティグリスを破壊するのだ。</Japanese>
+        <Chinese>必須在運輸機通過前清除空域！摧毀 Tigris 防空車。</Chinese>
+        <Chinesesimp>必须在运输机通过前清除空域！摧毁 Tigris 防空车。</Chinesesimp>
+    </Key>
+    <Key ID="STR_LL_Task_08_Reminder">
+        <Original>The cargo plane is approaching. The anti-aircraft threat is still active.</Original>
+        <English>The cargo plane is approaching. The anti-aircraft threat is still active.</English>
+        <French>Le cargo approche. La menace antiaérienne est toujours active.</French>
+        <Spanish>El avión de carga se acerca. La amenaza antiaérea sigue activa.</Spanish>
+        <German>Das Frachtflugzeug nähert sich. Die Flugabwehrbedrohung ist weiterhin aktiv.</German>
+        <Italian>Il cargo si avvicina. La minaccia antiaerea è ancora attiva.</Italian>
+        <Polish>Samolot transportowy się zbliża. Zagrożenie przeciwlotnicze nadal jest aktywne.</Polish>
+        <Portuguese>O avião de carga está a aproximar-se. A ameaça antiaérea continua ativa.</Portuguese>
+        <Russian>Транспортник приближается. Угроза ПВО всё ещё активна.</Russian>
+        <Czech>Nákladní letadlo se blíží. Protiletadlová hrozba je stále aktivní.</Czech>
+        <Turkish>Kargo uçağı yaklaşıyor. Uçaksavar tehdidi hâlâ etkin.</Turkish>
+        <Korean>수송기가 접근 중입니다. 대공 위협이 아직 남아 있습니다.</Korean>
+        <Japanese>輸送機が接近中。対空脅威は依然として健在だ。</Japanese>
+        <Chinese>運輸機正在接近。防空威脅仍然存在。</Chinese>
+        <Chinesesimp>运输机正在接近。防空威胁仍然存在。</Chinesesimp>
     </Key>
     <Key ID="STR_LL_Task_08_Plane_Incoming">
-        <Original>Cargo allié en approche ! Sécurisez l'espace aérien !</Original>
-        <French>Cargo allié en approche ! Sécurisez l'espace aérien !</French>
-        <English>Allied cargo plane incoming! Secure the airspace!</English>
-        <Spanish>¡Carguero aliado en camino! ¡Aseguren el espacio aéreo!</Spanish>
-        <Italian>Cargo allié in arrivo! Mettete in sicurezza lo spazio aereo!</Italian>
-        <German>alliiertes Frachtflugzeug im Anflug! Sichern Sie den Luftraum!</German>
-        <Polish>Sojuszniczy transportowiec nadlatuje! Zabezpiecz przestrzeń powietrzną!</Polish>
-        <Russian>Союзный транспортник на подходе! Обезопасьте воздушное пространство!</Russian>
-        <Turkish>Müttefik kargo uçağı yaklaşıyor! Hava sahasını güvenli hale getirin!</Turkish>
-        <Korean>아군 수송기 접근 중! 공역을 확보하십시오!</Korean>
-        <Japanese>味方輸送機が接近中！空域を確保せよ！</Japanese>
-        <Chinese>盟军运输机正在接近！请确保领空安全！</Chinese>
+        <Original>Allied cargo plane inbound! The anti-aircraft threat is still active: destroy the Tigris now!</Original>
+        <English>Allied cargo plane inbound! The anti-aircraft threat is still active: destroy the Tigris now!</English>
+        <French>Cargo allié en approche ! La menace antiaérienne est toujours active : détruisez les Tigris immédiatement !</French>
+        <Spanish>¡Avión de carga aliado en camino! La amenaza antiaérea sigue activa: ¡destruyan los Tigris ya!</Spanish>
+        <German>Alliiertes Frachtflugzeug im Anflug! Die Flugabwehr ist weiterhin aktiv: Zerstören Sie die Tigris sofort!</German>
+        <Italian>Cargo alleato in arrivo! La minaccia antiaerea è ancora attiva: distruggete subito i Tigris!</Italian>
+        <Polish>Sojuszniczy samolot transportowy nadlatuje! Zagrożenie przeciwlotnicze nadal jest aktywne: natychmiast zniszczcie Tigrisy!</Polish>
+        <Portuguese>Avião de carga aliado a caminho! A ameaça antiaérea continua ativa: destruam os Tigris já!</Portuguese>
+        <Russian>Союзный транспортник на подходе! Угроза ПВО всё ещё активна: немедленно уничтожьте Tigris!</Russian>
+        <Czech>Spojenecké nákladní letadlo se blíží! Protiletadlová hrozba je stále aktivní: okamžitě zničte Tigris!</Czech>
+        <Turkish>Müttefik kargo uçağı yaklaşıyor! Uçaksavar tehdidi hâlâ etkin: Tigris araçlarını hemen yok edin!</Turkish>
+        <Korean>아군 수송기 접근 중! 대공 위협이 아직 남아 있습니다. 즉시 티그리스를 파괴하십시오!</Korean>
+        <Japanese>味方輸送機が接近中！対空脅威は健在だ。直ちにティグリスを破壊せよ！</Japanese>
+        <Chinese>盟軍運輸機正在接近！防空威脅仍然存在：立即摧毀 Tigris！</Chinese>
+        <Chinesesimp>盟军运输机正在接近！防空威胁仍然存在：立即摧毁 Tigris！</Chinesesimp>
     </Key>
     <Key ID="STR_LL_Task_08_Plane_ShotDown">
-        <Original>Le cargo allié a été abattu ! Mission échouée !</Original>
-        <French>Le cargo allié a été abattu ! Mission échouée !</French>
+        <Original>The allied cargo plane has been shot down! Mission failed!</Original>
         <English>The allied cargo plane has been shot down! Mission failed!</English>
-        <Spanish>¡El carguero aliado ha sido derribado! ¡Misión fallida!</Spanish>
-        <Italian>Il cargo allié è stato abbattuto! Missione fallita!</Italian>
-        <German>Das alliiertes Frachtflugzeug wurde abgeschossen! Mission fehlgeschlagen!</German>
-        <Polish>Sojuszniczy transportowiec został zestrzelony! Misja nieudana!</Polish>
+        <French>Le cargo allié a été abattu ! Mission échouée !</French>
+        <Spanish>¡El avión de carga aliado ha sido derribado! ¡Misión fallida!</Spanish>
+        <German>Das alliierte Frachtflugzeug wurde abgeschossen! Mission fehlgeschlagen!</German>
+        <Italian>Il cargo alleato è stato abbattuto! Missione fallita!</Italian>
+        <Polish>Sojuszniczy samolot transportowy został zestrzelony! Misja nieudana!</Polish>
+        <Portuguese>O avião de carga aliado foi abatido! Missão falhada!</Portuguese>
         <Russian>Союзный транспортник сбит! Миссия провалена!</Russian>
-        <Turkish>müttefik kargo uçağı vuruldu! Görev başarısız!</Turkish>
+        <Czech>Spojenecké nákladní letadlo bylo sestřeleno! Mise selhala!</Czech>
+        <Turkish>Müttefik kargo uçağı düşürüldü! Görev başarısız!</Turkish>
         <Korean>아군 수송기가 격추되었습니다! 임무 실패!</Korean>
         <Japanese>味方輸送機が撃墜された！ミッション失敗！</Japanese>
-        <Chinese>盟军运输机已被击落！任务失败！</Chinese>
+        <Chinese>盟軍運輸機已被擊落！任務失敗！</Chinese>
+        <Chinesesimp>盟军运输机已被击落！任务失败！</Chinesesimp>
     </Key>
     <Key ID="STR_LL_Task_08_Plane_Safe">
-        <Original>Le cargo allié a traversé la zone en sécurité.</Original>
-        <French>Le cargo allié a traversé la zone en sécurité.</French>
+        <Original>The allied cargo plane has crossed the airspace safely.</Original>
         <English>The allied cargo plane has crossed the airspace safely.</English>
-        <Spanish>El carguero aliado ha cruzado la zona de forma segura.</Spanish>
-        <Italian>Il cargo allié ha attraversato la zona in sicurezza.</Italian>
-        <German>Das alliiertes Frachtflugzeug hat den Luftraum sicher durchquert.</German>
-        <Polish>Sojuszniczy transportowiec bezpiecznie przekroczył przestrzeń powietrzną.</Polish>
+        <French>Le cargo allié a traversé la zone en sécurité.</French>
+        <Spanish>El avión de carga aliado ha cruzado la zona de forma segura.</Spanish>
+        <German>Das alliierte Frachtflugzeug hat den Luftraum sicher durchquert.</German>
+        <Italian>Il cargo alleato ha attraversato la zona in sicurezza.</Italian>
+        <Polish>Sojuszniczy samolot transportowy bezpiecznie przeleciał przez przestrzeń powietrzną.</Polish>
+        <Portuguese>O avião de carga aliado atravessou o espaço aéreo em segurança.</Portuguese>
         <Russian>Союзный транспортник благополучно пересек зону.</Russian>
-        <Turkish>müttefik kargo uçağı hava sahasından güvenle geçti.</Turkish>
+        <Czech>Spojenecké nákladní letadlo bezpečně proletělo vzdušným prostorem.</Czech>
+        <Turkish>Müttefik kargo uçağı hava sahasından güvenle geçti.</Turkish>
         <Korean>아군 수송기가 안전하게 공역을 통과했습니다.</Korean>
         <Japanese>味方輸送機は安全に空域を通過しました。</Japanese>
-        <Chinese>盟军运输机已安全飞越该空域。</Chinese>
+        <Chinese>盟軍運輸機已安全通過空域。</Chinese>
+        <Chinesesimp>盟军运输机已安全通过空域。</Chinesesimp>
+    </Key>
+    <Key ID="STR_LL_Heli_Dispatch_Deny_Blocked">
+        <Original>Air support unavailable: anti-aircraft threat active.</Original>
+        <English>Air support unavailable: anti-aircraft threat active.</English>
+        <French>Appui aérien indisponible : menace antiaérienne active.</French>
+        <Spanish>Apoyo aéreo no disponible: amenaza antiaérea activa.</Spanish>
+        <German>Luftunterstützung nicht verfügbar: Flugabwehrbedrohung aktiv.</German>
+        <Italian>Supporto aereo non disponibile: minaccia antiaerea attiva.</Italian>
+        <Polish>Wsparcie lotnicze niedostępne: aktywne zagrożenie przeciwlotnicze.</Polish>
+        <Portuguese>Apoio aéreo indisponível: ameaça antiaérea ativa.</Portuguese>
+        <Russian>Авиаподдержка недоступна: активна угроза ПВО.</Russian>
+        <Czech>Letecká podpora je nedostupná: protiletadlová hrozba je aktivní.</Czech>
+        <Turkish>Hava desteği kullanılamıyor: uçaksavar tehdidi etkin.</Turkish>
+        <Korean>항공 지원 불가: 대공 위협이 활성 상태입니다.</Korean>
+        <Japanese>航空支援は使用不可：対空脅威が健在です。</Japanese>
+        <Chinese>空中支援無法使用：防空威脅仍然存在。</Chinese>
+        <Chinesesimp>空中支援无法使用：防空威胁仍然存在。</Chinesesimp>
     </Key>
 </Keys>

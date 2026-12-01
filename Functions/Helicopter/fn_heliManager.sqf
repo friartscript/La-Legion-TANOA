@@ -604,6 +604,13 @@ while { true } do {
     sleep 0.5;
 
     private _pending = missionNamespace getVariable ["LL_HELI_pending", []];
+    if (count _pending > 0 && { missionNamespace getVariable ["LL_Heli_Jammed", false] }) then {
+        missionNamespace setVariable ["LL_HELI_pending", [], false];
+        if ((_pending select 0) == "VEHICULE") then {
+            missionNamespace setVariable ["TAG_VehicleSupport_Delivered", false, true];
+        };
+        _pending = [];
+    };
     if (count _pending > 0) then {
 
         _pending params ["_type", "_pos", "_caller", "_priority"];

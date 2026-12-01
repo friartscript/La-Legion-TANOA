@@ -47,8 +47,8 @@ missionNamespace setVariable ["MISSION_intro_finished", false, true];
 
     [_firstMarker, _startLZ, _vehClass] remoteExec ["LL_fnc_intro_A", 0];
 
-    [_startLZ, 400, 15, _primaryTargetPos] spawn LL_fnc_ambientCivilians;
-    [_primaryTargetPos, 400, 30, _startLZ] spawn LL_fnc_ambientCivilians;
+    [_startLZ, 400, 8, _primaryTargetPos] spawn LL_fnc_ambientCivilians;
+    [_primaryTargetPos, 400, 15, _startLZ] spawn LL_fnc_ambientCivilians;
 
     [_startLZ] spawn LL_fnc_ambientAnimal;
     [_primaryTargetPos] spawn LL_fnc_ambientAnimal;
@@ -92,7 +92,7 @@ missionNamespace setVariable ["MISSION_intro_finished", false, true];
         if (_stepIdx > 0) then {
             private _aliveRef = (allPlayers + switchableUnits) select { !isNull _x && { alive _x } };
             private _refFrom = if (count _aliveRef > 0) then { getPosATL (_aliveRef select 0) } else { _startLZ };
-            [_stepPos, 400, 25, _refFrom] spawn LL_fnc_ambientCivilians;
+            [_stepPos, 400, 12, _refFrom] spawn LL_fnc_ambientCivilians;
             [_stepPos] spawn LL_fnc_ambientAnimal;
         };
 

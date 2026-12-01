@@ -195,7 +195,7 @@ class CfgCommunicationMenu
         expression = "['LIVRAISON', _pos, _caller, 2] call LL_fnc_heliDispatch;";
         icon = "\a3\Ui_f\data\GUI\Cfg\CommunicationMenu\supplydrop_ca.paa";
         cursor = "\a3\Ui_f\data\IGUI\Cfg\Cursors\iconCursorSupport_ca.paa";
-        enable = "1";
+        enable = "!(missionNamespace getVariable ['LL_Heli_Jammed', false])";
         removeAfterExpressionCall = 0;
     };
     class Support_Vehicle
@@ -205,7 +205,7 @@ class CfgCommunicationMenu
         expression = "['VEHICULE', _pos, _caller, 2] call LL_fnc_heliDispatch;";
         icon = "\a3\ui_f\data\igui\cfg\simpletasks\types\car_ca.paa";
         cursor = "\a3\Ui_f\data\IGUI\Cfg\Cursors\iconCursorSupport_ca.paa";
-        enable = "1";
+        enable = "!(missionNamespace getVariable ['LL_Heli_Jammed', false])";
         removeAfterExpressionCall = 0;
     };
     class Support_Extract
@@ -215,7 +215,7 @@ class CfgCommunicationMenu
         expression = "['EMBARQUEMENT', _pos, _caller, 3] call LL_fnc_heliDispatch;";
         icon = "\a3\ui_f\data\igui\cfg\simpletasks\types\getin_ca.paa";
         cursor = "\a3\Ui_f\data\IGUI\Cfg\Cursors\iconCursorSupport_ca.paa";
-        enable = "1";
+        enable = "!(missionNamespace getVariable ['LL_Heli_Jammed', false])";
         removeAfterExpressionCall = 0;
     };
     class Support_CAS
@@ -225,7 +225,7 @@ class CfgCommunicationMenu
         expression = "['CAS', _pos, _caller, 4] call LL_fnc_heliDispatch;";
         icon = "\a3\Ui_f\data\GUI\Cfg\CommunicationMenu\casheli_ca.paa";
         cursor = "\a3\Ui_f\data\IGUI\Cfg\Cursors\iconCursorSupport_ca.paa";
-        enable = "1";
+        enable = "!(missionNamespace getVariable ['LL_Heli_Jammed', false])";
         removeAfterExpressionCall = 0;
     };
     class Support_Drone

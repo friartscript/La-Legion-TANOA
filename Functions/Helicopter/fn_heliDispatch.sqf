@@ -7,6 +7,10 @@ params [
 
 if (isNull _caller) then { _caller = player; };
 
+if (missionNamespace getVariable ["LL_Heli_Jammed", false]) exitWith {
+    ["STR_LL_Heli_Dispatch_Deny_Blocked"] call LL_fnc_radioMessage;
+};
+
 if (_type == "CAS" && { time < (missionNamespace getVariable ["TAG_CAS_Cooldown_Until", 0]) }) exitWith {
     private _rem = ceil ((missionNamespace getVariable ["TAG_CAS_Cooldown_Until", 0]) - time);
     ["STR_LL_Heli_Dispatch_Cooldown", [_rem]] call LL_fnc_radioMessage;

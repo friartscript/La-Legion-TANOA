@@ -9,6 +9,18 @@ if (_locMarker == "" || { _locMarker == "init" } || { !(_locMarker in allMapMark
     false
 };
 
+private _vehClass = "";
+{
+    if (isClass (configFile >> "CfgVehicles" >> _x)) exitWith {
+        _vehClass = _x;
+    };
+} forEach ["O_T_APC_Tracked_02_AA_ghex_F", "O_APC_Tracked_02_AA_F"];
+
+if (_vehClass == "") exitWith {
+    missionNamespace setVariable ["LL_g_taskInProgress", false, true];
+    false
+};
+
 private _centerPos = getMarkerPos _locMarker;
 private _radius = (markerSize _locMarker) select 0;
 if (_radius == 0) then { _radius = 250; };
@@ -17,189 +29,139 @@ private _usedPositions = missionNamespace getVariable ["LL_g_usedTaskPos", []];
 private _spot1Data = [_centerPos, 10, (_radius min 210) max 120, 10.0, _usedPositions, 25] call LL_fnc_findVehicleSpot;
 _spot1Data params ["_posVeh1", "_dirVeh1"];
 
-private _posVeh2 = [];
-private _dirVeh2 = _dirVeh1;
-private _vehTerrainObjs = ["TREE", "SMALL TREE", "ROCK", "ROCKS", "BUILDING", "HOUSE", "WALL", "FENCE", "POWER LINES", "POLE", "TRANSMISSION TOWER"];
-private _vehNearbyObjs = ["House", "Building", "Strategic", "NonStrategic", "Ruins", "Thing", "AllVehicles"];
+private _tigrisPositions = [_posVeh1];
+private _tigrisDirs = [_dirVeh1];
 
-{
-    private _sideTest = _posVeh1 getPos [11.5, (_dirVeh1 + _x + 360) % 360];
-    if (
-        !surfaceIsWater _sideTest &&
-        { ((surfaceNormal _sideTest) select 2) >= 0.94 } &&
-        { abs ((getTerrainHeightASL _sideTest) - (getTerrainHeightASL _posVeh1)) <= 0.9 } &&
-        { count (nearestTerrainObjects [_sideTest, _vehTerrainObjs, 7.5, false, true]) == 0 } &&
-        { count (nearestObjects [_sideTest, _vehNearbyObjs, 7.5]) == 0 }
-    ) exitWith {
-        _posVeh2 = _sideTest;
+if (selectRandom [1, 2] == 2) then {
+    private _spot2Data = [_posVeh1, 90, 150, 9.0, _usedPositions + [_posVeh1], 60] call LL_fnc_findVehicleSpot;
+    private _spot2Pos = _spot2Data select 0;
+    if (!(_spot2Pos isEqualTo [0, 0, 0]) && { _spot2Pos distance2D _posVeh1 >= 80 }) then {
+        _tigrisPositions pushBack _spot2Pos;
+        _tigrisDirs pushBack (_spot2Data select 1);
     };
-} forEach [90, -90];
-
-if (_posVeh2 isEqualTo []) then {
-    private _spot2Data = [_posVeh1, 14, 90, 9.0, _usedPositions + [_posVeh1], 14] call LL_fnc_findVehicleSpot;
-    _posVeh2 = _spot2Data select 0;
-    _dirVeh2 = _spot2Data select 1;
 };
 
+private _nTigris = count _tigrisPositions;
+
 {
-    deleteVehicle _x;
-} forEach ((nearestObjects [_posVeh1, ["Land_HelipadEmpty_F", "Helipad_Invisible_F"], 16]) + (nearestObjects [_posVeh2, ["Land_HelipadEmpty_F", "Helipad_Invisible_F"], 16]));
-
-_posVeh1 set [2, 0];
-_posVeh2 set [2, 0];
-private _posVeh = [
-    ((_posVeh1 select 0) + (_posVeh2 select 0)) / 2,
-    ((_posVeh1 select 1) + (_posVeh2 select 1)) / 2,
-    0
-];
-
-_usedPositions pushBack _posVeh1;
-_usedPositions pushBack _posVeh2;
+    _x set [2, 0];
+    {
+        deleteVehicle _x;
+    } forEach (nearestObjects [_x, ["Land_HelipadEmpty_F", "Helipad_Invisible_F"], 16]);
+    _usedPositions pushBack _x;
+} forEach _tigrisPositions;
 missionNamespace setVariable ["LL_g_usedTaskPos", _usedPositions];
 
-private _guardConfigs = [
+private _posVeh = [0, 0, 0];
+{
+    _posVeh = [(_posVeh select 0) + ((_x select 0) / _nTigris), (_posVeh select 1) + ((_x select 1) / _nTigris), 0];
+} forEach _tigrisPositions;
+
+private _closeGuardConfigs = [
     [3, 15, 28, 0, "SAFE"],
-    [3, 18, 32, 180, "SAFE"],
-    [3, 45, 78, 75, "SAFE"],
-    [3, 50, 82, 255, "SAFE"],
+    [3, 45, 78, 75, "SAFE"]
+];
+private _outerGuardConfigs = [
     [4, 95, 150, 35, "AWARE"],
     [4, 95, 150, 215, "AWARE"],
     [4, 165, 240, 125, "SAFE"],
     [4, 170, 250, 305, "SAFE"]
 ];
+private _guardTypes = ["O_G_Soldier_F", "O_G_Soldier_GL_F", "O_G_Soldier_AR_F", "O_G_Soldier_LAT_F"];
 
-private _patrolRes = [_posVeh, _guardConfigs, "YELLOW", 0.15, ["O_G_Soldier_F", "O_G_Soldier_GL_F", "O_G_Soldier_AR_F", "O_G_Soldier_LAT_F"], true] call LL_fnc_spawnEnemyPatrols;
-private _enemies = _patrolRes select 0;
-private _groups = _patrolRes select 1;
+private _enemies = [];
+private _groups = [];
+{
+    private _res = [_x, _closeGuardConfigs, "YELLOW", 0.15, _guardTypes, true] call LL_fnc_spawnEnemyPatrols;
+    _enemies append (_res select 0);
+    _groups append (_res select 1);
+} forEach _tigrisPositions;
+private _outerRes = [_posVeh, _outerGuardConfigs, "YELLOW", 0.15, _guardTypes, true] call LL_fnc_spawnEnemyPatrols;
+_enemies append (_outerRes select 0);
+_groups append (_outerRes select 1);
 
 sleep 0.5;
 
-private _vehClass = "I_Truck_02_MRL_F";
+private _dcaList = [];
+{
+    private _pos = _x;
+    private _dca = createVehicle [_vehClass, _pos, [], 0, "CAN_COLLIDE"];
+    _dca setDir (_tigrisDirs select _forEachIndex);
+    _dca setPosATL _pos;
+    _dca setVectorUp surfaceNormal _pos;
+    _dca setVelocity [0, 0, 0];
+    _dca allowDamage false;
+    [_dca] spawn {
+        params ["_v"];
+        sleep 3;
+        if (!isNull _v) then { _v allowDamage true; };
+    };
+    createVehicleCrew _dca;
+    private _grpDca = group (driver _dca);
+    if (isNull _grpDca) then { _grpDca = group (gunner _dca); };
+    if (!isNull _grpDca && { side _grpDca != east }) then {
+        private _newGrp = createGroup [east, true];
+        (crew _dca) joinSilent _newGrp;
+        _grpDca = _newGrp;
+    };
+    if (!isNull _grpDca) then {
+        _grpDca setBehaviour "AWARE";
+        _grpDca setCombatMode "RED";
+        _groups pushBack _grpDca;
+    };
+    if (!isNull (driver _dca)) then {
+        (driver _dca) disableAI "MOVE";
+    };
+    _dca lock 2;
+    _dca setVariable ["LL_Task_Status", "WAIT"];
+    _dca setVariable ["LL_IsCartelDCA", true, true];
+    _dcaList pushBack _dca;
+} forEach _tigrisPositions;
 
-private _dca1 = createVehicle [_vehClass, _posVeh1, [], 0, "CAN_COLLIDE"];
-_dca1 setDir _dirVeh1;
-_dca1 setPosATL _posVeh1;
-_dca1 setVectorUp surfaceNormal _posVeh1;
-_dca1 setVelocity [0, 0, 0];
-_dca1 allowDamage false;
-[_dca1] spawn {
-    params ["_v"];
-    sleep 3;
-    if (!isNull _v) then { _v allowDamage true; };
-};
-
-private _dca2 = createVehicle [_vehClass, _posVeh2, [], 0, "CAN_COLLIDE"];
-_dca2 setDir _dirVeh2;
-_dca2 setPosATL _posVeh2;
-_dca2 setVectorUp surfaceNormal _posVeh2;
-_dca2 setVelocity [0, 0, 0];
-_dca2 allowDamage false;
-[_dca2] spawn {
-    params ["_v"];
-    sleep 3;
-    if (!isNull _v) then { _v allowDamage true; };
-};
-
-_dca1 setFuel 0;
-_dca2 setFuel 0;
-_dca1 lock 2;
-_dca2 lock 2;
-_dca1 setVariable ["LL_Task_Status", "WAIT"];
-_dca2 setVariable ["LL_Task_Status", "WAIT"];
-_dca1 setVariable ["LL_IsCartelDCA", true, true];
-_dca2 setVariable ["LL_IsCartelDCA", true, true];
-
-missionNamespace setVariable ["LL_Task08_Targets", [_dca1, _dca2], true];
+missionNamespace setVariable ["LL_Task08_Targets", _dcaList, true];
 missionNamespace setVariable ["LL_Heli_Jammed", true, true];
 missionNamespace setVariable ["LL_TaskDTigris_Finished", false, true];
 
-private _subVehicles = "task_tigris_vehicles";
-private _subVeh1 = "task_tigris_veh_1";
-private _subVeh2 = "task_tigris_veh_2";
-
-[
-    [west, independent],
-    ["task_tigris"],
+private _subVehicles = [];
+{
+    private _sub = format ["task_tigris_veh_%1", _forEachIndex + 1];
+    _subVehicles pushBack _sub;
+    private _title = localize "STR_LL_Task_08_Title";
+    if (_nTigris > 1) then {
+        _title = format ["%1 (%2/%3)", _title, _forEachIndex + 1, _nTigris];
+    };
     [
-        localize "STR_LL_Task_08_Desc",
-        localize "STR_LL_Task_08_Title",
-        ""
-    ],
-    _posVeh,
-    "AUTOASSIGNED",
-    5,
-    true,
-    "destroy",
-    false
-] call BIS_fnc_taskCreate;
-call LL_fnc_saveProgress;
+        [west, independent],
+        [_sub],
+        [
+            localize "STR_LL_Task_08_Desc",
+            _title,
+            ""
+        ],
+        [_x, true],
+        "AUTOASSIGNED",
+        _nTigris - _forEachIndex + 2,
+        true,
+        "destroy",
+        false
+    ] call BIS_fnc_taskCreate;
+    call LL_fnc_saveProgress;
+} forEach _dcaList;
 
-[
-    [west, independent],
-    [_subVehicles, "task_tigris"],
-    [
-        localize "STR_LL_Task_08_MarkerVehicles",
-        localize "STR_LL_Task_08_MarkerVehicles",
-        ""
-    ],
-    _posVeh,
-    "AUTOASSIGNED",
-    4,
-    true,
-    "destroy",
-    false
-] call BIS_fnc_taskCreate;
-call LL_fnc_saveProgress;
+[_subVehicles select 0, true] call BIS_fnc_taskSetCurrent;
 
-[
-    [west, independent],
-    [_subVeh1, _subVehicles],
-    [
-        localize "STR_LL_Task_08_MarkerVehicles",
-        format ["%1 #1", localize "STR_LL_Task_08_MarkerVehicles"],
-        ""
-    ],
-    [_dca1, true],
-    "AUTOASSIGNED",
-    3,
-    true,
-    "destroy",
-    false
-] call BIS_fnc_taskCreate;
-call LL_fnc_saveProgress;
-
-[
-    [west, independent],
-    [_subVeh2, _subVehicles],
-    [
-        localize "STR_LL_Task_08_MarkerVehicles",
-        format ["%1 #2", localize "STR_LL_Task_08_MarkerVehicles"],
-        ""
-    ],
-    [_dca2, true],
-    "AUTOASSIGNED",
-    3,
-    true,
-    "destroy",
-    false
-] call BIS_fnc_taskCreate;
-call LL_fnc_saveProgress;
-
-[_subVehicles, true] call BIS_fnc_taskSetCurrent;
-
-[_dca1, _subVeh1] spawn {
-    params ["_dca", "_sub"];
-    waitUntil { sleep 1; isNull _dca || { !alive _dca } };
-    [_sub, "SUCCEEDED", true] call BIS_fnc_taskSetState;
-};
-
-[_dca2, _subVeh2] spawn {
-    params ["_dca", "_sub"];
-    waitUntil { sleep 1; isNull _dca || { !alive _dca } };
-    [_sub, "SUCCEEDED", true] call BIS_fnc_taskSetState;
-};
+{
+    [_x, _subVehicles select _forEachIndex] spawn {
+        params ["_dca", "_sub"];
+        waitUntil { sleep 1; isNull _dca || { !alive _dca } };
+        if (([_sub] call BIS_fnc_taskState) != "FAILED") then {
+            [_sub, "SUCCEEDED", true] call BIS_fnc_taskSetState;
+        };
+    };
+} forEach _dcaList;
 
 ["STR_LL_Diary_Task08_Title", "STR_LL_Diary_Task08_Text"] call LL_fnc_addTaskDiary;
+["STR_LL_Task_08_ClearAirspace"] remoteExec ["LL_fnc_radioMessage", 0];
 
 private _addActionCode = {
     params ["_target"];
@@ -270,53 +232,67 @@ private _addActionCode = {
     ] call LL_fnc_taskActionRegister;
 };
 
-[_dca1] call _addActionCode;
-[_dca2] call _addActionCode;
+{ [_x] call _addActionCode; } forEach _dcaList;
 
-[_posVeh, _dca1, _dca2, _subVehicles, _enemies, _groups] spawn {
-    params ["_posVeh", "_dca1", "_dca2", "_subVehicles", "_enemies", "_groups"];
+[_posVeh, _dcaList, _subVehicles, _enemies, _groups] spawn {
+    params ["_posVeh", "_dcaList", "_subVehicles", "_enemies", "_groups"];
+
+    private _anyAlive = { ({ !isNull _x && { alive _x } } count _dcaList) > 0 };
+    private _nTigris = count _subVehicles;
 
     private _delay = 1200 + random 600;
     private _startTime = time;
     private _endTime = _startTime + _delay;
 
     private _lastMin = -1;
-    while { time < _endTime && { (alive _dca1 && { !isNull _dca1 }) || { alive _dca2 && { !isNull _dca2 } } } && { !(missionNamespace getVariable ["LL_TaskDTigris_Finished", false]) } } do {
+    while { time < _endTime && { call _anyAlive } && { !(missionNamespace getVariable ["LL_TaskDTigris_Finished", false]) } } do {
         private _timeLeft = _endTime - time;
         private _min = ceil (_timeLeft / 60);
 
         if (_min != _lastMin) then {
             _lastMin = _min;
-            private _curState = [_subVehicles] call BIS_fnc_taskState;
-            if (!(_curState in ["SUCCEEDED", "FAILED"])) then {
-                private _timerStr = format ["ETA %1 min", _min];
-                [_subVehicles, [localize "STR_LL_Task_08_Desc", format ["%1 (%2)", localize "STR_LL_Task_08_MarkerVehicles", _timerStr], ""]] call BIS_fnc_taskSetDescription;
+            if (_min == 10 || { _min == 2 }) then {
+                ["STR_LL_Task_08_Reminder"] remoteExec ["LL_fnc_radioMessage", 0];
             };
+            {
+                private _curState = [_x] call BIS_fnc_taskState;
+                if (!(_curState in ["SUCCEEDED", "FAILED"])) then {
+                    private _timerStr = format ["ETA %1 min", _min];
+                    private _n = _forEachIndex + 1;
+                    private _label = if (_nTigris > 1) then { format [" (%1/%2)", _n, _nTigris] } else { "" };
+                    [_x, [localize "STR_LL_Task_08_Desc", format ["%1%2 - %3", localize "STR_LL_Task_08_Title", _label, _timerStr], ""]] call BIS_fnc_taskSetDescription;
+                };
+            } forEach _subVehicles;
         };
         sleep 1;
     };
 
     if (missionNamespace getVariable ["LL_TaskDTigris_Finished", false]) exitWith {};
 
-    if ((alive _dca1 && { !isNull _dca1 }) || { alive _dca2 && { !isNull _dca2 } }) then {
-        ["STR_LL_Task_08_Plane_Incoming"] spawn LL_fnc_radioMessage;
+    if (call _anyAlive) then {
+        ["STR_LL_Task_08_Plane_Incoming"] remoteExec ["LL_fnc_radioMessage", 0];
 
         private _angleIn = random 360;
         private _dist = 3000;
         private _spawnPos = _posVeh getPos [_dist, _angleIn];
-        _spawnPos set [2, 600];
+        _spawnPos set [2, 220];
         private _targetPos = _posVeh getPos [_dist, _angleIn + 180];
-        _targetPos set [2, 300];
+        _targetPos set [2, 220];
 
-        private _grpPlane = createGroup [independent, true];
+        private _grpPlane = createGroup [west, true];
         private _planeClass = "B_T_VTOL_01_infantry_F";
         private _plane = createVehicle [_planeClass, _spawnPos, [], 0, "FLY"];
-        _plane setPosASL _spawnPos;
+        _plane setPosATL _spawnPos;
         _plane setDir (_spawnPos getDir _posVeh);
         _plane setVelocityModelSpace [0, 150, 0];
-        _plane flyInHeight 300;
+        _plane flyInHeight 220;
+        _plane allowDamage true;
         createVehicleCrew _plane;
         (crew _plane) joinSilent _grpPlane;
+        { _x allowDamage true; } forEach (crew _plane);
+        _grpPlane setBehaviour "CARELESS";
+        _grpPlane setCombatMode "BLUE";
+        _grpPlane setSpeedMode "NORMAL";
 
         private _wp1 = _grpPlane addWaypoint [_posVeh, 0];
         _wp1 setWaypointType "MOVE";
@@ -325,37 +301,47 @@ private _addActionCode = {
         private _wp2 = _grpPlane addWaypoint [_targetPos, 0];
         _wp2 setWaypointType "MOVE";
 
-        waitUntil { sleep 2; !alive _plane || { _plane distance2D _targetPos < 500 } };
+        private _flightEnd = time + 150;
+        waitUntil { sleep 2; !alive _plane || { _plane distance2D _targetPos < 500 } || { time > _flightEnd } };
 
-        if (!alive _plane) then {
-            ["STR_LL_Task_08_Plane_ShotDown"] spawn LL_fnc_radioMessage;
-        };
-
-        [_subVehicles, [localize "STR_LL_Task_08_Desc", localize "STR_LL_Task_08_MarkerVehicles", ""]] call BIS_fnc_taskSetDescription;
-        [_subVehicles, "FAILED", true] call BIS_fnc_taskSetState;
-        ["task_tigris", "FAILED", true] call BIS_fnc_taskSetState;
-        missionNamespace setVariable ["LL_TaskDTigris_Finished", true, true];
-        missionNamespace setVariable ["LL_g_taskInProgress", false, true];
-
-        if (alive _plane) then {
+        private _cargoSurvived = alive _plane;
+        if (!_cargoSurvived) then {
+            ["STR_LL_Task_08_Plane_ShotDown"] remoteExec ["LL_fnc_radioMessage", 0];
+            {
+                if (([_x] call BIS_fnc_taskState) != "SUCCEEDED") then {
+                    [_x, "FAILED", true] call BIS_fnc_taskSetState;
+                };
+            } forEach _subVehicles;
+        } else {
+            ["STR_LL_Task_08_Plane_Safe"] remoteExec ["LL_fnc_radioMessage", 0];
             { deleteVehicle _x; } forEach (crew _plane);
             deleteVehicle _plane;
         };
         deleteGroup _grpPlane;
+
+        if (_cargoSurvived) then {
+            {
+                if (([_x] call BIS_fnc_taskState) != "SUCCEEDED") then {
+                    [_x, "SUCCEEDED", true] call BIS_fnc_taskSetState;
+                };
+            } forEach _subVehicles;
+        };
+        missionNamespace setVariable ["LL_TaskDTigris_Finished", true, true];
+        missionNamespace setVariable ["LL_g_taskInProgress", false, true];
     } else {
-        [_subVehicles, [localize "STR_LL_Task_08_Desc", localize "STR_LL_Task_08_MarkerVehicles", ""]] call BIS_fnc_taskSetDescription;
-        [_subVehicles, "SUCCEEDED", true] call BIS_fnc_taskSetState;
-        ["task_tigris", [localize "STR_LL_Task_08_Desc", localize "STR_LL_Task_08_Title", ""]] call BIS_fnc_taskSetDescription;
-        ["task_tigris", "SUCCEEDED", true] call BIS_fnc_taskSetState;
+        {
+            if (([_x] call BIS_fnc_taskState) != "SUCCEEDED") then {
+                [_x, "SUCCEEDED", true] call BIS_fnc_taskSetState;
+            };
+        } forEach _subVehicles;
         missionNamespace setVariable ["LL_TaskDTigris_Finished", true, true];
         missionNamespace setVariable ["LL_g_taskInProgress", false, true];
         missionNamespace setVariable ["LL_Heli_Jammed", false, true];
-        ["STR_LL_Heli_Action_Unjammed"] spawn LL_fnc_radioMessage;
+        ["STR_LL_Heli_Action_Unjammed"] remoteExec ["LL_fnc_radioMessage", 0];
 
         [_posVeh] spawn {
             params ["_posVeh"];
             sleep 10;
-            ["STR_LL_Task_08_Plane_Incoming"] spawn LL_fnc_radioMessage;
 
             private _angleIn = random 360;
             private _dist = 2800;
@@ -368,11 +354,9 @@ private _addActionCode = {
             _plane setDir (_spawnPos getDir _posVeh);
             _plane setVelocityModelSpace [0, 140, 0];
             _plane flyInHeight 100;
-            _plane allowDamage false;
 
             createVehicleCrew _plane;
             private _planeCrew = crew _plane;
-            { _x allowDamage false; } forEach _planeCrew;
 
             private _grpPlane = group driver _plane;
             _grpPlane setBehaviour "CARELESS";
@@ -398,7 +382,7 @@ private _addActionCode = {
                     isNull _plane || { !alive _plane } || { _plane distance2D _posVeh > 3200 } || { time - _flyStartTime > 130 }
                 };
 
-                ["STR_LL_Task_08_Plane_Safe"] spawn LL_fnc_radioMessage;
+                ["STR_LL_Task_08_Plane_Safe"] remoteExec ["LL_fnc_radioMessage", 0];
             };
 
             if (!isNull _plane) then {
@@ -413,14 +397,17 @@ private _addActionCode = {
 
     private _allEnemies = [];
     { if (!isNull _x && { alive _x }) then { _allEnemies pushBack _x; }; } forEach _enemies;
-    if (!isNull _dca1) then {
-        { if (!isNull _x && { alive _x } && { !(_x in _allEnemies) }) then { _allEnemies pushBack _x; }; } forEach (crew _dca1);
-    };
-    if (!isNull _dca2) then {
-        { if (!isNull _x && { alive _x } && { !(_x in _allEnemies) }) then { _allEnemies pushBack _x; }; } forEach (crew _dca2);
-    };
+    {
+        if (!isNull _x) then {
+            { if (!isNull _x && { alive _x } && { !(_x in _allEnemies) }) then { _allEnemies pushBack _x; }; } forEach (crew _x);
+        };
+    } forEach _dcaList;
     if (count _allEnemies > 0) then {
         [_allEnemies] spawn LL_fnc_taskCleanup;
     };
-    missionNamespace setVariable ["LL_Heli_Jammed", false, true];
+    if (missionNamespace getVariable ["LL_Heli_Jammed", false]) then {
+        waitUntil { sleep 2; !(call _anyAlive) };
+        missionNamespace setVariable ["LL_Heli_Jammed", false, true];
+        ["STR_LL_Heli_Action_Unjammed"] remoteExec ["LL_fnc_radioMessage", 0];
+    };
 };

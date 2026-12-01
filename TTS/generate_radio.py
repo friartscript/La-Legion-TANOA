@@ -206,7 +206,9 @@ def is_tts_key(key_id):
     specific_keys = {
         "STR_LL_HealAction_Healing", 
         "STR_LL_HealAction_NoKits", "STR_LL_HealAction_NoWounded", 
-        "STR_LL_Task_Assigned", "STR_LL_Task_05_Alert"
+        "STR_LL_Task_Assigned", "STR_LL_Task_05_Alert",
+        "STR_LL_Task_08_ClearAirspace", "STR_LL_Task_08_Reminder",
+        "STR_LL_Leader_Designated"
     }
     return key_id in specific_keys
 

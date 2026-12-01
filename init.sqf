@@ -373,7 +373,7 @@ for "_i" from 0 to 6 do {
                 "task_d_documents",
                 "task_d_hvt",
                 "task_d_captive",
-                "task_tigris_vehicles", "task_tigris",
+                "task_tigris_veh_1", "task_tigris_veh_2", "task_tigris",
                 "task_mandatory_move_3",
                 "task_mandatory_move_2",
                 "task_mandatory_move_1",

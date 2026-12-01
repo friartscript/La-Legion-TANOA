@@ -152,6 +152,12 @@ class CfgSounds
         sound[] = {"TTS\output\STR_LL_Heli_Dispatch_Cooldown.ogg", db+5, 1.0};
         titles[] = {0, ""};
     };
+    class STR_LL_Heli_Dispatch_Deny_Blocked
+    {
+        name = "STR_LL_Heli_Dispatch_Deny_Blocked";
+        sound[] = {"TTS\output\STR_LL_Heli_Dispatch_Deny_Blocked.ogg", db+5, 1.0};
+        titles[] = {0, ""};
+    };
     class STR_LL_Heli_Dispatch_Deny_CAS
     {
         name = "STR_LL_Heli_Dispatch_Deny_CAS";
@@ -290,6 +296,12 @@ class CfgSounds
         sound[] = {"TTS\output\STR_LL_Heli_Msg_Squad_Joined.ogg", db+5, 1.0};
         titles[] = {0, ""};
     };
+    class STR_LL_Leader_Designated
+    {
+        name = "STR_LL_Leader_Designated";
+        sound[] = {"TTS\output\STR_LL_Leader_Designated.ogg", db+5, 1.0};
+        titles[] = {0, ""};
+    };
     class STR_LL_Msg_Resupply_Done
     {
         name = "STR_LL_Msg_Resupply_Done";
@@ -314,6 +326,12 @@ class CfgSounds
         sound[] = {"TTS\output\STR_LL_Radio_Emergency_Call.ogg", db+5, 1.0};
         titles[] = {0, ""};
     };
+    class STR_LL_Task_08_ClearAirspace
+    {
+        name = "STR_LL_Task_08_ClearAirspace";
+        sound[] = {"TTS\output\STR_LL_Task_08_ClearAirspace.ogg", db+5, 1.0};
+        titles[] = {0, ""};
+    };
     class STR_LL_Task_08_Plane_Incoming
     {
         name = "STR_LL_Task_08_Plane_Incoming";
@@ -330,6 +348,12 @@ class CfgSounds
     {
         name = "STR_LL_Task_08_Plane_ShotDown";
         sound[] = {"TTS\output\STR_LL_Task_08_Plane_ShotDown.ogg", db+5, 1.0};
+        titles[] = {0, ""};
+    };
+    class STR_LL_Task_08_Reminder
+    {
+        name = "STR_LL_Task_08_Reminder";
+        sound[] = {"TTS\output\STR_LL_Task_08_Reminder.ogg", db+5, 1.0};
         titles[] = {0, ""};
     };
     class STR_LL_Task_Assigned
@@ -396,12 +420,6 @@ class CfgSounds
     {
         name = "Sound_Legion_002";
         sound[] = {"Music\legion_002.ogg", db+3, 1.0};
-        titles[] = {0, ""};
-    };
-    class STR_LL_Leader_Designated
-    {
-        name = "STR_LL_Leader_Designated";
-        sound[] = {"TTS\output\STR_LL_Leader_Designated.ogg", db+5, 1.0};
         titles[] = {0, ""};
     };
     class ezan

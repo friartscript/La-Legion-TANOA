@@ -1,92 +1,92 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Keys>
     <Key ID="STR_LL_Diary_Task08_Title">
-        <Original>OPORD: Destroy Cartel AA Vehicles</Original>
-        <English>OPORD: Destroy Cartel AA Vehicles</English>
-        <French>OPORD : Détruire des DCA du cartel</French>
-        <Spanish>OPORD: Destruir vehículos antiaéreos del cartel</Spanish>
-        <German>OPORD: Flugabwehrfahrzeuge des Kartells zerstören</German>
-        <Italian>OPORD: Distruggi i veicoli contraerei del cartello</Italian>
-        <Polish>OPORD: Zniszcz pojazdy przeciwlotnicze kartelu</Polish>
-        <Portuguese>OPORD: Destruir veículos antiaéreos do cartel</Portuguese>
-        <Russian>Боевой приказ: Уничтожить зенитные комплексы картеля</Russian>
-        <Czech>OPORD: Zničit protiletadlová vozidla kartelu</Czech>
-        <Turkish>OPORD: Kartel Uçaksavar Araçlarını Yok Et</Turkish>
-        <Korean>작전 명령: 카르텔 대공 차량 파괴</Korean>
-        <Japanese>作戦命令: カルテル対空車両の破壊</Japanese>
-        <Chinese>作戰命令：摧毀卡特爾防空車輛</Chinese>
-        <Chinesesimp>作战命令：摧毁卡特尔防空车辆</Chinesesimp>
+        <Original>OPORD: Destroy Cartel Tigris AA Vehicles</Original>
+        <English>OPORD: Destroy Cartel Tigris AA Vehicles</English>
+        <French>OPORD : Détruire les Tigris antiaériens du cartel</French>
+        <Spanish>OPORD: Destruir los Tigris antiaéreos del cartel</Spanish>
+        <German>OPORD: Tigris-Flugabwehrfahrzeuge des Kartells zerstören</German>
+        <Italian>OPORD: Distruggere i Tigris contraerei del cartello</Italian>
+        <Polish>OPORD: Zniszcz pojazdy przeciwlotnicze Tigris kartelu</Polish>
+        <Portuguese>OPORD: Destruir os Tigris antiaéreos do cartel</Portuguese>
+        <Russian>Боевой приказ: Уничтожить зенитные машины Tigris картеля</Russian>
+        <Czech>OPORD: Zničit protiletadlová vozidla Tigris kartelu</Czech>
+        <Turkish>OPORD: Kartelin Tigris Uçaksavar Araçlarını Yok Et</Turkish>
+        <Korean>작전 명령: 카르텔 티그리스 대공 차량 파괴</Korean>
+        <Japanese>作戦命令: カルテルのティグリス対空車両の破壊</Japanese>
+        <Chinese>作戰命令：摧毀卡特爾的 Tigris 防空車輛</Chinese>
+        <Chinesesimp>作战命令：摧毁卡特尔的 Tigris 防空车辆</Chinesesimp>
     </Key>
 
     <Key ID="STR_LL_Diary_Task08_Text">
-        <Original>&lt;font color='#FF4444'&gt;HIGH RISK MISSION&lt;/font&gt;&lt;br/&gt;&lt;br/&gt;The Tanoa cartel has deployed a heavy anti-aircraft network consisting of armed Ural ZU-23 AA trucks. Allied air support is unavailable at the start of operations.&lt;br/&gt;&lt;br/&gt;&lt;font color='#FFFF00'&gt;ALLIED LOGISTICS FLIGHT:&lt;/font&gt;&lt;br/&gt;- A French allied C-130J cargo flight will transit the airspace &lt;b&gt;between the 45th and 55th minute&lt;/b&gt;.&lt;br/&gt;- If the cartel AA vehicles are not neutralized before arrival, enemy fire will shoot down the cargo plane, causing mission failure.&lt;br/&gt;&lt;br/&gt;&lt;font color='#FFFF00'&gt;TACTICAL INFO:&lt;/font&gt;&lt;br/&gt;- &lt;font color='#FF8800'&gt;AA Battery (Position B):&lt;/font&gt; Two heavy Ural trucks equipped with twin 23mm autocannons deny all helicopter and aircraft corridors.&lt;br/&gt;&lt;br/&gt;&lt;font color='#FFFF00'&gt;RESOLUTION:&lt;/font&gt;&lt;br/&gt;- You can plant explosive charges directly on each AA vehicle or eliminate them with anti-tank weaponry.&lt;br/&gt;- Neutralizing both AA vehicles unlocks helicopter support and secures the allied cargo flight.</Original>
-        <French>&lt;font color='#FF4444'&gt;MISSION À HAUT RISQUE&lt;/font&gt;&lt;br/&gt;&lt;br/&gt;Le cartel de Tanoa a déployé une batterie de défense antiaérienne composée de camions Ural armés de bitubes ZU-23. Les soutiens aériens alliés sont indisponibles au début de l'opération.&lt;br/&gt;&lt;br/&gt;&lt;font color='#FFFF00'&gt;VOL LOGISTIQUE ALLIÉ :&lt;/font&gt;&lt;br/&gt;- Un avion cargo C-130J de la Légion Étrangère doit survoler l'espace aérien &lt;b&gt;entre la 45ème et la 55ème minute&lt;/b&gt;.&lt;br/&gt;- Si les véhicules DCA du cartel ne sont pas neutralisés avant son arrivée, l'avion cargo sera abattu, entraînant l'échec de la mission.&lt;br/&gt;&lt;br/&gt;&lt;font color='#FFFF00'&gt;INFORMATIONS TACTIQUES :&lt;/font&gt;&lt;br/&gt;- &lt;font color='#FF8800'&gt;Batterie DCA (Position B) :&lt;/font&gt; Deux camions Ural lourds équipés de bitubes antiaériens de 23 mm interdisent tout survol d'hélicoptère ou d'avion.&lt;br/&gt;&lt;br/&gt;&lt;font color='#FFFF00'&gt;RÉSOLUTION :&lt;/font&gt;&lt;br/&gt;- Vous pouvez poser des charges explosives directement sur chaque véhicule DCA ou utiliser des armes antichars.&lt;br/&gt;- La destruction des deux DCA débloque le soutien hélicoptère et sécurise le survol de l'avion cargo.</French>
-        <English>&lt;font color='#FF4444'&gt;HIGH RISK MISSION&lt;/font&gt;&lt;br/&gt;&lt;br/&gt;The Tanoa cartel has deployed a heavy anti-aircraft network consisting of armed Ural ZU-23 AA trucks. Allied air support is unavailable at the start of operations.&lt;br/&gt;&lt;br/&gt;&lt;font color='#FFFF00'&gt;ALLIED LOGISTICS FLIGHT:&lt;/font&gt;&lt;br/&gt;- A French allied C-130J cargo flight will transit the airspace &lt;b&gt;between the 45th and 55th minute&lt;/b&gt;.&lt;br/&gt;- If the cartel AA vehicles are not neutralized before arrival, enemy fire will shoot down the cargo plane, causing mission failure.&lt;br/&gt;&lt;br/&gt;&lt;font color='#FFFF00'&gt;TACTICAL INFO:&lt;/font&gt;&lt;br/&gt;- &lt;font color='#FF8800'&gt;AA Battery (Position B):&lt;/font&gt; Two heavy Ural trucks equipped with twin 23mm autocannons deny all helicopter and aircraft corridors.&lt;br/&gt;&lt;br/&gt;&lt;font color='#FFFF00'&gt;RESOLUTION:&lt;/font&gt;&lt;br/&gt;- You can plant explosive charges directly on each AA vehicle or eliminate them with anti-tank weaponry.&lt;br/&gt;- Neutralizing both AA vehicles unlocks helicopter support and secures the allied cargo flight.</English>
-        <Spanish>&lt;font color='#FF4444'&gt;MISIÓN DE ALTO RIESGO&lt;/font&gt;&lt;br/&gt;&lt;br/&gt;El cartel de Tanoa ha desplegado camiones Ural antiaéreos ZU-23. Destruya los vehículos DCA para asegurar el vuelo logístico aliado y desbloquear el apoyo de helicópteros.</Spanish>
-        <German>&lt;font color='#FF4444'&gt;HOCHRISIKO-EINSATZ&lt;/font&gt;&lt;br/&gt;&lt;br/&gt;Das Tanoa-Kartell hat bewaffnete Ural ZU-23 Flak-LKW positioniert. Zerstören Sie die Flugabwehrfahrzeuge, um den alliierten Frachtflug zu sichern und Hubschrauberunterstützung freizuschalten.</German>
-        <Italian>&lt;font color='#FF4444'&gt;MISSIONE AD ALTO RISCHIO&lt;/font&gt;&lt;br/&gt;&lt;br/&gt;Il cartello di Tanoa ha schierato camion Ural contraerei ZU-23. Neutralizza i veicoli DCA per proteggere il volo cargo alleato e sbloccare il supporto elicotteri.</Italian>
-        <Polish>&lt;font color='#FF4444'&gt;MISJA WYSOKIEGO RYZYKA&lt;/font&gt;&lt;br/&gt;&lt;br/&gt;Kartel z Tanoa rozmieścił ciężarówki Ural ZU-23 OPL. Zniszcz pojazdy przeciwlotnicze, aby zabezpieczyć sojuszniczy lot transportowy i odblokować wsparcie śmigłowców.</Polish>
-        <Portuguese>&lt;font color='#FF4444'&gt;MISSÃO DE ALTO RISCO&lt;/font&gt;&lt;br/&gt;&lt;br/&gt;O cartel de Tanoa posicionou camiões Ural antiaéreos ZU-23. Destrua os veículos DCA para assegurar o voo logístico aliado e desbloquear o apoio de helicópteros.</Portuguese>
-        <Russian>&lt;font color='#FF4444'&gt;ОПАСНАЯ МИССИЯ&lt;/font&gt;&lt;br/&gt;&lt;br/&gt;Картель Таноа развернул зенитные грузовики Урал ЗУ-23. Уничтожьте зенитные комплексы DCA для защиты транспортного самолета союзников и вызова вертолетов.</Russian>
-        <Czech>&lt;font color='#FF4444'&gt;VYSOCE RIZIKOVÁ MISE&lt;/font&gt;&lt;br/&gt;&lt;br/&gt;Kartel na Tanoa rozmístil protiletadlové nákladní vozy Ural ZU-23. Zničte vozidla DCA k zajištění spojeneckého nákladního letu a odblokování podpory vrtulníků.</Czech>
-        <Turkish>&lt;font color='#FF4444'&gt;YÜKSEK RİSKLİ GÖREV&lt;/font&gt;&lt;br/&gt;&lt;br/&gt;Tanoa karteli ZU-23 uçaksavar Ural kamyonları konuşlandırdı. Müttefik kargo uçağını korumak ve helikopter desteğini açmak için DCA araçlarını yok edin.</Turkish>
-        <Korean>&lt;font color='#FF4444'&gt;고위험 임무&lt;/font&gt;&lt;br/&gt;&lt;br/&gt;타노아 카르텔이 우랄 ZU-23 대공 트럭을 배치했습니다. 아군 수송기를 보호하고 헬기 지원을 확보하기 위해 DCA 차량을 파괴하십시오.</Korean>
-        <Japanese>&lt;font color='#FF4444'&gt;高リスク任務&lt;/font&gt;&lt;br/&gt;&lt;br/&gt;タノア・カルテルはウラルZU-23対空トラックを配備しました。味方輸送機の安全確保とヘリ支援解除のため、DCA車両を破壊せよ。</Japanese>
-        <Chinese>&lt;font color='#FF4444'&gt;高風險任務&lt;/font&gt;&lt;br/&gt;&lt;br/&gt;塔諾阿卡特爾部署了烏拉爾 ZU-23 防空卡車。摧毀防空 (DCA) 車輛，以確保盟軍領空安全並解鎖直升機支援。</Chinese>
-        <Chinesesimp>&lt;font color='#FF4444'&gt;高风险任务&lt;/font&gt;&lt;br/&gt;&lt;br/&gt;塔诺阿卡特尔部署了乌拉尔 ZU-23 防空卡车。摧毁防空 (DCA) 车辆，以确保盟军领空安全并解锁直升机支持。</Chinesesimp>
+        <Original>&lt;font color='#FF4444'&gt;HIGH RISK MISSION&lt;/font&gt;&lt;br/&gt;&lt;br/&gt;The Tanoa cartel has deployed one or two Tigris anti-aircraft tracked vehicles. As long as one of them is active, all air support except the drone is unavailable.&lt;br/&gt;&lt;br/&gt;&lt;font color='#FFFF00'&gt;ALLIED CARGO FLIGHT:&lt;/font&gt;&lt;br/&gt;- An allied cargo plane will cross the airspace &lt;b&gt;20 to 30 minutes after the task begins&lt;/b&gt;.&lt;br/&gt;- A Tigris still active will try to shoot it down, which means mission failure.&lt;br/&gt;- If the cargo plane crosses safely, the task is successful.&lt;br/&gt;&lt;br/&gt;&lt;font color='#FFFF00'&gt;RESOLUTION:&lt;/font&gt;&lt;br/&gt;- Plant explosive charges on each Tigris or destroy it with anti-tank weapons.&lt;br/&gt;- Once every Tigris is destroyed, helicopter support, CAS and deliveries are available again.</Original>
+        <English>&lt;font color='#FF4444'&gt;HIGH RISK MISSION&lt;/font&gt;&lt;br/&gt;&lt;br/&gt;The Tanoa cartel has deployed one or two Tigris anti-aircraft tracked vehicles. As long as one of them is active, all air support except the drone is unavailable.&lt;br/&gt;&lt;br/&gt;&lt;font color='#FFFF00'&gt;ALLIED CARGO FLIGHT:&lt;/font&gt;&lt;br/&gt;- An allied cargo plane will cross the airspace &lt;b&gt;20 to 30 minutes after the task begins&lt;/b&gt;.&lt;br/&gt;- A Tigris still active will try to shoot it down, which means mission failure.&lt;br/&gt;- If the cargo plane crosses safely, the task is successful.&lt;br/&gt;&lt;br/&gt;&lt;font color='#FFFF00'&gt;RESOLUTION:&lt;/font&gt;&lt;br/&gt;- Plant explosive charges on each Tigris or destroy it with anti-tank weapons.&lt;br/&gt;- Once every Tigris is destroyed, helicopter support, CAS and deliveries are available again.</English>
+        <French>&lt;font color='#FF4444'&gt;MISSION À HAUT RISQUE&lt;/font&gt;&lt;br/&gt;&lt;br/&gt;Le cartel de Tanoa a déployé un ou deux blindés antiaériens Tigris. Tant que l'un d'eux est actif, tous les appuis aériens sont indisponibles, sauf le drone.&lt;br/&gt;&lt;br/&gt;&lt;font color='#FFFF00'&gt;VOL CARGO ALLIÉ :&lt;/font&gt;&lt;br/&gt;- Un avion cargo allié traversera l'espace aérien &lt;b&gt;20 à 30 minutes après le début de la tâche&lt;/b&gt;.&lt;br/&gt;- Un Tigris encore actif tentera de l'abattre, ce qui entraînerait l'échec de la mission.&lt;br/&gt;- Si le cargo traverse sans encombre, la tâche est réussie.&lt;br/&gt;&lt;br/&gt;&lt;font color='#FFFF00'&gt;RÉSOLUTION :&lt;/font&gt;&lt;br/&gt;- Posez des charges explosives sur chaque Tigris ou détruisez-le avec des armes antichars.&lt;br/&gt;- Dès que tous les Tigris sont détruits, l'hélicoptère, l'appui aérien (CAS) et les livraisons sont de nouveau disponibles.</French>
+        <Spanish>&lt;font color='#FF4444'&gt;MISIÓN DE ALTO RIESGO&lt;/font&gt;&lt;br/&gt;&lt;br/&gt;El cartel de Tanoa ha desplegado uno o dos vehículos antiaéreos oruga Tigris. Mientras uno siga activo, todo el apoyo aéreo salvo el dron no está disponible.&lt;br/&gt;&lt;br/&gt;&lt;font color='#FFFF00'&gt;VUELO DE CARGA ALIADO:&lt;/font&gt;&lt;br/&gt;- Un avión de carga aliado cruzará el espacio aéreo &lt;b&gt;entre 20 y 30 minutos después del inicio de la tarea&lt;/b&gt;.&lt;br/&gt;- Un Tigris aún activo intentará derribarlo, lo que supondría el fracaso de la misión.&lt;br/&gt;- Si el avión cruza sin problemas, la tarea se completa.&lt;br/&gt;&lt;br/&gt;&lt;font color='#FFFF00'&gt;RESOLUCIÓN:&lt;/font&gt;&lt;br/&gt;- Coloque cargas explosivas en cada Tigris o destrúyalo con armas antitanque.&lt;br/&gt;- Cuando todos los Tigris estén destruidos, el apoyo de helicópteros, CAS y entregas vuelve a estar disponible.</Spanish>
+        <German>&lt;font color='#FF4444'&gt;HOCHRISIKO-EINSATZ&lt;/font&gt;&lt;br/&gt;&lt;br/&gt;Das Tanoa-Kartell hat ein oder zwei Tigris-Flugabwehrpanzer stationiert. Solange einer aktiv ist, ist jede Luftunterstützung außer der Drohne nicht verfügbar.&lt;br/&gt;&lt;br/&gt;&lt;font color='#FFFF00'&gt;ALLIIERTER FRACHTFLUG:&lt;/font&gt;&lt;br/&gt;- Ein alliiertes Frachtflugzeug durchquert den Luftraum &lt;b&gt;20 bis 30 Minuten nach Beginn der Aufgabe&lt;/b&gt;.&lt;br/&gt;- Ein noch aktiver Tigris versucht, es abzuschießen, was das Scheitern der Mission bedeutet.&lt;br/&gt;- Durchquert das Frachtflugzeug den Luftraum sicher, gilt die Aufgabe als erfüllt.&lt;br/&gt;&lt;br/&gt;&lt;font color='#FFFF00'&gt;LÖSUNG:&lt;/font&gt;&lt;br/&gt;- Bringen Sie Sprengladungen an jedem Tigris an oder zerstören Sie ihn mit Panzerabwehrwaffen.&lt;br/&gt;- Sobald alle Tigris zerstört sind, stehen Hubschrauber, CAS und Lieferungen wieder zur Verfügung.</German>
+        <Italian>&lt;font color='#FF4444'&gt;MISSIONE AD ALTO RISCHIO&lt;/font&gt;&lt;br/&gt;&lt;br/&gt;Il cartello di Tanoa ha schierato uno o due veicoli cingolati contraerei Tigris. Finché uno è attivo, tutto il supporto aereo, drone escluso, non è disponibile.&lt;br/&gt;&lt;br/&gt;&lt;font color='#FFFF00'&gt;VOLO CARGO ALLEATO:&lt;/font&gt;&lt;br/&gt;- Un aereo cargo alleato attraverserà lo spazio aereo &lt;b&gt;da 20 a 30 minuti dopo l'inizio dell'incarico&lt;/b&gt;.&lt;br/&gt;- Un Tigris ancora attivo tenterà di abbatterlo, causando il fallimento della missione.&lt;br/&gt;- Se il cargo attraversa in sicurezza, l'incarico è completato.&lt;br/&gt;&lt;br/&gt;&lt;font color='#FFFF00'&gt;RISOLUZIONE:&lt;/font&gt;&lt;br/&gt;- Piazza cariche esplosive su ogni Tigris o distruggilo con armi anticarro.&lt;br/&gt;- Quando tutti i Tigris sono distrutti, elicotteri, CAS e consegne tornano disponibili.</Italian>
+        <Polish>&lt;font color='#FF4444'&gt;MISJA WYSOKIEGO RYZYKA&lt;/font&gt;&lt;br/&gt;&lt;br/&gt;Kartel z Tanoa rozmieścił jeden lub dwa gąsienicowe pojazdy przeciwlotnicze Tigris. Dopóki któryś jest aktywny, całe wsparcie lotnicze poza dronem jest niedostępne.&lt;br/&gt;&lt;br/&gt;&lt;font color='#FFFF00'&gt;SOJUSZNICZY LOT TRANSPORTOWY:&lt;/font&gt;&lt;br/&gt;- Sojuszniczy samolot transportowy przeleci przez przestrzeń powietrzną &lt;b&gt;20 do 30 minut po rozpoczęciu zadania&lt;/b&gt;.&lt;br/&gt;- Aktywny Tigris spróbuje go zestrzelić, co oznacza porażkę misji.&lt;br/&gt;- Jeśli samolot przeleci bezpiecznie, zadanie zostaje wykonane.&lt;br/&gt;&lt;br/&gt;&lt;font color='#FFFF00'&gt;ROZWIĄZANIE:&lt;/font&gt;&lt;br/&gt;- Podłóż ładunki wybuchowe na każdym Tigrisie lub zniszcz go bronią przeciwpancerną.&lt;br/&gt;- Gdy wszystkie Tigrisy zostaną zniszczone, śmigłowce, CAS i dostawy znów są dostępne.</Polish>
+        <Portuguese>&lt;font color='#FF4444'&gt;MISSÃO DE ALTO RISCO&lt;/font&gt;&lt;br/&gt;&lt;br/&gt;O cartel de Tanoa posicionou um ou dois blindados antiaéreos Tigris. Enquanto um deles estiver ativo, todo o apoio aéreo, exceto o drone, fica indisponível.&lt;br/&gt;&lt;br/&gt;&lt;font color='#FFFF00'&gt;VOO DE CARGA ALIADO:&lt;/font&gt;&lt;br/&gt;- Um avião de carga aliado atravessará o espaço aéreo &lt;b&gt;20 a 30 minutos após o início da tarefa&lt;/b&gt;.&lt;br/&gt;- Um Tigris ainda ativo tentará abatê-lo, o que significa o fracasso da missão.&lt;br/&gt;- Se o avião atravessar em segurança, a tarefa é bem-sucedida.&lt;br/&gt;&lt;br/&gt;&lt;font color='#FFFF00'&gt;RESOLUÇÃO:&lt;/font&gt;&lt;br/&gt;- Coloque cargas explosivas em cada Tigris ou destrua-o com armas antitanque.&lt;br/&gt;- Quando todos os Tigris forem destruídos, helicópteros, CAS e entregas voltam a estar disponíveis.</Portuguese>
+        <Russian>&lt;font color='#FF4444'&gt;ОПАСНАЯ МИССИЯ&lt;/font&gt;&lt;br/&gt;&lt;br/&gt;Картель Таноа развернул одну или две гусеничные зенитные машины Tigris. Пока хотя бы одна активна, вся авиационная поддержка, кроме дрона, недоступна.&lt;br/&gt;&lt;br/&gt;&lt;font color='#FFFF00'&gt;РЕЙС СОЮЗНОГО ТРАНСПОРТНИКА:&lt;/font&gt;&lt;br/&gt;- Союзный транспортный самолёт пересечёт воздушное пространство &lt;b&gt;через 20–30 минут после начала задачи&lt;/b&gt;.&lt;br/&gt;- Действующий Tigris попытается его сбить, что означает провал миссии.&lt;br/&gt;- Если самолёт пройдёт безопасно, задача выполнена.&lt;br/&gt;&lt;br/&gt;&lt;font color='#FFFF00'&gt;РЕШЕНИЕ:&lt;/font&gt;&lt;br/&gt;- Установите взрывчатку на каждый Tigris или уничтожьте его противотанковым оружием.&lt;br/&gt;- Когда все Tigris уничтожены, вертолёты, авиаподдержка и доставка снова доступны.</Russian>
+        <Czech>&lt;font color='#FF4444'&gt;VYSOCE RIZIKOVÁ MISE&lt;/font&gt;&lt;br/&gt;&lt;br/&gt;Kartel na Tanoa rozmístil jedno nebo dvě pásová protiletadlová vozidla Tigris. Dokud je některé aktivní, je nedostupná veškerá letecká podpora kromě dronu.&lt;br/&gt;&lt;br/&gt;&lt;font color='#FFFF00'&gt;SPOJENECKÝ NÁKLADNÍ LET:&lt;/font&gt;&lt;br/&gt;- Spojenecké nákladní letadlo přeletí vzdušným prostorem &lt;b&gt;20 až 30 minut po zahájení úkolu&lt;/b&gt;.&lt;br/&gt;- Aktivní Tigris se jej pokusí sestřelit, což znamená selhání mise.&lt;br/&gt;- Pokud letadlo proletí bezpečně, úkol je splněn.&lt;br/&gt;&lt;br/&gt;&lt;font color='#FFFF00'&gt;ŘEŠENÍ:&lt;/font&gt;&lt;br/&gt;- Umístěte nálože na každý Tigris nebo jej zničte protitankovými zbraněmi.&lt;br/&gt;- Po zničení všech Tigris je opět dostupná podpora vrtulníků, CAS i dodávky.</Czech>
+        <Turkish>&lt;font color='#FF4444'&gt;YÜKSEK RİSKLİ GÖREV&lt;/font&gt;&lt;br/&gt;&lt;br/&gt;Tanoa karteli bir veya iki paletli Tigris uçaksavar aracı konuşlandırdı. Biri etkin olduğu sürece dron dışındaki tüm hava desteği kullanılamaz.&lt;br/&gt;&lt;br/&gt;&lt;font color='#FFFF00'&gt;MÜTTEFİK KARGO UÇUŞU:&lt;/font&gt;&lt;br/&gt;- Müttefik bir kargo uçağı hava sahasını &lt;b&gt;görev başladıktan 20 ila 30 dakika sonra&lt;/b&gt; geçecek.&lt;br/&gt;- Hâlâ etkin bir Tigris onu düşürmeye çalışacak; bu görevin başarısızlığı anlamına gelir.&lt;br/&gt;- Kargo uçağı güvenle geçerse görev başarılı sayılır.&lt;br/&gt;&lt;br/&gt;&lt;font color='#FFFF00'&gt;ÇÖZÜM:&lt;/font&gt;&lt;br/&gt;- Her Tigris'e patlayıcı yerleştirin veya tanksavar silahlarıyla yok edin.&lt;br/&gt;- Tüm Tigris araçları yok edilince helikopter, CAS ve ikmal yeniden kullanılabilir.</Turkish>
+        <Korean>&lt;font color='#FF4444'&gt;고위험 임무&lt;/font&gt;&lt;br/&gt;&lt;br/&gt;타노아 카르텔이 티그리스 궤도 대공 차량 한두 대를 배치했습니다. 하나라도 가동 중이면 드론을 제외한 모든 항공 지원을 사용할 수 없습니다.&lt;br/&gt;&lt;br/&gt;&lt;font color='#FFFF00'&gt;아군 수송기 비행:&lt;/font&gt;&lt;br/&gt;- 아군 수송기가 &lt;b&gt;임무 시작 20~30분 후&lt;/b&gt; 공역을 통과합니다.&lt;br/&gt;- 가동 중인 티그리스가 격추를 시도하며, 격추되면 임무 실패입니다.&lt;br/&gt;- 수송기가 안전하게 통과하면 임무 성공입니다.&lt;br/&gt;&lt;br/&gt;&lt;font color='#FFFF00'&gt;해결 방법:&lt;/font&gt;&lt;br/&gt;- 각 티그리스에 폭약을 설치하거나 대전차 무기로 파괴하십시오.&lt;br/&gt;- 모든 티그리스가 파괴되면 헬기, CAS, 보급 지원이 다시 가능합니다.</Korean>
+        <Japanese>&lt;font color='#FF4444'&gt;高リスク任務&lt;/font&gt;&lt;br/&gt;&lt;br/&gt;タノア・カルテルは装軌式対空車両ティグリスを1～2両配備しました。1両でも稼働している間は、ドローン以外の航空支援は使用できません。&lt;br/&gt;&lt;br/&gt;&lt;font color='#FFFF00'&gt;味方輸送機の飛行:&lt;/font&gt;&lt;br/&gt;- 味方の輸送機が&lt;b&gt;任務開始の20～30分後&lt;/b&gt;に空域を通過します。&lt;br/&gt;- 稼働中のティグリスが撃墜を試み、撃墜されれば任務失敗です。&lt;br/&gt;- 輸送機が無事に通過すれば任務成功です。&lt;br/&gt;&lt;br/&gt;&lt;font color='#FFFF00'&gt;解決方法:&lt;/font&gt;&lt;br/&gt;- 各ティグリスに爆薬を設置するか、対戦車兵器で破壊してください。&lt;br/&gt;- すべてのティグリスを破壊すると、ヘリ、CAS、補給が再び利用可能になります。</Japanese>
+        <Chinese>&lt;font color='#FF4444'&gt;高風險任務&lt;/font&gt;&lt;br/&gt;&lt;br/&gt;塔諾阿卡特爾部署了一至兩輛 Tigris 履帶式防空車。只要其中一輛仍在運作，除無人機外的所有空中支援皆無法使用。&lt;br/&gt;&lt;br/&gt;&lt;font color='#FFFF00'&gt;盟軍運輸機航班：&lt;/font&gt;&lt;br/&gt;- 盟軍運輸機將在&lt;b&gt;任務開始後 20 至 30 分鐘&lt;/b&gt;飛越空域。&lt;br/&gt;- 仍在運作的 Tigris 會嘗試將其擊落，代表任務失敗。&lt;br/&gt;- 若運輸機安全通過，任務即告成功。&lt;br/&gt;&lt;br/&gt;&lt;font color='#FFFF00'&gt;解決方式：&lt;/font&gt;&lt;br/&gt;- 在每輛 Tigris 上安置炸藥，或以反坦克武器摧毀。&lt;br/&gt;- 所有 Tigris 被摧毀後，直升機、CAS 與補給支援即可再次使用。</Chinese>
+        <Chinesesimp>&lt;font color='#FF4444'&gt;高风险任务&lt;/font&gt;&lt;br/&gt;&lt;br/&gt;塔诺阿卡特尔部署了一至两辆 Tigris 履带式防空车。只要其中一辆仍在运作，除无人机外的所有空中支援均无法使用。&lt;br/&gt;&lt;br/&gt;&lt;font color='#FFFF00'&gt;盟军运输机航班：&lt;/font&gt;&lt;br/&gt;- 盟军运输机将在&lt;b&gt;任务开始后 20 至 30 分钟&lt;/b&gt;飞越空域。&lt;br/&gt;- 仍在运作的 Tigris 会尝试将其击落，意味着任务失败。&lt;br/&gt;- 若运输机安全通过，任务即告成功。&lt;br/&gt;&lt;br/&gt;&lt;font color='#FFFF00'&gt;解决方式：&lt;/font&gt;&lt;br/&gt;- 在每辆 Tigris 上安置炸药，或用反坦克武器摧毁。&lt;br/&gt;- 所有 Tigris 被摧毁后，直升机、CAS 与补给支援即可再次使用。</Chinesesimp>
     </Key>
 
     <Key ID="STR_LL_Task_08_Title">
-        <Original>Destroy Cartel AA Vehicles</Original>
-        <English>Destroy Cartel AA Vehicles</English>
-        <French>Détruire des DCA du cartel</French>
-        <Spanish>Destruir vehículos antiaéreos del cartel</Spanish>
-        <German>Flugabwehrfahrzeuge des Kartells zerstören</German>
-        <Italian>Distruggi i veicoli contraerei del cartello</Italian>
-        <Polish>Zniszcz pojazdy przeciwlotnicze kartelu</Polish>
-        <Portuguese>Destruir veículos antiaéreos do cartel</Portuguese>
-        <Russian>Уничтожить зенитные комплексы картеля</Russian>
-        <Czech>Zničit protiletadlová vozidla kartelu</Czech>
-        <Turkish>Kartel Uçaksavar Araçlarını Yok Et</Turkish>
-        <Korean>카르텔 대공 차량 파괴</Korean>
-        <Japanese>カルテルの対空車両を破壊</Japanese>
-        <Chinese>摧毀卡特爾防空車輛</Chinese>
-        <Chinesesimp>摧毁卡特尔防空车辆</Chinesesimp>
+        <Original>Destroy Cartel Tigris AA</Original>
+        <English>Destroy Cartel Tigris AA</English>
+        <French>Détruire le Tigris antiaérien du cartel</French>
+        <Spanish>Destruir el Tigris antiaéreo del cartel</Spanish>
+        <German>Tigris-Flugabwehr des Kartells zerstören</German>
+        <Italian>Distruggere il Tigris contraereo del cartello</Italian>
+        <Polish>Zniszcz Tigris OPL kartelu</Polish>
+        <Portuguese>Destruir o Tigris antiaéreo do cartel</Portuguese>
+        <Russian>Уничтожить зенитный Tigris картеля</Russian>
+        <Czech>Zničit protiletadlový Tigris kartelu</Czech>
+        <Turkish>Kartelin Tigris Uçaksavarını Yok Et</Turkish>
+        <Korean>카르텔 티그리스 대공 차량 파괴</Korean>
+        <Japanese>カルテルのティグリス対空車両を破壊</Japanese>
+        <Chinese>摧毀卡特爾的 Tigris 防空車</Chinese>
+        <Chinesesimp>摧毁卡特尔的 Tigris 防空车</Chinesesimp>
     </Key>
 
     <Key ID="STR_LL_Task_08_Desc">
-        <Original>Neutralize the cartel's armed Ural AA trucks to secure allied airspace and unlock helicopter support.</Original>
-        <English>HIGH RISK MISSION: The cartel has deployed two KamAZ MRL AA trucks heavily guarded by a doubled garrison of 28 armed militia. Neutralize both vehicles to secure allied airspace and unlock helicopter support.</English>
-        <French>MISSION À RISQUE ÉLEVÉ : Le cartel a déployé deux camions KamAZ LRM DCA lourdement défendus par une garnison doublée de 28 miliciens armés. Neutralisez les deux véhicules pour sécuriser l'espace aérien et débloquer les appuis hélicoptère.</French>
-        <Spanish>Neutraliza los camiones Ural DCA del cartel para asegurar el espacio aéreo aliado y desbloquear el apoyo de helicópteros.</Spanish>
-        <German>Neutralisieren Sie die bewaffneten Ural-Flak-LKW des Kartells, um den alliierten Luftraum zu sichern und Hubschrauberunterstützung freizuschalten.</German>
-        <Italian>Neutralizza i camion Ural DCA del cartello per mettere in sicurezza lo spazio aereo alleato e sbloccare il supporto elicotteri.</Italian>
-        <Polish>Zneutralizuj uzbrojone ciężarówki Ural OPL kartelu, aby zabezpieczyć sojuszniczą przestrzeń powietrzną i odblokować wsparcie śmigłowców.</Polish>
-        <Portuguese>Neutralize os camiões Ural antiaéreos do cartel para proteger o espaço aéreo aliado e desbloquear o apoio de helicópteros.</Portuguese>
-        <Russian>Нейтрализуйте вооруженные зенитные грузовики Урал картеля, чтобы обезопасить воздушное пространство и разблокировать вертолеты.</Russian>
-        <Czech>Zneškodněte ozbrojené protiletadlové nákladní vozy Ural kartelu pro zajištění vzdušného prostoru a odemknutí podpory vrtulníků.</Czech>
-        <Turkish>Müttefik hava sahasını emniyete almak ve helikopter desteğini açmak için kartelin silahlı Ural uçaksavar kamyonlarını etkisiz hale getirin.</Turkish>
-        <Korean>아군 공역을 확보하고 헬기 지원을 잠금 해제하기 위해 카르텔의 무장 우랄 대공 트럭을 무력화하십시오.</Korean>
-        <Japanese>味方空域を確保しヘリ支援を解除するため、カルテルの重武装ウラル対空トラックを無力化せよ。</Japanese>
-        <Chinese>消滅卡特爾的武裝烏拉爾防空卡車，以確保盟軍領空安全並解鎖直升機支援。</Chinese>
-        <Chinesesimp>消灭卡特尔的武装乌拉尔防空卡车，以确保盟军领空安全并解锁直升机支持。</Chinesesimp>
+        <Original>Destroy the cartel's Tigris anti-aircraft vehicles before the allied cargo plane arrives. While a Tigris is active, air support (except the drone) is unavailable. If the cargo plane is shot down, the mission fails.</Original>
+        <English>Destroy the cartel's Tigris anti-aircraft vehicles before the allied cargo plane arrives. While a Tigris is active, air support (except the drone) is unavailable. If the cargo plane is shot down, the mission fails.</English>
+        <French>Détruisez les blindés antiaériens Tigris du cartel avant l'arrivée du cargo allié. Tant qu'un Tigris est actif, les appuis aériens (sauf le drone) sont indisponibles. Si le cargo est abattu, la mission échoue.</French>
+        <Spanish>Destruye los vehículos antiaéreos Tigris del cartel antes de que llegue el avión de carga aliado. Mientras un Tigris siga activo, el apoyo aéreo (salvo el dron) no está disponible. Si derriban el avión, la misión fracasa.</Spanish>
+        <German>Zerstören Sie die Tigris-Flugabwehrfahrzeuge des Kartells, bevor das alliierte Frachtflugzeug eintrifft. Solange ein Tigris aktiv ist, ist Luftunterstützung (außer der Drohne) nicht verfügbar. Wird das Frachtflugzeug abgeschossen, scheitert die Mission.</German>
+        <Italian>Distruggi i veicoli contraerei Tigris del cartello prima dell'arrivo del cargo alleato. Finché un Tigris è attivo, il supporto aereo (drone escluso) non è disponibile. Se il cargo viene abbattuto, la missione fallisce.</Italian>
+        <Polish>Zniszcz pojazdy przeciwlotnicze Tigris kartelu, zanim nadleci sojuszniczy samolot transportowy. Dopóki Tigris jest aktywny, wsparcie lotnicze (poza dronem) jest niedostępne. Jeśli samolot zostanie zestrzelony, misja kończy się porażką.</Polish>
+        <Portuguese>Destrua os veículos antiaéreos Tigris do cartel antes da chegada do avião de carga aliado. Enquanto um Tigris estiver ativo, o apoio aéreo (exceto o drone) fica indisponível. Se o avião for abatido, a missão falha.</Portuguese>
+        <Russian>Уничтожьте зенитные машины Tigris картеля до прибытия союзного транспортника. Пока Tigris активен, авиаподдержка (кроме дрона) недоступна. Если самолёт будет сбит, миссия провалена.</Russian>
+        <Czech>Zničte protiletadlová vozidla Tigris kartelu dříve, než dorazí spojenecké nákladní letadlo. Dokud je Tigris aktivní, je letecká podpora (kromě dronu) nedostupná. Pokud bude letadlo sestřeleno, mise selže.</Czech>
+        <Turkish>Müttefik kargo uçağı gelmeden önce kartelin Tigris uçaksavar araçlarını yok edin. Bir Tigris etkin olduğu sürece hava desteği (dron hariç) kullanılamaz. Kargo uçağı düşürülürse görev başarısız olur.</Turkish>
+        <Korean>아군 수송기가 도착하기 전에 카르텔의 티그리스 대공 차량을 파괴하십시오. 티그리스가 가동 중이면 드론을 제외한 항공 지원을 사용할 수 없습니다. 수송기가 격추되면 임무에 실패합니다.</Korean>
+        <Japanese>味方輸送機が到着する前に、カルテルのティグリス対空車両を破壊せよ。ティグリスが稼働している間は、ドローン以外の航空支援は使用できない。輸送機が撃墜されれば任務失敗となる。</Japanese>
+        <Chinese>在盟軍運輸機抵達前摧毀卡特爾的 Tigris 防空車。只要 Tigris 仍在運作，除無人機外的空中支援皆無法使用。若運輸機被擊落，任務失敗。</Chinese>
+        <Chinesesimp>在盟军运输机抵达前摧毁卡特尔的 Tigris 防空车。只要 Tigris 仍在运作，除无人机外的空中支援均无法使用。若运输机被击落，任务失败。</Chinesesimp>
     </Key>
 
     <Key ID="STR_LL_Task_08_MarkerVehicles">
-        <Original>Cartel AA Trucks - High Risk</Original>
-        <English>Cartel AA Trucks - High Risk</English>
-        <French>Camions DCA du Cartel - Risque Élevé</French>
-        <Spanish>Camiones DCA del Cartel - Riesgo Alto</Spanish>
-        <German>Kartell-Flak-LKW - Hohes Risiko</German>
-        <Italian>Camion DCA del Cartello - Rischio Elevato</Italian>
-        <Polish>Ciężarówki OPL Kartelu - Wysokie Ryzyko</Polish>
-        <Portuguese>Camiões Antiaéreos do Cartel - Risco Elevado</Portuguese>
-        <Russian>Зенитные грузовики картеля - Высокий риск</Russian>
-        <Czech>Protiletadlové nákladní vozy kartelu - Vysoké riziko</Czech>
-        <Turkish>Kartel Uçaksavar Kamyonları - Yüksek Risk</Turkish>
-        <Korean>카르텔 대공 트럭 - 높은 위험</Korean>
-        <Japanese>カルテル対空トラック - 高リスク</Japanese>
-        <Chinese>卡特爾防空卡車 - 高風險</Chinese>
-        <Chinesesimp>卡特尔防空卡车 - 高风险</Chinesesimp>
+        <Original>Cartel Tigris AA - High Risk</Original>
+        <English>Cartel Tigris AA - High Risk</English>
+        <French>Tigris antiaérien du Cartel - Risque élevé</French>
+        <Spanish>Tigris antiaéreo del Cartel - Riesgo alto</Spanish>
+        <German>Kartell-Tigris-Flugabwehr - Hohes Risiko</German>
+        <Italian>Tigris contraereo del Cartello - Rischio elevato</Italian>
+        <Polish>Tigris OPL Kartelu - Wysokie ryzyko</Polish>
+        <Portuguese>Tigris antiaéreo do Cartel - Risco elevado</Portuguese>
+        <Russian>Зенитный Tigris картеля - Высокий риск</Russian>
+        <Czech>Protiletadlový Tigris kartelu - Vysoké riziko</Czech>
+        <Turkish>Kartel Tigris Uçaksavar - Yüksek Risk</Turkish>
+        <Korean>카르텔 티그리스 대공 차량 - 높은 위험</Korean>
+        <Japanese>カルテルのティグリス対空車両 - 高リスク</Japanese>
+        <Chinese>卡特爾 Tigris 防空車 - 高風險</Chinese>
+        <Chinesesimp>卡特尔 Tigris 防空车 - 高风险</Chinesesimp>
     </Key>
 </Keys>

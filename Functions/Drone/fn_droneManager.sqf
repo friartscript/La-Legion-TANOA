@@ -154,7 +154,7 @@ while { true } do {
                 private _dcaTargets = (missionNamespace getVariable ["LL_Task08_Targets", []]) select { alive _x && !isNull _x };
                 if (count _dcaTargets == 0) then {
                     _dcaTargets = (_targetPos nearEntities [["Car", "Tank", "Truck", "AllVehicles"], _scanRadius]) select {
-                        alive _x && { (_x getVariable ["LL_IsCartelDCA", false]) || typeOf _x in ["I_Truck_02_MRL_F", "O_APC_Tracked_02_AA_F"] }
+                        alive _x && { (_x getVariable ["LL_IsCartelDCA", false]) || typeOf _x in ["O_T_APC_Tracked_02_AA_ghex_F", "O_APC_Tracked_02_AA_F"] }
                     };
                 };
 
