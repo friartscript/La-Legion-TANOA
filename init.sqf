@@ -2,6 +2,27 @@ if (hasInterface) then {
     cutText ["", "BLACK FADED", 999];
     0 fadeSound 0;
     0 fadeMusic 0;
+
+    [] spawn {
+        private _colors = ["#000091", "#FFFFFF", "#E1000F"];
+        private _step = 0;
+        while {
+            !(missionNamespace getVariable ["MISSION_intro_finished", false]) &&
+            { isNull (missionNamespace getVariable ["LL_cam_obj", objNull]) }
+        } do {
+            private _color = _colors select ((floor (_step / 4)) mod 3);
+            private _lit = _step mod 4;
+            private _dots = "";
+            for "_i" from 1 to 3 do {
+                private _c = if (_i <= _lit) then { _color } else { "#00000000" };
+                _dots = _dots + format ["<t color='%1'>.</t> ", _c];
+            };
+            "LL_Loader" cutText [format ["<t size='6' align='center' font='PuristaBold'>%1</t>", _dots], "PLAIN", 0.01, true, true];
+            _step = _step + 1;
+            sleep 0.5;
+        };
+        "LL_Loader" cutText ["", "PLAIN", 0.5];
+    };
 };
 [] spawn {
     private _patchFnc = {

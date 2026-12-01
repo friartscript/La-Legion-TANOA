@@ -12,6 +12,17 @@ private _fn_enforceVoices = {
         private _isCivilian = side _unit == civilian || { side group _unit == civilian };
         private _isEnemy = side _unit == east || { side group _unit == east } || { _unit getVariable ["LL_isEnemy", false] };
 
+        private _identity = _unit getVariable ["LL_Identity", []];
+        if (_identity isNotEqualTo [] && { !_isEnemy }) then {
+            private _french = switch (_identity param [1, "White"]) do {
+                case "White": { "Male01FRE" };
+                case "Black": { "Male02FRE" };
+                default { "Male03FRE" };
+            };
+            if (alive _unit && { speaker _unit != _french }) then {
+                [_unit, _french] remoteExecCall ["setSpeaker", 0];
+            };
+        } else {
         if (alive _unit && { _unit isKindOf "Man" } && { !isPlayer _unit } && { _isCivilian || _isEnemy }) then {
             private _speaker = _unit getVariable ["LL_PersianSpeaker", ""];
             if !(_speaker in _speakers) then {
@@ -29,6 +40,7 @@ private _fn_enforceVoices = {
                 [_unit, _speaker] remoteExecCall ["LL_fnc_applyPersianVoice", 0, _unit];
                 _unit setVariable ["LL_PersianSpeakerSynced", true];
             };
+        };
         };
     } forEach allUnits;
 };

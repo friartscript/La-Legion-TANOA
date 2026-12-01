@@ -240,7 +240,7 @@ private _addActionCode = {
     private _anyAlive = { ({ !isNull _x && { alive _x } } count _dcaList) > 0 };
     private _nTigris = count _subVehicles;
 
-    private _delay = 1200 + random 600;
+    private _delay = 600 + random 1200;
     private _startTime = time;
     private _endTime = _startTime + _delay;
 

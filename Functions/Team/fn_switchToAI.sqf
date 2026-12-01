@@ -62,9 +62,6 @@ if (count _livingUnits > 0) then {
             params ["_u"];
             // ACE keeps its unconscious/pain/blind blur bound to the old body: force it off for several seconds
             for "_i" from 0 to 5 do {
-                if (!isNil "ace_medical_feedback_fnc_effectUnconscious") then { [false] call ace_medical_feedback_fnc_effectUnconscious; };
-                if (!isNil "ace_medical_feedback_fnc_effectBlind") then { [false] call ace_medical_feedback_fnc_effectBlind; };
-                if (!isNil "ace_medical_feedback_fnc_effectPain") then { [false] call ace_medical_feedback_fnc_effectPain; };
                 if (!isNil "LL_fnc_clearScreenEffects") then { [_u] call LL_fnc_clearScreenEffects; };
                 sleep 1;
             };

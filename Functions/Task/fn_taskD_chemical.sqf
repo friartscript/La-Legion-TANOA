@@ -842,23 +842,11 @@ if (count _allTrucks > 0) then {
         };
     } forEach _trucks;
 
-    while {
-        (missionNamespace getVariable ["LL_g_taskInProgress", false]) &&
-        !(missionNamespace getVariable ["LL_TaskDChemical_Failed", false]) &&
-        ({ !isNull _x && { alive _x } } count _trucks > 0)
-    } do {
-        sleep 2;
-        private _players = allPlayers select { alive _x };
-        {
-            private _truck = _x;
-            if (!isNull _truck && { alive _truck }) then {
-                if (!(_truck getVariable ["LL_damage_enabled", false])) then {
-                    if ({ _x distance2D _truck < 80 } count _players > 0) then {
-                        _truck setVariable ["LL_damage_enabled", true];
-                        _truck allowDamage true;
-                    };
-                };
-            };
-        } forEach _trucks;
-    };
+    sleep 3;
+    {
+        if (!isNull _x && { alive _x }) then {
+            _x setVariable ["LL_damage_enabled", true];
+            _x allowDamage true;
+        };
+    } forEach _trucks;
 };
