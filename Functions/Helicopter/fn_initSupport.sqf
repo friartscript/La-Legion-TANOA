@@ -17,16 +17,25 @@ missionNamespace setVariable ["LL_support_monitor_started", true];
     };
 
     private _hasMenu = false;
+    private _menuUnit = objNull;
 
     while {true} do {
-        sleep 1.5;
+        sleep 1;
 
         private _introDone = missionNamespace getVariable ["MISSION_intro_finished", false];
         private _u = player;
+
+        // The controlled unit changed (switch to AI): drop the menu bound to the previous body
+        if (_hasMenu && { _menuUnit != _u }) then {
+            if (!isNull _menuUnit) then { [_menuUnit] call _fnc_clearMenu; };
+            _hasMenu = false;
+        };
+
         private _isLeader = (!isNull _u) && { alive _u } && { (leader group _u) == _u };
 
         if (_introDone && _isLeader) then {
             if (!_hasMenu) then {
+                _menuUnit = _u;
                 [_u] call _fnc_clearMenu;
                 private _newIDs = [];
                 _newIDs pushBack ([_u, "Support_Ammo"] call BIS_fnc_addCommMenuItem);

@@ -55,8 +55,20 @@ if (count _livingUnits > 0) then {
             [_targetAI] call LL_fnc_clearScreenEffects;
         };
         [_targetAI] call LL_fnc_addRoeActions;
-        [_targetAI] call LL_fnc_initSupport;
         [_targetAI] call LL_fnc_ensureUnitNVG;
+        ["STR_LL_Leader_Designated"] call LL_fnc_radioMessage;
+
+        [_targetAI] spawn {
+            params ["_u"];
+            // ACE keeps its unconscious/pain/blind blur bound to the old body: force it off for several seconds
+            for "_i" from 0 to 5 do {
+                if (!isNil "ace_medical_feedback_fnc_effectUnconscious") then { [false] call ace_medical_feedback_fnc_effectUnconscious; };
+                if (!isNil "ace_medical_feedback_fnc_effectBlind") then { [false] call ace_medical_feedback_fnc_effectBlind; };
+                if (!isNil "ace_medical_feedback_fnc_effectPain") then { [false] call ace_medical_feedback_fnc_effectPain; };
+                if (!isNil "LL_fnc_clearScreenEffects") then { [_u] call LL_fnc_clearScreenEffects; };
+                sleep 1;
+            };
+        };
 
         private _allCandidateTasks = [
             "task_extraction",

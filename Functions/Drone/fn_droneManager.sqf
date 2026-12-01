@@ -15,8 +15,9 @@ while { true } do {
         publicVariable "LL_Drone_Active";
 
         private _altitude = 350;
-        private _orbitRadius = 400;
-        private _scanRadius = 500;
+        private _orbitRadius = 800;
+        private _scanRadius = 800;
+        private _updateInterval = 2;
         private _duration = 300;
         
         if (count _targetPos < 3) then { _targetPos resize 3; };
@@ -50,7 +51,7 @@ while { true } do {
 
         private _markerArea = createMarker ["LL_Drone_Area", _targetPos];
         _markerArea setMarkerShape "ELLIPSE";
-        _markerArea setMarkerSize [_orbitRadius, _orbitRadius];
+        _markerArea setMarkerSize [_scanRadius, _scanRadius];
         _markerArea setMarkerColor "ColorBlue";
         _markerArea setMarkerAlpha 0.15;
         _markerArea setMarkerBrush "SolidBorder";
@@ -77,6 +78,7 @@ while { true } do {
 
         private _endTime = time + _duration;
         private _enemyMarkers = createHashMap;
+        private _trackedEnemies = createHashMap;
         private _timeEnteredOrbit = -1;
         private _attackActivationTime = -1;
         private _hasFired = false;
@@ -103,36 +105,37 @@ while { true } do {
                 };
             };
 
-            private _currentEnemyIds = [];
-
             {
                 private _id = str (netId _x);
-                _currentEnemyIds pushBack _id;
-                private _mName = format ["LL_Drone_Enemy_%1", _id];
-
-                if !(_id in keys _enemyMarkers) then {
-                    createMarker [_mName, getPosATL _x];
-                    _mName setMarkerType "mil_dot";
-                    _mName setMarkerColor "ColorRed";
-                    _mName setMarkerSize [0.8, 0.8];
-                    _mName setMarkerText "";
-                    _enemyMarkers set [_id, _mName];
-                };
-
-                _mName setMarkerPos (getPosATL _x);
-                _mName setMarkerText "";
+                _trackedEnemies set [_id, _x];
             } forEach _enemies;
 
-            private _toRemove = [];
+            private _deadEnemyIds = [];
             {
-                private _eid = _x;
-                private _mkr = _y;
-                if !(_eid in _currentEnemyIds) then {
-                    deleteMarker _mkr;
-                    _toRemove pushBack _eid;
+                private _id = _x;
+                private _enemy = _y;
+                if (isNull _enemy || { !alive _enemy }) then {
+                    private _marker = _enemyMarkers getOrDefault [_id, ""];
+                    if (_marker != "") then {
+                        deleteMarker _marker;
+                        _enemyMarkers deleteAt _id;
+                    };
+                    _deadEnemyIds pushBack _id;
+                } else {
+                    private _marker = _enemyMarkers getOrDefault [_id, ""];
+                    if (_marker == "") then {
+                        _marker = format ["LL_Drone_Enemy_%1", _id];
+                        createMarker [_marker, getPosATL _enemy];
+                        _marker setMarkerType "mil_dot";
+                        _marker setMarkerColor "ColorRed";
+                        _marker setMarkerSize [0.8, 0.8];
+                        _marker setMarkerText "";
+                        _enemyMarkers set [_id, _marker];
+                    };
+                    _marker setMarkerPos (getPosATL _enemy);
                 };
-            } forEach _enemyMarkers;
-            { _enemyMarkers deleteAt _x; } forEach _toRemove;
+            } forEach _trackedEnemies;
+            { _trackedEnemies deleteAt _x; } forEach _deadEnemyIds;
 
             {
                 private _ltW = _x getVariable ["LL_LaserTargetW", objNull];
@@ -204,7 +207,7 @@ while { true } do {
                 };
             };
 
-            sleep 2;
+            sleep _updateInterval;
         };
 
         ["STR_Drone_RTB"] call LL_fnc_radioMessage;

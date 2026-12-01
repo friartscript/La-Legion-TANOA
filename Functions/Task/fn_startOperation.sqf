@@ -123,7 +123,6 @@ missionNamespace setVariable ["MISSION_intro_finished", false, true];
             ({ !isNull _x && { alive _x } && { (_x distance2D _stepPos) < 800 } } count (allPlayers + switchableUnits)) > 0
         };
 
-        [_stepPos] spawn LL_fnc_secureOpforLanguage;
         [_moveId, "SUCCEEDED", true] call BIS_fnc_taskSetState;
         call LL_fnc_saveProgress;
         sleep 3;

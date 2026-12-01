@@ -16,6 +16,15 @@ private _isModelFemale = ((_tOf find "woman" != -1) ||
                          { typeOf _unit != "C_man_1" && typeOf _unit != "O_G_Soldier_F" && !(_tOf find "c_man" != -1) };
 
 _isFemale = _isModelFemale;
+private _voicePool = if (_isFemale) then {
+    missionNamespace getVariable ["MISSION_Voices_Female", []]
+} else {
+    missionNamespace getVariable ["MISSION_Voices_Male", []]
+};
+if (count _voicePool == 0) then {
+    _voicePool = ["Male01PER", "Male02PER", "Male03PER"];
+};
+private _speaker = selectRandom _voicePool;
 
 private _fullName = "";
 private _firstName = "";
@@ -31,29 +40,6 @@ if (_isFemale) then {
     if (count _fFaces > 0) then {
         _unit setFace (selectRandom _fFaces);
     };
-    private _fVoices = missionNamespace getVariable ["MISSION_Voices_Female", []];
-    if (count _fVoices > 0) then {
-        private _spk = selectRandom _fVoices;
-        _unit setSpeaker _spk;
-        _unit setPitch 1.0;
-        [_unit, 1.0, _spk, _fullName, _firstName, _lastName] spawn {
-            params ["_u", "_p", "_s", "_fn", "_f", "_l"];
-            sleep 0.05;
-            if (!isNull _u && alive _u) then {
-                _u setPitch _p;
-                _u setSpeaker _s;
-                _u setName [_fn, _f, _l];
-            };
-        };
-    } else {
-        [_unit, _fullName, _firstName, _lastName] spawn {
-            params ["_u", "_fn", "_f", "_l"];
-            sleep 0.05;
-            if (!isNull _u && alive _u) then {
-                _u setName [_fn, _f, _l];
-            };
-        };
-    };
 } else {
     private _mNames = missionNamespace getVariable ["MISSION_CivilianNames_Male", []];
     private _nameArr = if (count _mNames > 0) then { selectRandom _mNames } else { ["Atonio Ganilau", "Atonio", "Ganilau"] };
@@ -64,23 +50,24 @@ if (_isFemale) then {
     if (count _mFaces > 0) then {
         _unit setFace (selectRandom _mFaces);
     };
-    private _mVoices = missionNamespace getVariable ["MISSION_Voices_Male", ["Male01ENG", "Male02ENG", "Male03ENG", "Male04ENG", "Male05ENG"]];
-    private _spk = if (count _mVoices > 0) then { selectRandom _mVoices } else { "Male01ENG" };
-    _unit setSpeaker _spk;
-    _unit setPitch 1.0;
-    [_unit, 1.0, _spk, _fullName, _firstName, _lastName] spawn {
-        params ["_u", "_p", "_s", "_fn", "_f", "_l"];
-        sleep 0.05;
-        if (!isNull _u && alive _u) then {
-            _u setPitch _p;
-            _u setSpeaker _s;
-            _u setName [_fn, _f, _l];
-        };
-    };
 };
 
 _unit setName [_fullName, _firstName, _lastName];
 _unit setNameSound _firstName;
+_unit setSpeaker _speaker;
+_unit setPitch 1.0;
+_unit setVariable ["LL_PersianSpeaker", _speaker, true];
+_unit setVariable ["LL_PersianSpeakerSynced", true];
+[_unit, _speaker, _fullName, _firstName, _lastName] spawn {
+    params ["_unit", "_speaker", "_fullName", "_firstName", "_lastName"];
+    sleep 0.05;
+    if (!isNull _unit && { alive _unit }) then {
+        _unit setSpeaker _speaker;
+        _unit setPitch 1.0;
+        _unit setName [_fullName, _firstName, _lastName];
+    };
+};
+[_unit, _speaker] remoteExecCall ["LL_fnc_applyPersianVoice", 0, _unit];
 _unit setVariable ["LL_unitName", _fullName, true];
 _unit setVariable ["LL_isFemale", _isFemale, true];
 

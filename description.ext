@@ -63,6 +63,7 @@ class CfgFunctions
             file = "Functions\Civilian";
             class ambientAnimal {};
             class ambientCivilians {};
+            class applyPersianVoice {};
             class applyTakistaniIdentity {};
             class initTakistaniDB {};
             class rebelAmbush {};

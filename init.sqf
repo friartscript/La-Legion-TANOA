@@ -173,6 +173,7 @@ if (isServer) then {
     [] spawn LL_fnc_aiHealSelf;
     [] spawn LL_fnc_preventWater;
     [] spawn LL_fnc_identityManager;
+    [] spawn LL_fnc_secureOpforLanguage;
     [] spawn LL_fnc_startOperation;
     [] spawn LL_fnc_leaderMonitor;
 };

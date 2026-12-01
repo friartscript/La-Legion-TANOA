@@ -194,9 +194,7 @@ if (_terrain in ["altis", "stratis", "malden"]) then {
                 "AfricanHead_01", "AfricanHead_02", "AfricanHead_03"
             ];
             MISSION_Voices_Male = [
-                "Male01ENG", "Male02ENG", "Male03ENG", "Male04ENG", "Male05ENG",
-                "Male06ENG", "Male07ENG", "Male08ENG", "Male09ENG", "Male10ENG",
-                "Male11ENG", "Male12ENG"
+                "Male01PER", "Male02PER", "Male03PER"
             ];
             MISSION_CivilianUniforms_Male = [
                 "U_C_Man_casual_1_F", "U_C_Man_casual_2_F", "U_C_Man_casual_3_F",
@@ -235,6 +233,8 @@ if (_terrain in ["altis", "stratis", "malden"]) then {
     };
 };
 
+MISSION_Voices_Male = ["Male01PER", "Male02PER", "Male03PER"];
+
 MISSION_CivilianClasses_Male = MISSION_CivilianClasses_Male select { isClass (configFile >> "CfgVehicles" >> _x) };
 if (count MISSION_CivilianClasses_Male == 0) then {
     MISSION_CivilianClasses_Male = ["C_man_1"];
@@ -245,7 +245,7 @@ if (count MISSION_EnemyClasses_Male == 0) then {
     MISSION_EnemyClasses_Male = ["O_G_Soldier_F"];
 };
 
-MISSION_Voices_Female = [];
+MISSION_Voices_Female = ["Male01PER", "Male02PER", "Male03PER"];
 
 private _foundFemaleFaces = [];
 {

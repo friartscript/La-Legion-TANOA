@@ -534,84 +534,105 @@ Ağ doluysa istekleriniz reddedilebilir veya kesintiye uğrayabilir.&lt;br/&gt;&
         <Italian>3.1. Dispiegamento Drone</Italian>
         <German>3.1. Drohneneinsatz</German>
         <Polish>3.1. Rozmieszczenie Drona</Polish>
+        <Portuguese>3.1. Emprego do Drone</Portuguese>
         <Russian>3.1. Развертывание дрона</Russian>
+        <Czech>3.1. Nasazení dronu</Czech>
         <Turkish>3.1. Dron Dağıtımı</Turkish>
         <Japanese>3.1. ドローン展開</Japanese>
         <Korean>3.1. 드론 배치</Korean>
         <Chinese>3.1. 无人机部署</Chinese>
+        <Chinesesimp>3.1. 无人机部署</Chinesesimp>
     </Key>
     <Key ID="STR_LL_Briefing_3_1_Text">
         <Original>
 &lt;font color='#FF8800'&gt;Interface:&lt;/font&gt; Native Support Menu (0-8) '&lt;font color='#FFFFFF'&gt;[DRONE] Surveillance&lt;/font&gt;'. Click on the map or ground to designate the zone.&lt;br/&gt;
-&lt;font color='#FFD700'&gt;Description:&lt;/font&gt; Deploys an orbiting MQ-12 Falcon at 350m altitude (invisible to enemies). Scans the sector (400m radius) for 5 minutes.&lt;br/&gt;
+&lt;font color='#FFD700'&gt;Description:&lt;/font&gt; Deploys an orbiting MQ-12 Falcon at 350m altitude (invisible to enemies). Patrols in an 800m radius around the designated point and scans the area for 5 minutes.&lt;br/&gt;
 &lt;font color='#FF0000'&gt;Combat:&lt;/font&gt; Automatically paints and engages any enemy vehicles in the zone with missiles.&lt;br/&gt;
-&lt;font color='#87CEEB'&gt;Data Feed:&lt;/font&gt; Exact positions of living enemies are relayed in real-time on your map (Red markers).
+&lt;font color='#87CEEB'&gt;Data Feed:&lt;/font&gt; Detected enemies remain marked as red dots on your map while alive. Their positions are updated every 2 seconds until the drone returns.
         </Original>
         <French>
 &lt;font color='#FF8800'&gt;Interface :&lt;/font&gt; Menu Soutien natif (0-8) '&lt;font color='#FFFFFF'&gt;[DRONE] Surveillance&lt;/font&gt;'. Cliquez sur la carte ou le sol pour désigner la zone.&lt;br/&gt;
-&lt;font color='#FFD700'&gt;Description :&lt;/font&gt; Déploie un MQ-12 Falcon en orbite à 350m d'altitude (invisible des ennemis). Scanne le secteur (400m de rayon) pendant 5 minutes.&lt;br/&gt;
+&lt;font color='#FFD700'&gt;Description :&lt;/font&gt; Déploie un MQ-12 Falcon en orbite à 350m d'altitude (invisible des ennemis). Patrouille dans un rayon de 800m autour du point désigné et scanne la zone pendant 5 minutes.&lt;br/&gt;
 &lt;font color='#FF0000'&gt;Combat :&lt;/font&gt; Verrouille et engage automatiquement tous les véhicules ennemis de la zone avec ses missiles.&lt;br/&gt;
-&lt;font color='#87CEEB'&gt;Flux de données :&lt;/font&gt; Position exacte des ennemis en vie retransmise en temps réel sur la carte (Marqueurs rouges).
+&lt;font color='#87CEEB'&gt;Flux de données :&lt;/font&gt; Les ennemis détectés restent marqués par des points rouges sur la carte tant qu'ils sont en vie. Leur position est actualisée toutes les 2 secondes jusqu'au retour du drone.
         </French>
         <English>
 &lt;font color='#FF8800'&gt;Interface:&lt;/font&gt; Native Support Menu (0-8) '&lt;font color='#FFFFFF'&gt;[DRONE] Surveillance&lt;/font&gt;'. Click on the map or ground to designate the zone.&lt;br/&gt;
-&lt;font color='#FFD700'&gt;Description:&lt;/font&gt; Deploys an orbiting MQ-12 Falcon at 350m altitude (invisible to enemies). Scans the sector (400m radius) for 5 minutes.&lt;br/&gt;
+&lt;font color='#FFD700'&gt;Description:&lt;/font&gt; Deploys an orbiting MQ-12 Falcon at 350m altitude (invisible to enemies). Patrols in an 800m radius around the designated point and scans the area for 5 minutes.&lt;br/&gt;
 &lt;font color='#FF0000'&gt;Combat:&lt;/font&gt; Automatically paints and engages any enemy vehicles in the zone with missiles.&lt;br/&gt;
-&lt;font color='#87CEEB'&gt;Data Feed:&lt;/font&gt; Exact positions of living enemies are relayed in real-time on your map (Red markers).
+&lt;font color='#87CEEB'&gt;Data Feed:&lt;/font&gt; Detected enemies remain marked as red dots on your map while alive. Their positions are updated every 2 seconds until the drone returns.
         </English>
         <Spanish>
 &lt;font color='#FF8800'&gt;Interfaz:&lt;/font&gt; Menú de Apoyo Nativo (0-8) '&lt;font color='#FFFFFF'&gt;[DRON] Vigilancia&lt;/font&gt;'. Haz clic en el mapa o en el suelo para designar la zona.&lt;br/&gt;
-&lt;font color='#FFD700'&gt;Descripción:&lt;/font&gt; Despliega un MQ-12 Falcon en órbita a 350 m de altitud (invisible a los enemigos). Escanea el sector (400 m de radio) durante 5 minutos.&lt;br/&gt;
+&lt;font color='#FFD700'&gt;Descripción:&lt;/font&gt; Despliega un MQ-12 Falcon en órbita a 350 m de altitud (invisible a los enemigos). Patrulla en un radio de 800 m alrededor del punto designado y escanea la zona durante 5 minutos.&lt;br/&gt;
 &lt;font color='#FF0000'&gt;Combate:&lt;/font&gt; Marca y ataca automáticamente a cualquier vehículo enemigo en la zona con misiles.&lt;br/&gt;
-&lt;font color='#87CEEB'&gt;Fuente de Datos:&lt;/font&gt; Las posiciones exactas de los enemigos vivos se transmiten en tiempo real en tu mapa (marcadores rojos).
+&lt;font color='#87CEEB'&gt;Fuente de Datos:&lt;/font&gt; Los enemigos detectados permanecen marcados con puntos rojos en el mapa mientras sigan vivos. Sus posiciones se actualizan cada 2 segundos hasta que regresa el dron.
         </Spanish>
         <Italian>
 &lt;font color='#FF8800'&gt;Interfaccia:&lt;/font&gt; Menu di Supporto Nativo (0-8) '&lt;font color='#FFFFFF'&gt;[DRONE] Sorveglianza&lt;/font&gt;'. Clicca sulla mappa o sul terreno per designare la zona.&lt;br/&gt;
-&lt;font color='#FFD700'&gt;Descrizione:&lt;/font&gt; Dispiega un MQ-12 Falcon in orbita a 350m di altitudine (invisibile ai nemici). Scansiona il settore (raggio di 400m) per 5 minuti.&lt;br/&gt;
+&lt;font color='#FFD700'&gt;Descrizione:&lt;/font&gt; Dispiega un MQ-12 Falcon in orbita a 350m di altitudine (invisibile ai nemici). Pattuglia in un raggio di 800m dal punto designato e scansiona l'area per 5 minuti.&lt;br/&gt;
 &lt;font color='#FF0000'&gt;Combattimento:&lt;/font&gt; Marca e ingaggia automaticamente con missili qualsiasi veicolo nemico nella zona.&lt;br/&gt;
-&lt;font color='#87CEEB'&gt;Flusso di Dati:&lt;/font&gt; Le posizioni esatte dei nemici vivi vengono trasmesse in tempo reale sulla tua mappa (marcatori rossi).
+&lt;font color='#87CEEB'&gt;Flusso di Dati:&lt;/font&gt; I nemici rilevati restano contrassegnati con punti rossi sulla mappa finché sono vivi. Le loro posizioni si aggiornano ogni 2 secondi fino al rientro del drone.
         </Italian>
         <German>
 &lt;font color='#FF8800'&gt;Schnittstelle:&lt;/font&gt; Natives Unterstützungsmenü (0-8) '&lt;font color='#FFFFFF'&gt;[DROHNE] Überwachung&lt;/font&gt;'. Klicken Sie auf die Karte oder den Boden, um die Zone zuzuweisen.&lt;br/&gt;
-&lt;font color='#FFD700'&gt;Beschreibung:&lt;/font&gt; Setzt eine kreisende MQ-12 Falcon in 350 m Höhe ein (unsichtbar für Feinde). Scannt den Sektor (400 m Radius) für 5 Minuten.&lt;br/&gt;
+&lt;font color='#FFD700'&gt;Beschreibung:&lt;/font&gt; Setzt eine kreisende MQ-12 Falcon in 350 m Höhe ein (unsichtbar für Feinde). Patrouilliert 5 Minuten lang in einem Radius von 800 m um den markierten Punkt und scannt das Gebiet.&lt;br/&gt;
 &lt;font color='#FF0000'&gt;Kampf:&lt;/font&gt; Markiert und greift automatisch feindliche Fahrzeuge in der Zone mit Raketen an.&lt;br/&gt;
-&lt;font color='#87CEEB'&gt;Datenstrom:&lt;/font&gt; Genaue Positionen lebender Feinde werden in Echtzeit auf Ihrer Karte übertragen (rote Markierungen).
+&lt;font color='#87CEEB'&gt;Datenstrom:&lt;/font&gt; Erkannte, noch lebende Feinde bleiben als rote Punkte auf der Karte markiert. Ihre Positionen werden bis zur Rückkehr der Drohne alle 2 Sekunden aktualisiert.
         </German>
         <Polish>
 &lt;font color='#FF8800'&gt;Interfejs:&lt;/font&gt; Natywne Menu Wsparcia (0-8) '&lt;font color='#FFFFFF'&gt;[DRON] Obserwacja&lt;/font&gt;'. Kliknij na mapę lub ziemię, aby wyznaczyć strefę.&lt;br/&gt;
-&lt;font color='#FFD700'&gt;Opis:&lt;/font&gt; Rozmieszcza drona MQ-12 Falcon na orbicie na wysokości 350 m (niewidoczny dla wrogów). Skanuje sektor (promień 400 m) przez 5 minut.&lt;br/&gt;
+&lt;font color='#FFD700'&gt;Opis:&lt;/font&gt; Rozmieszcza drona MQ-12 Falcon na orbicie na wysokości 350 m (niewidoczny dla wrogów). Patroluje przez 5 minut w promieniu 800 m od wyznaczonego punktu i skanuje ten obszar.&lt;br/&gt;
 &lt;font color='#FF0000'&gt;Walka:&lt;/font&gt; Automatycznie namierza i atakuje rakietami wszystkie wrogie pojazdy w strefie.&lt;br/&gt;
-&lt;font color='#87CEEB'&gt;Strumień Danych:&lt;/font&gt; Dokładne pozycje żywych wrogów są przekazywane w czasie rzeczywistym na twojej mapie (czerwone znaczniki).
+&lt;font color='#87CEEB'&gt;Strumień Danych:&lt;/font&gt; Wykryci, żyjący wrogowie pozostają oznaczeni czerwonymi kropkami na mapie. Ich pozycje są aktualizowane co 2 sekundy aż do powrotu drona.
         </Polish>
+        <Portuguese>
+&lt;font color='#FF8800'&gt;Interface:&lt;/font&gt; Menu de Suporte Nativo (0-8) '&lt;font color='#FFFFFF'&gt;[DRONE] Vigilância&lt;/font&gt;'. Clique no mapa ou no solo para designar a zona.&lt;br/&gt;
+&lt;font color='#FFD700'&gt;Descrição:&lt;/font&gt; Coloca um MQ-12 Falcon em órbita a 350 m de altitude (invisível para os inimigos). Patrulha num raio de 800 m em torno do ponto designado e vigia a zona durante 5 minutos.&lt;br/&gt;
+&lt;font color='#FF0000'&gt;Combate:&lt;/font&gt; Adquire e ataca automaticamente veículos inimigos na zona com mísseis.&lt;br/&gt;
+&lt;font color='#87CEEB'&gt;Fluxo de Dados:&lt;/font&gt; Inimigos detetados permanecem assinalados no mapa com pontos vermelhos enquanto estiverem vivos. As posições são atualizadas a cada 2 segundos até o drone regressar.
+        </Portuguese>
         <Russian>
 &lt;font color='#FF8800'&gt;Интерфейс:&lt;/font&gt; Встроенное меню поддержки (0-8) '&lt;font color='#FFFFFF'&gt;[ДРОН] Наблюдение&lt;/font&gt;'. Кликните по карте или земле, чтобы обозначить зону.&lt;br/&gt;
-&lt;font color='#FFD700'&gt;Описание:&lt;/font&gt; Развертывает MQ-12 Falcon на орбите на высоте 350 м (невидимый для врагов). Сканирует сектор (радиус 400 м) в течение 5 минут.&lt;br/&gt;
+&lt;font color='#FFD700'&gt;Описание:&lt;/font&gt; Развертывает MQ-12 Falcon на орбите на высоте 350 м (невидимый для врагов). Патрулирует в радиусе 800 м от заданной точки и сканирует этот район в течение 5 минут.&lt;br/&gt;
 &lt;font color='#FF0000'&gt;Бой:&lt;/font&gt; Автоматически подсвечивает и атакует ракетами любую вражескую технику в зоне.&lt;br/&gt;
-&lt;font color='#87CEEB'&gt;Поток данных:&lt;/font&gt; Точные позиции живых врагов передаются в режиме реального времени на вашу карту (красные маркеры).
+&lt;font color='#87CEEB'&gt;Поток данных:&lt;/font&gt; Обнаруженные живые враги остаются отмеченными красными точками на карте. Их позиции обновляются каждые 2 секунды до возвращения дрона.
         </Russian>
+        <Czech>
+&lt;font color='#FF8800'&gt;Rozhraní:&lt;/font&gt; Nativní nabídka podpory (0-8) '&lt;font color='#FFFFFF'&gt;[DRON] Sledování&lt;/font&gt;'. Kliknutím na mapu nebo zem označte oblast.&lt;br/&gt;
+&lt;font color='#FFD700'&gt;Popis:&lt;/font&gt; Nasadí MQ-12 Falcon ve výšce 350 m (pro nepřátele je neviditelný). Po dobu 5 minut hlídkuje v okruhu 800 m od určeného bodu a sleduje oblast.&lt;br/&gt;
+&lt;font color='#FF0000'&gt;Boj:&lt;/font&gt; Automaticky zaměřuje a raketami napadá nepřátelská vozidla v oblasti.&lt;br/&gt;
+&lt;font color='#87CEEB'&gt;Datový přenos:&lt;/font&gt; Odhalení živí nepřátelé zůstávají na mapě označeni červenými tečkami. Jejich pozice se aktualizuje každé 2 sekundy až do návratu dronu.
+        </Czech>
         <Turkish>
 &lt;font color='#FF8800'&gt;Arayüz:&lt;/font&gt; Yerel Destek Menüsü (0-8) '&lt;font color='#FFFFFF'&gt;[DRON] Gözetleme&lt;/font&gt;'. Bölgeyi belirlemek için haritaya veya yere tıklayın.&lt;br/&gt;
-&lt;font color='#FFD700'&gt;Açıklama:&lt;/font&gt; 350 m irtifada yörüngede dönen bir MQ-12 Falcon konuşlandırır (düşmanlar tarafından görünmez). Sektörü (400 m yarıçap) 5 dakika boyunca tarar.&lt;br/&gt;
+&lt;font color='#FFD700'&gt;Açıklama:&lt;/font&gt; 350 m irtifada yörüngede dönen bir MQ-12 Falcon konuşlandırır (düşmanlar tarafından görünmez). Belirlenen noktanın 800 m yarıçapında devriye gezer ve bölgeyi 5 dakika boyunca tarar.&lt;br/&gt;
 &lt;font color='#FF0000'&gt;Çatışma:&lt;/font&gt; Bölgedeki tüm düşman araçlarını otomatik olarak işaretler ve füzelerle saldırır.&lt;br/&gt;
-&lt;font color='#87CEEB'&gt;Veri Akışı:&lt;/font&gt; Yaşayan düşmanların kesin konumları haritanızda gerçek zamanlı olarak iletilir (Kırmızı işaretleyiciler).
+&lt;font color='#87CEEB'&gt;Veri Akışı:&lt;/font&gt; Tespit edilen ve hayatta olan düşmanlar haritada kırmızı noktalarla işaretli kalır. Konumları drone dönene kadar her 2 saniyede bir güncellenir.
         </Turkish>
         <Japanese>
 &lt;font color='#FF8800'&gt;インターフェース:&lt;/font&gt; ネイティブ支援メニュー (0-8) '&lt;font color='#FFFFFF'&gt;[ドローン] 監視&lt;/font&gt;'. マップまたは地面をクリックしてゾーンを指定します。&lt;br/&gt;
-&lt;font color='#FFD700'&gt;説明:&lt;/font&gt; 敵から見えない高度350mにMQ-12 Falconを配備します。セクター（半径400m）を5分間スキャンします。&lt;br/&gt;
+&lt;font color='#FFD700'&gt;説明:&lt;/font&gt; 敵から見えない高度350mにMQ-12 Falconを配備します。指定地点から半径800mを5分間巡回・スキャンします。&lt;br/&gt;
 &lt;font color='#FF0000'&gt;戦闘:&lt;/font&gt; ゾーン内の敵車両を自動的にマーキングし、ミサイルで攻撃します。&lt;br/&gt;
-&lt;font color='#87CEEB'&gt;データフィード:&lt;/font&gt; 生きている敵の正確な位置がマップ上にリアルタイムで中継されます（赤いマーカー）。
+&lt;font color='#87CEEB'&gt;データフィード:&lt;/font&gt; 検知された生存中の敵は、ドローン帰還まで赤い点でマップに表示されます。位置は2秒ごとに更新されます。
         </Japanese>
         <Korean>
 &lt;font color='#FF8800'&gt;인터페이스:&lt;/font&gt; 기본 지원 메뉴 (0-8) '&lt;font color='#FFFFFF'&gt;[드론] 감시&lt;/font&gt;'. 지도나 지면을 클릭하여 구역을 지정합니다.&lt;br/&gt;
-&lt;font 포맷='#FFD700'&gt;설명:&lt;/font&gt; 적에게 보이지 않는 350m 고도에 MQ-12 Falcon를 배치합니다. 5분 동안 섹터(반경 400m)를 스캔합니다.&lt;br/&gt;
+&lt;font 포맷='#FFD700'&gt;설명:&lt;/font&gt; 적에게 보이지 않는 350m 고도에 MQ-12 Falcon를 배치합니다. 지정 지점에서 반경 800m를 5분 동안 순찰하고 스캔합니다.&lt;br/&gt;
 &lt;font color='#FF0000'&gt;전투:&lt;/font&gt; 구역 내의 모든 적 차량을 자동으로 마커하고 미사일로 교전합니다.&lt;br/&gt;
-&lt;font color='#87CEEB'&gt;데이터 피드:&lt;/font&gt; 살아있는 적의 정확한 위치가 지도에 실시간으로 중계됩니다(빨간색 마커).
+&lt;font color='#87CEEB'&gt;데이터 피드:&lt;/font&gt; 탐지된 생존 적은 드론이 복귀할 때까지 지도에 빨간 점으로 표시됩니다. 위치는 2초마다 갱신됩니다.
         </Korean>
         <Chinese>
 &lt;font color='#FF8800'&gt;界面:&lt;/font&gt; 原生支援菜单 (0-8) '&lt;font color='#FFFFFF'&gt;[无人机] 监视&lt;/font&gt;'. 点击地图或地面指定区域。&lt;br/&gt;
-&lt;font color='#FFD700'&gt;描述:&lt;/font&gt; 在350米高度（对敌人不可见）部署一架在轨MQ-12 Falcon。扫描该扇区（400米半径）5分钟。&lt;br/&gt;
+&lt;font color='#FFD700'&gt;描述:&lt;/font&gt; 在350米高度（对敌人不可见）部署一架MQ-12 Falcon。无人机将在指定点周围800米半径内巡逻并扫描5分钟。&lt;br/&gt;
 &lt;font color='#FF0000'&gt;战斗:&lt;/font&gt; 自动标记并用导弹攻击区域内的任何敌方车辆。&lt;br/&gt;
-&lt;font color='#87CEEB'&gt;数据流:&lt;/font&gt; 活着的敌人的确切位置实时中继在您的地图上（红色标记）。
+&lt;font color='#87CEEB'&gt;数据流:&lt;/font&gt; 已发现且仍存活的敌人会一直以红点显示在地图上，直到无人机返航；位置每2秒更新一次。
         </Chinese>
+        <Chinesesimp>
+&lt;font color='#FF8800'&gt;界面:&lt;/font&gt; 原生支援菜单 (0-8) '&lt;font color='#FFFFFF'&gt;[无人机] 监视&lt;/font&gt;'. 点击地图或地面指定区域。&lt;br/&gt;
+&lt;font color='#FFD700'&gt;描述:&lt;/font&gt; 在350米高度（对敌人不可见）部署一架MQ-12 Falcon。无人机将在指定点周围800米半径内巡逻并扫描5分钟。&lt;br/&gt;
+&lt;font color='#FF0000'&gt;战斗:&lt;/font&gt; 自动标记并用导弹攻击区域内的任何敌方车辆。&lt;br/&gt;
+&lt;font color='#87CEEB'&gt;数据流:&lt;/font&gt; 已发现且仍存活的敌人会一直以红点显示在地图上，直到无人机返航；位置每2秒更新一次。
+        </Chinesesimp>
     </Key>
 </Keys>

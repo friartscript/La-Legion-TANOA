@@ -398,6 +398,12 @@ class CfgSounds
         sound[] = {"Music\legion_002.ogg", db+3, 1.0};
         titles[] = {0, ""};
     };
+    class STR_LL_Leader_Designated
+    {
+        name = "STR_LL_Leader_Designated";
+        sound[] = {"TTS\output\STR_LL_Leader_Designated.ogg", db+5, 1.0};
+        titles[] = {0, ""};
+    };
     class ezan
     {
         name = "ezan";
