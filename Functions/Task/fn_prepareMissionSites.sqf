@@ -4,6 +4,12 @@ if (missionNamespace getVariable ["LL_g_dynamicSitesPrepared", false]) exitWith 
 private _fnc_validateLZ = {
     params ["_candidate", "_anchorCenter", "_allSitesInZone", ["_minDistToAnchor", 950]];
 
+    private _worldMargin = 600;
+    if (
+        (_candidate select 0) < _worldMargin || { (_candidate select 0) > (worldSize - _worldMargin) } ||
+        { (_candidate select 1) < _worldMargin } || { (_candidate select 1) > (worldSize - _worldMargin) }
+    ) exitWith { false };
+
     if (surfaceIsWater _candidate) exitWith { false };
 
     private _centerH = getTerrainHeightASL _candidate;
@@ -354,14 +360,18 @@ private _tiers = [2000, 3000, 4500, 999999];
                             {
                                 private _chain = _x;
                                 private _s1Center = (_chain select 0) select 2;
-                                private _candLZ = [_s1Center, _chain, 950, 1500, 120] call _fnc_findSafePosition;
-
-                                if (count _candLZ < 3) then {
-                                    _candLZ = [_s1Center, _chain, 800, 1800, 150] call _fnc_findSafePosition;
-                                };
-                                if (count _candLZ < 3) then {
-                                    _candLZ = [_s1Center, _chain, 650, 2200, 180] call _fnc_findSafePosition;
-                                };
+                                private _candLZ = [];
+                                {
+                                    _x params ["_ringMin", "_ringMax", "_ringTries"];
+                                    _candLZ = [_s1Center, _chain, _ringMin, _ringMax, _ringTries] call _fnc_findSafePosition;
+                                    if (count _candLZ == 3) exitWith {};
+                                } forEach [
+                                    [950, 1500, 120],
+                                    [800, 1800, 150],
+                                    [650, 2200, 180],
+                                    [550, 3000, 220],
+                                    [450, 4000, 260]
+                                ];
 
                                 if (count _candLZ == 3) exitWith {
                                     _startLZ = _candLZ;

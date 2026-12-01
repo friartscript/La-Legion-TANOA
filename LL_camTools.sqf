@@ -202,6 +202,67 @@ LL_fnc_pickApproachDir = {
     if (count _good > 0) then { (selectRandom _good) + (random 20) - 10 } else { _bestDir }
 };
 
+LL_fnc_inWorldBounds = {
+    params ["_pos", ["_margin", 250]];
+
+    (_pos select 0) >= _margin && { (_pos select 0) <= (worldSize - _margin) } &&
+    { (_pos select 1) >= _margin } && { (_pos select 1) <= (worldSize - _margin) }
+};
+
+LL_fnc_pickIntroStart = {
+    params ["_dest", "_cruiseASL", ["_preferredDist", 1800]];
+
+    private _margin = 250;
+    private _dists = [1800, 1500, 1250, 1000, 800] select { _x <= _preferredDist };
+    if (_dists isEqualTo []) then { _dists = [_preferredDist]; };
+
+    private _result = [];
+    private _bestDir = -1;
+    private _bestDist = 0;
+    private _bestClear = -1e6;
+
+    {
+        private _dist = _x;
+        private _good = [];
+
+        for "_k" from 0 to 11 do {
+            private _dir = _k * 30;
+            if ([_dest getPos [_dist, _dir], _margin] call LL_fnc_inWorldBounds) then {
+                private _clear = 1e6;
+                for "_d" from 100 to _dist step 100 do {
+                    _clear = _clear min (_cruiseASL - (getTerrainHeightASL (_dest getPos [_d, _dir])));
+                };
+                if (_clear >= 60) then { _good pushBack _dir; };
+                if (_clear > _bestClear) then { _bestClear = _clear; _bestDir = _dir; _bestDist = _dist; };
+            };
+        };
+
+        if (count _good > 0) exitWith {
+            private _dir = selectRandom _good;
+            for "_j" from 1 to 6 do {
+                private _jittered = (_dir + (random 20) - 10 + 360) % 360;
+                if ([_dest getPos [_dist, _jittered], _margin] call LL_fnc_inWorldBounds) exitWith { _dir = _jittered; };
+            };
+            _result = [_dir, _dist];
+        };
+    } forEach _dists;
+
+    if (_result isEqualTo [] && { _bestDir >= 0 }) then { _result = [_bestDir, _bestDist]; };
+
+    if (_result isEqualTo []) then {
+        private _center = [worldSize / 2, worldSize / 2, 0];
+        private _dir = _dest getDir _center;
+        private _dist = ((_dest distance2D _center) - 100) max 300 min _preferredDist;
+        _result = [_dir, _dist];
+    };
+
+    private _pos = _dest getPos [_result select 1, _result select 0];
+    _pos set [0, ((_pos select 0) max 50) min (worldSize - 50)];
+    _pos set [1, ((_pos select 1) max 50) min (worldSize - 50)];
+
+    [_result select 0, _result select 1, _pos]
+};
+
 LL_fnc_whip = {
     params ["_pp", ["_amount", 5], ["_time", 0.35]];
     _pp ppEffectAdjust [_amount];

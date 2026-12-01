@@ -75,15 +75,16 @@ if (isServer) then {
     };
     _allUnits = _allUnits select { alive _x };
 
-    private _inboundDir = [_destPos, (_lzASL select 2) + 40, 600] call LL_fnc_pickApproachDir;
+    private _startInfo = [_destPos, (_lzASL select 2) + 40, 1800] call LL_fnc_pickIntroStart;
+    _startInfo params ["_inboundDir", "_startDist", "_startPos"];
     private _heliHeading = (_inboundDir + 180) % 360;
 
     missionNamespace setVariable ["LL_intro_inboundDir", _inboundDir, true];
     missionNamespace setVariable ["LL_intro_heliHeading", _heliHeading, true];
 
-    private _startPos = _destPos getPos [1800, _inboundDir];
     _startPos set [2, 100];
     missionNamespace setVariable ["LL_intro_startPos", _startPos, true];
+    private _approachSpeed = (((_startDist - 320) / 39.42) max 12) min 38;
 
     private _heli = createVehicle ["B_Heli_Transport_01_F", _startPos, [], 0, "FLY"];
     _heli setPosATL _startPos;
@@ -118,8 +119,8 @@ if (isServer) then {
     _heli animateDoor ["doorLB", 1];
     _heli animateDoor ["doorRB", 1];
     _heli doMove _destPos;
-    _heli limitSpeed 150;
-    _heli setVelocityModelSpace [0, 38, 0];
+    _heli limitSpeed (((_approachSpeed * 3.6 * 1.15) max 60) min 150);
+    _heli setVelocityModelSpace [0, _approachSpeed, 0];
 
     missionNamespace setVariable ["LL_intro_heli", _heli, true];
     missionNamespace setVariable ["LL_intro_allUnits", _allUnits, true];
